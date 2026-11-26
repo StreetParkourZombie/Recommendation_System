@@ -126,7 +126,7 @@ Recomendation_System/
 **Hiệu ứng co lại theo độ khó split** (dz 0,764 → 0,521 → 0,169) là bằng chứng định lượng cho
 luận điểm trung tâm. Chi tiết: `docs/Project/Main/Metrics.md` §4.4.
 
-| 13 | **Q/CORE của 14 bài** | ✅ | SCImago SJR 2025 — 12 bài Q1, 1 bài Q2, RecSys CORE A, SIGIR CORE A* (`03_Tai_lieu_tham_khao.md` §4) |
+| 13 | **Q/CORE của 14 bài** | ✅ một phần | RecSys CORE2023/ICORE2026 A (RecSys '20 từng CORE2020 B); tạp chí không có CORE rank; SJR Q1 ghi theo tài liệu cũ vì SCImago chặn truy cập (`03_Tai_lieu_tham_khao.md` §0B) |
 | 14 | **Ma trận 8 tiêu chí thiết kế** | ✅ | `05B_Ma_tran_tieu_chi_thiet_ke.md` — 14 hàng × 8 cột |
 | 15 | **Ba tầng baseline** | ✅ khai báo | `05C_Baseline_3_tang_DSRM.md` — sàn / kinh điển / SOTA, có repo + seed + HW |
 | 16 | **HP tuning công bố** | ✅ | 5/14 bài công bố đủ grid; [03] RecSys'25 đủ nhất (hidden 32-256, blocks 1-3, heads 1-4, dropout 0.1-0.5, batch 256, seq 128, Adam 1e-3, 300 epoch) |

@@ -28,7 +28,7 @@ Offline evaluation of recommender systems (RS) relies on a train/test split, yet
 | Mã | Tài liệu | DOI |
 |---|---|---|
 | `[1]` | Wang, Y. et al. (2022). A Critical Study on Data Leakage in Recommender System Offline Evaluation. *ACM TOIS* 41(2). | `10.1145/3569930` |
-| `[2]` | Abdollahpouri, H. et al. (2023). Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies. *ACM TOIS* 42(1). | `10.1145/3637066` |
+| `[2]` | Daniil, S. et al. (2024). Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies. *ACM Transactions on Recommender Systems* 2(1), Article 5. | `10.1145/3637066` |
 | `[3]` | Chen, Y. et al. (2025). Time to Split: Exploring Data Splitting Strategies for Offline Evaluation of Sequential Recommenders. *RecSys '25*. | `10.1145/3705328.3748164` |
 | `[4]` | (2026). On the Convergent Validity of Offline Evaluation Designs for Recommender Systems. *RecSys '26*. | `10.1145/3773078.3831818` |
 | `[5]` | Harper, F.M. & Konstan, J.A. (2015). The MovieLens Datasets: History, State, and Future. *ACM TIST* 6(4). | `10.1145/2827872` |

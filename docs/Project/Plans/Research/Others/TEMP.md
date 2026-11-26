@@ -1,7 +1,7 @@
 # TEMP — Plan hoàn thiện slide PPNCKH (2026-11-18)
 
 > File tạm, được phép overwrite. Nguồn: `docs/Project/Main/Notes/04.md` (chuỗi Q_1–Q_5) + audit RQ + audit baseline.
-> **Đóng 2026-11-20:** plan trong file này đã xong. Bổ sung cuối: rerun 06/08/10/11/13 lấy Novelty/Diversity, 09 lấy Friedman (Nemenyi KHÔNG chạy), 15/15 fixture PASS. Không còn hành động nào từ TEMP; số cuối ở `../../../Main/Metrics.md` §4.12.
+> **Đóng 2026-11-20:** plan trong file này đã xong. Bổ sung cuối: rerun 06/08/10/11/13 lấy Novelty/Diversity, 09 lấy Friedman (Nemenyi KHÔNG chạy), 15/15 fixture PASS. Không còn hành động nào từ TEMP; số cuối ở `../../../Main/Metrics.md` §4.12.
 > **Mở lại 2026-11-25:** chỉ bổ sung benchmark chi phí GPU riêng (xem cuối file). Các quyết định cũ — 1 seed, không Nemenyi, không EASE/BPR, không trộn số A/B — giữ nguyên.
 
 > **Mở lại 2026-11-26:** phát hiện + sửa lỗi **lệch mục tiêu 1 bước** trong `src/audit/sasrec.py::SeqData.batch` (`y = seg` thay vì `y = seg[1:]`) — model đang học copy input, không học next-item. Chạy lại SASRec: run `20261126_122314_13_sasrec_ce_9ff61016`. Số SASRec cũ (`20261118_144646_...8225755a`, `20261120_005943_...f31d7945`) giữ làm truy vết, **không ghi đè**. Chi tiết lỗi + cách nhận biết: `docs/Project/Main/MetErrors/python.md` §5. Benchmark GPU 2026-11-25 không bị ảnh hưởng (đo chi phí, không phải chất lượng).
@@ -43,7 +43,7 @@ Slide 11–12 đã có số thật. 4 model chạy FULL 162.541 user × 3 split;
 1. **Slide 11**: nhắc SOTA = **SASRec + CE (RecSys'25, bài [03])** — baseline SOTA đã đăng kí trong đề tài (`docs/About/Reseach_Method_Submission.md`); nếu đã reproduce 3 split trên GPU local (không tuning) → khai báo "SOTA tham chiếu, đã reproduce 3 split trên GPU local (không tuning) trong giai đoạn này". Baseline đăng kí: Random, MostPopular (sàn) + ALS, ItemKNN (kinh điển) + SASRec+CE (SOTA). **Không thêm model ngoài danh sách đăng kí** (EASE đã loại khỏi plan).
 2. **Slide 7 (gap)**: chèn ảnh chụp trang **limitation** từ PDF `docs/References/Papers/01–04*.pdf`. DOI + trang cần trích:
    - [1] Wang, TOIS 2022 — 10.1145/3569930
-   - [2] Abdollahpouri, TOIS 2023 — 10.1145/3637066
+   - [2] Daniil, ACM TORS 2(1), 2024 — 10.1145/3637066
    - [3] Chen, RecSys'25 — 10.1145/3705328.3748164
    - [4] RecSys'26 — 10.1145/3773078.3831818
 3. **Slide 11–12**: ✅ bảng 5 model đã có; SASRec+CE là đối chiếu/local reproduction, không "winner"; không so runtime CPU/GPU.

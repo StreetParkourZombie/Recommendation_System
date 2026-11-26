@@ -56,9 +56,9 @@
 
 ## Slide 8 — Kiểm tra tài liệu
 
-**Nói:** "Tải 14 bài, giữ 10 bài Nhóm A để làm phần gap: 9 bài CORE A/A*, 1 bài Q1. Không có bài arXiv làm trích dẫn chính. Thêm 3 bài Nhóm B là bài gốc của mô hình, đã verify DOI ngày 24/11/2026 trên Crossref: Sarwar WWW 2001, Hu ICDM 2008, Kang–McAuley ICDM 2018. Tổng 13 bài. Random và MostPopular không có bài gốc riêng, em khai báo là sàn tầm thường."
+**Nói:** "Tải 14 bài, giữ 10 bài Nhóm A để làm phần gap: 5 bài RecSys CORE A hiện hành, 5 bài tạp chí không có CORE rank. Không có bài arXiv làm trích dẫn chính. Thêm 3 bài Nhóm B là bài gốc của mô hình, đã verify DOI ngày 24/11/2026 trên Crossref: Sarwar WWW 2001, Hu ICDM 2008, Kang–McAuley ICDM 2018. Tổng 13 bài. Random và MostPopular không có bài gốc riêng, em khai báo là sàn tầm thường."
 
-**Khái niệm:** CORE xếp hội nghị A*/A/B/C; SJR xếp tạp chí Q1–Q4. Không viết "A* = Q1". Mọi DOI tra `api.crossref.org` trước khi ghi; bản arXiv bị loại.
+**Khái niệm:** CORE xếp hội nghị A*/A/B/C; SJR xếp tạp chí Q1–Q4. CORE journal ranking đã ngừng từ 02/2022; không viết "A* = Q1" hay gán CORE cho tạp chí. Mọi DOI tra `api.crossref.org` trước khi ghi; bản arXiv bị loại.
 
 ## Slide 9 — Mô hình đối chuẩn đi với bài nào
 

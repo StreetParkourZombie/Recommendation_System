@@ -467,7 +467,7 @@ Manifest: `docs/References/Papers/_manifest.json` — trường `provenance` ghi
 | #  | File                                                                | DOI                            | Venue (Crossref)                                 |
 | -- | ------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------ |
 | 01 | `01_TOIS2022_DataLeakage_RS_OfflineEvaluation.pdf`                | `10.1145/3569930`            | ACM TOIS 41(3) Art.75                            |
-| 02 | `02_TOIS2023_Reproducing_PopularityBias_EvaluationStrategies.pdf` | `10.1145/3637066`            | ACM TORS 2(1) Art.5                              |
+| 02 | `02_TOIS2023_Reproducing_PopularityBias_EvaluationStrategies.pdf` (tên file cũ) | `10.1145/3637066` | ACM TORS 2(1) Art.5, 2024 |
 | 03 | `03_RecSys2025_TimeToSplit.pdf`                                   | `10.1145/3705328.3748164`    | RecSys '25, 874–883                             |
 | 04 | `04_RecSys2026_ConvergentValidity_OfflineEvaluation.pdf`          | `10.1145/3773078.3831818`    | RecSys '26, 410–418                             |
 | 05 | `05_TOIS2022_Bias_Debias_Survey.pdf`                              | `10.1145/3564284`            | ACM TOIS 41(3) Art.67                            |
@@ -475,7 +475,7 @@ Manifest: `docs/References/Papers/_manifest.json` — trường `provenance` ghi
 | 07 | `07_SIGIR2023_FreshLook_EvaluationStandpoint.pdf`                 | `10.1145/3539618.3591931`    | SIGIR '23, 2629–2638                            |
 | 08 | `08_RecSys2023_Challenges_OfflineEvaluation.pdf`                  | `10.1145/3604915.3609495`    | RecSys '23 tutorial                              |
 | 09 | `09_RecSys2025_InheritedPopularityBias_ColdStart.pdf`             | `10.1145/3705328.3748035`    | RecSys '25                                       |
-| 10 | `10_TOIS2023_Relieving_PopularityBias_Interactive.pdf`            | `10.1145/3618107`            | ACM TOIS 42(2) Art.52                            |
+| 10 | `10_TOIS2023_Relieving_PopularityBias_Interactive.pdf` | `10.1145/3618107` | ACM TOIS 42(2) Art.52, 2023 |
 | 11 | `11_RecSys2021_QualityMetrics_Consistency.pdf`                    | `10.1145/3460231.3478848`    | RecSys '21, 708–713                             |
 | 12 | `12_RecSys2020_DataSplitting_Strategies.pdf`                      | `10.1145/3383313.3418479`    | RecSys '20, 681–686                             |
 | 13 | `13_JBigData2019_Elearning_RS_Spark_Hadoop.pdf`                   | `10.1186/s40537-019-0169-4`  | Springer J. Big Data 6(1):2                      |

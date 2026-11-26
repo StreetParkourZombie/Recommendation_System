@@ -40,22 +40,22 @@ Thư mục: `docs/References/Papers/` · manifest: `_manifest.json` (DOI, file, 
 
 ## 0B. Danh sách trích dẫn chốt — 10 bài (2026-11-19)
 
-| STT | # gốc | Bài | Venue | CORE | Trục |
+| STT | # gốc | Bài | Venue | Xếp hạng | Trục |
 | --- | --- | --- | --- | --- | --- |
-| [1] | 01 | A Critical Study on Data Leakage in RS Offline Evaluation — Ji et al. | TOIS 41(3) | A | Rò rỉ |
-| [2] | 02 | Reproducing Popularity Bias: The Effect of Evaluation Strategies — Daniil et al. | TORS 2(1) | A | Thiên lệch |
-| [3] | 03 | Time to Split — Gusak, … , Frolov | RecSys '25 | A* | Chia tập |
-| [4] | 04 | On the Convergent Validity of Offline Evaluation Designs — Parajuli et al. | RecSys '26 | A* | Chia tập |
-| [5] | 05 | Bias and Debias in RS: A Survey — J. Chen et al. | TOIS 41(3) | A | Thiên lệch |
-| [6] | 06 | A survey on popularity bias in RS — Klimashevskaia et al. | UMAI 34(5) | — (Q1) | Thiên lệch |
-| [7] | 09 | On Inherited Popularity Bias in Cold-Start Item Recommendation — Meehan & Pauwels | RecSys '25 | A* | Thiên lệch |
-| [8] | 10 | Relieving Popularity Bias in Interactive Recommendation — X. Shi et al. | TOIS 42(2) | A | Thiên lệch |
-| [9] | 11 | Quality Metrics in RS: Do We Calculate Metrics Consistently? — Tamm et al. | RecSys '21 | A* | Thước đo |
-| [10] | 12 | Exploring Data Splitting Strategies — Meng et al. | RecSys '20 | A* | Chia tập |
+| [1] | 01 | A Critical Study on Data Leakage in RS Offline Evaluation — Ji et al. | TOIS 41(3), 2023 | Không có CORE rank; SJR Q1 theo tài liệu cũ | Rò rỉ |
+| [2] | 02 | Reproducing Popularity Bias: The Effect of Evaluation Strategies — Daniil et al. | TORS 2(1), 2024 | Không có CORE rank; SJR chưa xác minh | Thiên lệch |
+| [3] | 03 | Time to Split — Gusak, … , Frolov | RecSys '25 | CORE2023/ICORE2026 A | Chia tập |
+| [4] | 04 | On the Convergent Validity of Offline Evaluation Designs — Parajuli et al. | RecSys '26 | CORE2023/ICORE2026 A | Chia tập |
+| [5] | 05 | Bias and Debias in RS: A Survey — J. Chen et al. | TOIS 41(3), 2023 | Không có CORE rank; SJR Q1 theo tài liệu cũ | Thiên lệch |
+| [6] | 06 | A survey on popularity bias in RS — Klimashevskaia et al. | UMAI 34(5), 2024 | Không có CORE rank; SJR Q1 theo tài liệu cũ | Thiên lệch |
+| [7] | 09 | On Inherited Popularity Bias in Cold-Start Item Recommendation — Meehan & Pauwels | RecSys '25 | CORE2023/ICORE2026 A | Thiên lệch |
+| [8] | 10 | Relieving Popularity Bias in Interactive Recommendation — X. Shi et al. | TOIS 42(2), 2023 | Không có CORE rank; SJR Q1 theo tài liệu cũ | Thiên lệch |
+| [9] | 11 | Quality Metrics in RS: Do We Calculate Metrics Consistently? — Tamm et al. | RecSys '21 | CORE2023/ICORE2026 A | Thước đo |
+| [10] | 12 | Exploring Data Splitting Strategies — Meng et al. | RecSys '20 | CORE2020 B; CORE2023/ICORE2026 A | Chia tập |
 
 Dataset còn 1 mục riêng, không tính vào 10: Harper & Konstan, *The MovieLens Datasets*, TIST 5(4), 2015, `10.1145/2827872` (bắt buộc theo license GroupLens).
 
-**Đếm lại:** 10 bài → **9 bài CORE A/A\*** ( [1][2][3][4][5][7][8][9][10] ), 1 bài Q1 không xếp CORE ([6]). Khớp với card "9 bài CORE A*/A" trên slide 6.
+**Đếm lại:** 10 bài gồm 5 bài RecSys có xếp hạng CORE hiện hành A (RecSys '20 từng CORE2020 B) và 5 bài tạp chí không có CORE rank. Không viết "9 bài CORE A*/A".
 
 **Bỏ khỏi danh sách trích dẫn (vẫn giữ PDF trong `Papers/`):**
 
@@ -90,6 +90,9 @@ Dataset còn 1 mục riêng, không tính vào 10: Harper & Konstan, *The MovieL
 
 - **Vai trò:** nguồn `[2]`. Popularity bias **không lộ ra** dưới split ngẫu nhiên; kết luận đổi khi đổi chiến lược đánh giá.
 - **Bằng chứng định lượng:** bộ `catalog_coverage`, `gini_exposure`, `longtail_coverage`, `popularity_bias_ratio` trên cùng 3 chiến lược split.
+- **Xếp hạng:** TORS là tạp chí, không có CORE rank; không gán SJR Q1 khi chưa verify trực tiếp SCImago. CORE journal ranking đã ngừng từ 02/2022.
+- **Xếp hạng:** TORS là tạp chí, không có CORE rank; không gán SJR Q1 khi chưa verify trực tiếp SCImago. CORE journal ranking đã ngừng từ 02/2022.
+- **Xếp hạng:** TORS là tạp chí, không có CORE rank; không gán SJR Q1 khi chưa verify trực tiếp SCImago. CORE journal ranking đã ngừng từ 02/2022.
 
 ### [3] Chiến lược split tác động tới thứ hạng mô hình
 
@@ -171,7 +174,7 @@ Hai bài dưới đây vẫn nằm trong `Papers/` làm tư liệu nền cho mô
 [5] TOIS 2023 survey ───────→ Bias = vấn đề đạo đức đã biết
 [6] UMAI 2024 survey ───────→ Định nghĩa chuẩn chỉ số coverage/Gini/exposure
 [7] RecSys'25 cold-start ───→ Bias kế thừa ở item mới (unseen_item)
-[8] TOIS 2024 debias ───────→ Hướng giảm thiên lệch
+[8] TOIS 42(2) 2023 debias → Hướng giảm thiên lệch
                     ↓
       CRITICAL GAP: chưa nghiên cứu nào đo ĐỒNG THỜI
       (i) đảo chiều thứ hạng  (ii) mức biến mất của popularity bias

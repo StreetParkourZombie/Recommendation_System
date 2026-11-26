@@ -6,7 +6,7 @@
 
 **Căn cứ:**
 - [HD Chuan bi thuyet trinh.pdf](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/References/HUFLIT/Research_Methods/HD%20Chuan%20bi%20thuyet%20trinh.pdf) (TS. Trần Minh Thái — 12 slide mẫu, tỷ trọng C1 20% / C2 30% / C3 45% / KL 5% + Q&A)
-- 10 paper Q1/CORE A*/A dung trong de cuong (14 PDF trong docs/References/Papers/, 4 bai archived)
+- 10 paper Nhóm A: 5 bài RecSys CORE A hiện hành, 5 bài tạp chí không có CORE rank (14 PDF, 4 bài archived)
 - Đề tài, W5H2, FINER, gap 3 phần, SLI — `docs/Project/Plans/Research/`
 - Kết quả đo thật (PoC 2026-11-04 + notebook 04–09 2026-11-15) — dùng làm **kết quả sơ bộ chứng minh khả thi**, không phải deliverable chính
 
@@ -95,7 +95,7 @@
 | # | Bài | Ảnh chụp cần lấy | Nguồn verify |
 |---|---|---|---|
 | 1 | TOIS 2022 Data Leakage | trang đầu (header ACM + DOI) | `pypdf` `/Creator: acmart` |
-| 2 | TOIS 2023 Popularity Bias | trang đầu | `acmart` |
+| 2 | TORS 2024 Popularity Bias (Daniil) | trang đầu | `acmart` |
 | 3 | RecSys '25 Time to Split | trang đầu | `acmart` |
 | 4 | RecSys '26 Convergent Validity | trang đầu | `acmart` |
 | 5 | TOIS 2022 Bias/Debias Survey | trang đầu | `acmart` |
@@ -105,27 +105,27 @@
 
 | Bài | Tạp chí/Hội nghị | SCImago | CORE |
 |---|---|---|---|
-| TOIS 2022 (x2) | ACM Trans. on Information Systems | **Q1** | A |
-| TOIS 2023 | ACM Trans. on Recommender Systems | Q1 | A |
-| RecSys '25/'26/'23/'21/'20 | ACM RecSys | Q1 | **A*** |
-| SIGIR '23 | ACM SIGIR | Q1 | **A*** |
-| UMAI 2024 | Springer User Modeling & User-Adapted Interaction | Q1 | — |
-| J. Big Data 2019 | SpringerOpen | Q1 | C |
-| ESWA 2023 | Elsevier Expert Systems with Applications | **Q1** | B |
+| TOIS 2022 (x2) | ACM Trans. on Information Systems | Q1 (tài liệu cũ) | không có CORE rank |
+| TORS 2024 | ACM Trans. on Recommender Systems | chưa xác minh | không có CORE rank |
+| RecSys '25/'26/'23/'21/'20 | ACM RecSys | — | CORE2023/ICORE2026 A; '20 từng B |
+| SIGIR '23 | ACM SIGIR | Q1 (tài liệu cũ) | chưa xác minh trong đợt này |
+| UMAI 2024 | Springer User Modeling & User-Adapted Interaction | Q1 (tài liệu cũ) | không có CORE rank |
+| J. Big Data 2019 | SpringerOpen | Q1 (tài liệu cũ) | C |
+| ESWA 2023 | Elsevier Expert Systems with Applications | Q1 (tài liệu cũ) | B (tài liệu cũ) |
 
-> **Yêu cầu Think–Check–Submit** (ghi dưới bảng): mọi bài đều là **bản nhà xuất bản** (không arXiv — đã loại `10.48550/arxiv.2011.07931`), DOI resolve được, có footer bản quyền ACM/Springer trên PDF. Đóng góp: **10/10 bài ≥ Q1**, trong đó **9 bài CORE A*/A**, 1 bài Q1 chưa xếp CORE (UMAI 2024).
+> **Yêu cầu Think–Check–Submit** (ghi dưới bảng): mọi bài đều là **bản nhà xuất bản** (không arXiv — đã loại `10.48550/arxiv.2011.07931`), DOI resolve được, có footer bản quyền ACM/Springer trên PDF. Đóng góp: **10 bài Nhóm A**; 5 bài RecSys có CORE A hiện hành, 5 bài tạp chí không có CORE rank.
 >
-> **Nguồn số liệu SCImago/CORE:** tra web tại `scimagojr.com` + `coreportal.org` trước khi dựng slide; chụp màn hình kết quả tra, dán vào speaker notes làm bằng chứng.
+> **Nguồn xếp hạng:** DOI/venue từ Crossref/OpenAlex; CORE portal cho RecSys. SCImago chặn truy cập trực tiếp nên Q1 của tạp chí chỉ ghi theo tài liệu cũ. CORE journal ranking đã ngừng từ 02/2022; không ghi "A* = Q1".
 
 ### Slide 7 — Ma trận tổng hợp (5 dòng, đúng format HD)
 
 | Tài liệu (uy tín) | Phương pháp | Kết quả | Hạn chế → gap |
 |---|---|---|---|
 | Wang et al. — **TOIS 2022 (Q1)** `10.1145/3569930` | So sánh protocol có/không global timeline; BPR, NeuMF, SASRec, LightGCN | Leakage thay đổi accuracy và thứ hạng | Chưa định nghĩa **chỉ số** đo rò rỉ |
-| Abdollahpouri et al. — **TOIS 2023 (Q1)** `10.1145/3637066` | Tách 4 yếu tố: data/algorithm/user-group/eval-strategy | Eval strategy giải thích phần lớn mâu thuẫn bias | Chưa gắn với quy mô Big Data |
-| Gusak, …, Frolov — **RecSys '25 (CORE A*)** `10.1145/3705328.3748164` | SASRec+/BERT4Rec/GRU4Rec × 8 dataset, RePlay | Split strategy thay đổi thứ hạng sequential | Chỉ sequential RS; H100 GPU |
-| Parajuli et al. — RecSys '26 (CORE A*) `10.1145/3773078.3831818` | Convergent validity của các thiết kế offline | Sparse ranking ≠ dense judgment | Chưa đo coverage/bias kèm rank |
-| Meng et al. — RecSys '20 (CORE A*) `10.1145/3383313.3418479` | So sánh split strategies | Split là lựa chọn thiết kế | Tiền thân, quy mô vừa |
+| Daniil et al. — **TORS 2(1), 2024** `10.1145/3637066` | Tách 4 yếu tố: data/algorithm/user-group/eval-strategy | Eval strategy giải thích phần lớn mâu thuẫn bias | Chưa gắn với quy mô Big Data |
+| Gusak, …, Frolov — **RecSys '25 (CORE A)** `10.1145/3705328.3748164` | SASRec+/BERT4Rec/GRU4Rec × 8 dataset, RePlay | Split strategy thay đổi thứ hạng sequential | Chỉ sequential RS; H100 GPU |
+| Parajuli et al. — RecSys '26 (CORE A) `10.1145/3773078.3831818` | Convergent validity của các thiết kế offline | Sparse ranking ≠ dense judgment | Chưa đo coverage/bias kèm rank |
+| Meng et al. — RecSys '20 (CORE2020 B; hiện A) `10.1145/3383313.3418479` | So sánh split strategies | Split là lựa chọn thiết kế | Tiền thân, quy mô vừa |
 
 > **Khoảng trống (đọc nguyên văn gap 3 phần — 237 từ, rút gọn còn ~80 từ cho slide):** Chưa có nghiên cứu nào đo **đồng thời** (i) đảo chiều thứ hạng, (ii) mức biến mất của thiên lệch phổ biến, (iii) chi phí Big Data — trên **cùng một pipeline**. Đo riêng lẻ thì không biết các hiệu ứng **cộng hưởng hay triệt tiêu nhau**.
 
@@ -196,7 +196,7 @@ Bảng 5 model × 3 cách chia (từ artifact cuối):
 
 ### Slide 15 — Q&A + Tài liệu tham khảo
 
-5 bài IEEE format, đúng `_manifest.json` (đã verify DOI + venue): [1] Wang TOIS 2022 · [2] Abdollahpouri TOIS 2023 · [3] Chen RecSys'25 · [4] RecSys'26 · [5] Harper & Konstan TIST 2015.
+5 bài IEEE format, đúng `_manifest.json` (đã verify DOI + venue): [1] Ji TOIS 41(3), 2023 · [2] Daniil TORS 2(1), 2024 · [3] Gusak RecSys'25 · [4] Parajuli RecSys'26 · [5] Harper & Konstan TIST 5(4), 2015.
 
 ---
 
@@ -221,7 +221,7 @@ Bảng 5 model × 3 cách chia (từ artifact cuối):
 | DIKW áp dụng đề tài, không chép định nghĩa | 3 | ✅ |
 | Phương pháp tư duy | 4 | ✅ |
 | W5H2 + chuỗi phát biểu vấn đề | 5 | ✅ |
-| ≥ 5 bài báo, IEEE, Q1/Q2 hoặc CORE A*/A/B + ảnh chụp + SCImago/CORE | 6, 15 | ✅ |
+| ≥ 5 bài báo, IEEE, venue/DOI rõ + ảnh chụp + bảng xếp hạng đã verify | 6, 15 | ✅ |
 | Ma trận (Tài liệu/Phương pháp/Kết quả/Hạn chế) + gap | 7 | ✅ |
 | Tiêu đề [cách làm]+[mục tiêu]+[phạm vi] | 8 | ✅ |
 | Mục tiêu gắn câu hỏi; thêm biến và H0/H1 | 8 | ✅ |
@@ -466,7 +466,7 @@ Quy tắc: title 30–32pt, thân card 20–24pt, **không quá 3 dòng/card, kh
 | 5 | W5H2 | 6 thẻ, mỗi thẻ 1 dòng | 20 |
 | **6** | **ĐẦU VÀO là gì** | 1 ảnh bảng dữ liệu 4 cột + 4 số lớn (25.000.095 · 162.541 · 59.047 · 24,8 năm) | 22 |
 | **7** | **ĐẦU RA là gì** | 4 thẻ O1–O4 kèm tên file: `audit_report.json` · `src/audit/leakage.py` · `GiaoThuc_3Buoc` · `runs/` + Streamlit | 20 |
-| 8 | Tài liệu — Nhóm A | 3 số lớn: 10 bài · 9 CORE A*/A · 0 arXiv + bảng 3 dòng theo venue | 20 |
+| 8 | Tài liệu — Nhóm A | 3 số lớn: 10 bài · 5 RecSys CORE A · 0 arXiv + bảng 3 dòng theo venue | 20 |
 | **9** | **Baseline ↔ bài báo** | bảng 5 dòng: mô hình · tầng · bài gốc (DOI) · bài corpus dùng nó | 18–20 |
 | 10 | Ma trận tài liệu | 5 dòng × 4 cột, **mỗi ô có số cụ thể** (xem §9.2) | 18 |
 | 11 | Khoảng trống | 3 gạch đầu dòng + 1 câu Critical Gap | 22 |
@@ -484,7 +484,7 @@ Quy tắc: title 30–32pt, thân card 20–24pt, **không quá 3 dòng/card, kh
 - **A1** — Bảng kết quả đầy đủ 5 mô hình × 3 split × 10 cột (NDCG/MRR/Đa dạng).
 - **A2** — Bảng kiểm định 20 cặp: p, 95% CI, rank-biserial r.
 - **A3** — Bảng tham số chi tiết từng mô hình + cấu hình máy.
-- **A4** — Bảng 13 tài liệu đầy đủ: venue, năm, DOI, CORE/SCImago, vai trò.
+- **A4** — Bảng 13 tài liệu đầy đủ: venue, năm, DOI, xếp hạng đã verify, vai trò.
 
 Nếu slide 10 tràn khi để 20pt → tách thành 10a (S3, S4) và 10b (S5, S6, S12), tổng 21 slide.
 

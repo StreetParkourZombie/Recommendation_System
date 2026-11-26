@@ -10,6 +10,9 @@ Giảng viên: TS. Trần Minh Thái · Khoa CNTT · HUFLIT
 Vào: bảng chấm 25.000.095 dòng · Ra: phiếu chẩn đoán cho từng cách chia
 Sinh viên: Trần Khôi Nguyên (MIT26004) · HUFLIT · 11/2026
 Trọng tâm: quy trình kiểm tra, không phải demo hạ tầng.
+--- NOTES ---
+Chào hội đồng. Đề tài nhận vào một bảng chấm phim, trả ra một phiếu chẩn đoán cho mỗi cách chia dữ liệu. Tiêu đề gồm phương pháp + mục tiêu + phạm vi. Không nhận mô hình gợi ý mới; mô hình chỉ là công cụ để kiểm tra cách chia.
+
 ===== SLIDE 2 =====
 Bố cục trình bày
 2 / 20
@@ -37,6 +40,9 @@ KẾT LUẬN
 Tự đánh giá
 Giới hạn và hướng thêm
 12 phút trình bày + 5–8 phút hỏi đáp. Chương 3 nhận nhiều thời gian nhất.
+--- NOTES ---
+Bố cục bám hướng dẫn: 20/30/45/5. Chương 3 dài nhất vì ở đó nói rõ input, output, cách đo và kết quả.
+
 ===== SLIDE 3 =====
 Từ dữ liệu đến quyết định
 Có gì → thấy gì → hiểu gì → làm gì
@@ -65,6 +71,9 @@ Xem rò rỉ trước, điểm số sau.
 Rồi xem bao nhiêu người được chấm.
 Lệch > 1,20 thì cấm nói 'tốt hơn'.
 8,76% ở đây là dòng test trỏ tới phim chưa từng có trong train, không phải 'người dùng chưa chấm phim đó'.
+--- NOTES ---
+Bốn bước DIKW. Con số 8,76% tính trên dòng test, so với toàn bộ train — gọi là phim mới hoàn toàn (item cold-start). Câu cũ 'người dùng chưa từng chấm' là sai: mọi cặp user-item trong test đều chưa từng được chấm, nếu hiểu vậy phải là 100%.
+
 ===== SLIDE 4 =====
 Cách tư duy áp dụng
 Có quy luật sẵn · nhìn nhiều lần · thấy lạ thì kiểm tra lại
@@ -76,8 +85,8 @@ Có quy luật sẵn
 3. Thấy khác thì sửa cách hiểu
 Số thật từ đề tài
 Bài trước: so công bằng cần cùng mốc thời gian.
-Random lộ 98,92%; giữ cuối lộ 0%.
-Một trường hợp ngược đủ bác cách hiểu cũ.
+Random lộ 98,92%; giữ cuối 0%.
+Một ca ngược đủ bác cách hiểu cũ.
 Cách 2 · CHỦ ĐẠO
 Nhìn nhiều rồi kết luận
 1. Thử nhiều trường hợp
@@ -85,8 +94,8 @@ Nhìn nhiều rồi kết luận
 3. Kết luận từ dữ liệu thật
 Số thật từ đề tài
 3 cách chia × 5 mô hình × 25 triệu dòng.
-Điểm đổi theo cách chia, không chỉ theo mô hình.
-Chọn cách làm này vì số liệu tự nói.
+Điểm đổi theo cách chia, không chỉ mô hình.
+Chọn cách này vì số liệu tự nói.
 Cách 3
 Thấy lạ → đoán → đếm
 1. Thấy điểm bất thường
@@ -94,11 +103,14 @@ Thấy lạ → đoán → đếm
 3. Đếm lại để kiểm chứng
 Số thật từ đề tài
 Cùng ALS: 0,2581 rồi 0,0469.
-Đoán: trộn ngẫu nhiên để lộ tương lai.
-Đếm: 98,92% dòng test cũ hơn lượt mới nhất.
+Đoán: trộn ngẫu nhiên lộ tương lai.
+Đếm: 98,92% dòng test cũ hơn lượt mới.
 →
 →
 Cách 2 là cách làm chính. Cách 1 dùng lý thuyết có sẵn; cách 3 là bước kiểm chứng thêm.
+--- NOTES ---
+Diễn dịch: bài TOIS 41(3) gợi ý cần cùng mốc thời gian; thử trên dữ liệu thì random có SLI theo người 98,9158%, giữ lượt cuối 0%. Một phản ví dụ đủ bác cách hiểu 'cứ giữ cuối là rò rỉ'. Quy nạp là chủ đạo vì kết luận rút từ 3 cách chia × 5 mô hình. Suy đoán: thấy ALS rơi từ 0,2581 xuống 0,0469, đoán do trộn ngẫu nhiên, rồi đếm 98,9158% để xác nhận. Không đụng số cũ 0,2584/0,0474.
+
 ===== SLIDE 5 =====
 6 câu hỏi của bài toán
 Hỏi đúng thì làm đúng
@@ -128,6 +140,9 @@ Làm sao?
 Rò rỉ → số người → điểm số.
 3 cách chia × 5 mô hình.
 Chuỗi câu chuyện: thực trạng → hậu quả → tài liệu chưa giải quyết → đề tài làm gì.
+--- NOTES ---
+W5H2. Thực trạng: đa số bài dùng random hoặc giữ cuối. Hậu quả: điểm phóng đại và thứ hạng có thể đảo. Giải pháp: phiếu chẩn đoán gồm SLI + số người + kết luận.
+
 ===== SLIDE 6 =====
 Đầu vào là gì
 Một bảng chấm phim, bốn cột, 25 triệu dòng
@@ -146,25 +161,31 @@ userId | movieId | rating | timestamp
 2 | 2957 | 5,0 | 1995-01-10 09:14:33
 Mỗi dòng kể một chuyện: ai chấm · phim nào · mấy sao · lúc nào. Chỉ cần bốn cột này để tạo ba cách chia và chạy năm mô hình.
 Nguồn: MovieLens 25M · Harper & Konstan, TIST 5(4), 2015 · DOI 10.1145/2827872 · dữ liệu ẩn danh.
+--- NOTES ---
+Đây là đầu vào duy nhất. Không thêm ảnh, text hay metadata ngoài bốn cột. rating dùng ngưỡng ≥4 để coi là 'phim liên quan'. timestamp là mốc thời gian để kiểm tra rò rỉ.
+
 ===== SLIDE 7 =====
 Đầu ra là gì
 Bốn vật thể có tên file, có thể cầm được
 7 / 20
 O1 = audit_report.json · O2 = src/audit/leakage.py · O3 = giao thức 3 bước · O4 = scripts/ + runs/ + Streamlit.
+--- NOTES ---
+O1 = docs/Project/Main/Presentation/Slides/audit_report.json: một phiếu cho mỗi cách chia, có SAFE/WARN/BLOCK kèm lý do. O2 = src/audit/leakage.py: công thức SLI. O3 = giao thức ba bước. O4 = pipeline chạy lại được gồm scripts/, runs/ và Streamlit. Nói với hội đồng: đề tài trả về một nhãn cho mỗi cách chia, giống như bài phân loại ảnh trả về một nhãn cho mỗi ảnh.
+
 ===== SLIDE 8 =====
 Kiểm tra tài liệu
 10 bài đánh giá/chia tập · 3 bài gốc mô hình
 8 / 20
 10
 bài Nhóm A
-9
-CORE A*/A
+5
+RecSys CORE A
 0
 bài chỉ có arXiv
 Nguồn | Xếp hạng | Số bài
-ACM TOIS / TORS | Q1 · CORE A | 4
-ACM RecSys ('20, '21, '25, '26) | Q1 · CORE A* | 5
-Springer UMAI 2024 | Q1 | 1
+ACM TOIS / TORS | Q1: TOIS only | 4
+ACM RecSys ('20, '21, '25, '26) | CORE A (2020: B) | 5
+Springer UMAI 2024 | Q1 chưa verify | 1
 Cách lọc
 Chỉ giữ bản có thật
 Lấy bản ACM/IEEE/Springer có DOI.
@@ -172,6 +193,9 @@ Bỏ bản arXiv chưa duyệt.
 Ghi sha256 cho từng PDF.
 Mỗi bài có mã đối chiếu trong _manifest.json.
 Nhóm B gồm 3 bài gốc mô hình, đã verify DOI trên Crossref ngày 2026-11-24; chỉ trích, chưa tải PDF.
+--- NOTES ---
+Quy trình: DOI từ Crossref/OpenAlex → chỉ lấy bản nhà xuất bản → kiểm tra /Creator bằng pypdf → ghi sha256. CORE xếp hội nghị, không xếp tạp chí; CORE journal ranking đã ngừng từ 02/2022. RecSys hiện CORE2023/ICORE2026 A; RecSys '20 từng CORE2020 B. SJR Q1 của tạp chí chỉ ghi theo tài liệu cũ vì SCImago chặn truy cập trực tiếp. Không viện dẫn arXiv. Ba bài Nhóm B có DOI nhưng chưa có PDF trên máy, ghi rõ trạng thái referenced-not-downloaded.
+
 ===== SLIDE 9 =====
 Mô hình đối chuẩn đi với bài nào
 Mỗi mô hình có bài gốc hoặc khai báo rõ là sàn tầm thường
@@ -184,6 +208,9 @@ ALS implicit | Kinh điển | Hu et al., ICDM 2008 | [4] L246
 SASRec + CE | Mới | Kang & McAuley, ICDM 2018 | [1] · [3] dùng làm baseline
 DOI đầy đủ nằm ở phụ lục A4.
 [1] và [3] dùng SASRec làm baseline: trích [3] cho cách huấn luyện CE, trích bài ICDM 2018 cho kiến trúc. Không nhầm 'tái lập bài báo' với 'dùng mô hình của bài báo'.
+--- NOTES ---
+Group B: Sarwar et al., Item-based collaborative filtering, WWW 2001, DOI 10.1145/371920.372071. Hu, Koren, Volinsky, Collaborative Filtering for Implicit Feedback Datasets, ICDM 2008, DOI 10.1109/ICDM.2008.22. Kang & McAuley, Self-Attentive Sequential Recommendation, ICDM 2018, DOI 10.1109/ICDM.2018.00035. Random và MostPopular không có bài gốc thì nói thẳng, không bịa DOI.
+
 ===== SLIDE 10 =====
 Bài trước làm được gì, còn thiếu gì
 Con số lấy trực tiếp từ bản nhà xuất bản
@@ -195,6 +222,9 @@ Gusak, RecSys '25 | Khảo sát 75 bài + thử 3 mô hình chuỗi | 77,3% dùn
 Meng, RecSys '20 | Đổi cách chia, 230 mô hình | NMF 0,0879 → 0,1811 (2,06×); NeuMF 1,91× | Chưa so chi phí
 Parajuli, RecSys '26 | So đánh giá thưa và dày | Kendall τ 0,03–0,28; nhiều CI chứa 0 | Chưa gắn dữ liệu lớn
 Nhìn chung: đổi cách chia thì điểm đổi 1,9–2,1 lần (Meng) hoặc thứ hạng gần như không ăn khớp (Parajuli). Đề tài đo được 5,5 lần trên ALS.
+--- NOTES ---
+Số lấy từ Table 5 của Ji, L302/L518–522/L1223–1231 của Daniil, L279–281/L842/L992/L1856/L1864 của Gusak, Table 3 L594–641 của Meng, Table 2 L459–513 của Parajuli. Không bài nào báo thời gian chạy cạnh điểm số, không bài nào có SLI riêng theo từng người.
+
 ===== SLIDE 11 =====
 Khoảng trống đề tài lấp vào
 Ba cái còn thiếu, một cách làm
@@ -211,6 +241,9 @@ Lệch hơn 1,20 lần thì dừng, không nói 'tốt hơn'.
 Cần một phiếu chẩn đoán cho mỗi cách chia:
 rò rỉ → bao nhiêu người được chấm → kết luận. Xong mới đọc điểm.
 Đề tài không nhận mô hình mới, không nhận miền dữ liệu mới. Đóng góp là cách kiểm tra.
+--- NOTES ---
+Critical Gap = chưa có nghiên cứu nào đo cùng lúc rò rỉ theo từng người + thiên lệch + chi phí trên một pipeline dữ liệu lớn. Theo phân loại đóng góp của bài giảng: bài toán một phần, phương pháp chính, miền ứng dụng không, lý giải một phần.
+
 ===== SLIDE 12 =====
 Mục tiêu và câu hỏi
 Mỗi mục tiêu trả lời đúng một câu hỏi
@@ -237,6 +270,9 @@ RQ1 ↔ SO3: thứ hạng đổi bao nhiêu? · RQ2 ↔ SO4: độ phủ và m�
 RQ3 ↔ SO1: mỗi cách chia tốn bao nhiêu thời gian? · RQ4 ↔ SO2: giao thức 3 bước giữ tín hiệu đo ra sao?
 RQ5 (mở rộng, chưa cam kết): sang Amazon 2023 / Steam thì còn đúng không?
 Kiểm định: Wilcoxon từng cặp · Friedman khi ≥3 mô hình · bác bỏ H0 khi p < 0,05.
+--- NOTES ---
+Ánh xạ khép kín SO1↔RQ3, SO2↔RQ4, SO3↔RQ1, SO4↔RQ2. RQ5 để mở rộng, không gán SO. SO2 nặng 40% vì tạo ra SLI và giao thức. Mới 1 seed 42; chạy 20 cặp Wilcoxon và Friedman trên 5.000 user chung.
+
 ===== SLIDE 13 =====
 Đề tài này có đáng làm không
 Năm câu tự kiểm, mỗi câu có bằng chứng
@@ -257,6 +293,9 @@ Tiêu chí 5
 Dùng được
 Phiếu chẩn đoán dùng cho tập có mốc thời gian.
 FINER = Feasible · Interesting · Novel · Ethical · Relevant. Tên đầy đủ để trong ghi chú slide.
+--- NOTES ---
+Feasible dữ liệu và máy đã có. Interesting câu hỏi đúng cách đo. Novel chính là hai cách tính SLI cho kết luận ngược nhau ở leave-one-out. Ethical dữ liệu MovieLens ẩn danh. Relevant phiếu chẩn đoán dùng được cho bất kỳ tập có timestamp.
+
 ===== SLIDE 14 =====
 Quy trình chạy thật
 Bốn tầng, có đầu vào trái và đầu ra phải
@@ -274,6 +313,9 @@ Tầng 4
 Xem & kiểm định
 R + Streamlit + Wilcoxon.
 MapReduce xong 2026-11-04; container đã gỡ nhưng dựng lại được. 10/10 bước kiểm tra đạt; SASRec chạy GPU riêng.
+--- NOTES ---
+Bốn tầng: lưu trữ Parquet + Spark; xử lý MapReduce Java và PySpark local[4]; lưu chỉ số MongoDB; xem bằng R và Streamlit. Không nhầm đây là đóng góp — đây là cách chạy để có phiếu chẩn đoán.
+
 ===== SLIDE 15 =====
 Cách đo rò rỉ và độ đúng
 Công thức viết bằng lời, dễ nhớ
@@ -299,6 +341,9 @@ Coverage: bao nhiêu phim trong catalog được đề xuất.
 Novelty: phim ít người chấm thì điểm cao hơn.
 8,76% dòng test trỏ tới phim chưa từng có trong train — đây là phim mới hoàn toàn, không phải 'người dùng chưa chấm phim đó'.
 Ba ngưỡng 0,05 / 0,30 do đề tài tự đặt, không phải chuẩn có sẵn trên tạp chí.
+--- NOTES ---
+SLI_u = |{(u,i,t) trong test(u): t < t_max(u)}| / |test(u)|; SLI = trung bình trên user. SLI_global so với T_max(train), dấu < nghiêm ngặt; hai timestamp bằng nhau không tính rò rỉ. NDCG dùng log2(rank+1). Ngưỡng SAFE/WARN/BLOCK là do đề tài chọn, không phải từ TOIS 41(3). TOIS chỉ gợi ý nên quan sát mốc thời gian toàn cục và cũng thừa nhận giữ lượt cuối có nét tương tự.
+
 ===== SLIDE 16 =====
 Năm mô hình dùng để thử
 Ba nhóm rõ ràng, cùng seed, cùng top-10
@@ -314,23 +359,30 @@ ALS học từ lịch sử chấm ẩn.
 Mới
 SASRec + CE
 Đoán phim tiếp theo bằng self-attention.
-Chạy riêng trên GPU, không so thời gian CPU.
+Đã đo thêm chi phí trên cùng RTX 4050.
 Cùng settings: k = 10 · seed 42 · rating ≥ 4 là liên quan.
 ALS rank 16, alpha 10 · ItemKNN 100 hàng xóm · SASRec độ dài 50, 1 block, 1 head, lr 0,001.
 Bốn mô hình chạy Spark CPU local[4]; SASRec chạy RTX 4050 6 GB.
-Tham số chi tiết hơn ở phụ lục A3. Không dùng EASE, không so thời gian CPU với GPU.
+Riêng benchmark chi phí: cả 5 mô hình chạy cùng RTX 4050 6 GB.
+Tham số chi tiết hơn ở phụ lục A3. Không dùng EASE. Không so thời gian CPU với GPU ở bảng chất lượng.
+--- NOTES ---
+SASRec + CE là đối chuẩn SOTA chạy lại, không phải mô hình thắng. Tuning budget = 0 cho SASRec theo run; các baseline dùng cấu hình cố định. Đợt benchmark riêng dùng cùng RTX 4050 cho cả 5 mô hình; chỉ báo chi phí, không thay điểm số canonical, không so với runtime CPU ở bảng chất lượng.
+
 ===== SLIDE 17 =====
 Kết quả: chia khác, điểm đổi
-Số thật 20/11/2026 · NDCG@10
+Số thật 26/11/2026 · NDCG@10
 17 / 20
 Giữ cuối: gộp 99,9988%, riêng từng người 0% — hai cách đếm cho kết luận ngược nhau.
-Mô hình | Trộn ngẫu nhiên | Theo mốc thời gian | Giữ lượt cuối
+Model | Random 80/20 | Temporal | Leave-one-out
 ItemKNN | 0,2679 | 0,1409 | 0,0461
 ALS | 0,2581 | 0,1332 | 0,0469
-SASRec + CE | 0,0163 | 0,0187 | 0,0067
+SASRec + CE | 0,1570 | 0,1596 | 0,0904
 MostPopular | 0,0852 | 0,0455 | 0,0183
 Random | 0,0003 | 0,0009 | 0,0001
 Phiếu chẩn đoán: trộn ngẫu nhiên BLOCK (SLI 98,92%); theo mốc thời gian BLOCK (chỉ 6.214 người, ít hơn 25,5 lần); giữ cuối BLOCK khi so sánh (95.977 người, ít hơn 1,65 lần).
+--- NOTES ---
+Số NDCG lấy từ runs/20261126_134605.../comparison.json (SASRec sau sửa target: run 20261126_122314...). Mỗi split tính trên đúng tập người đủ điều kiện của split đó, nên không được coi là so sánh ghép cặp giữa các split. ItemKNN dẫn random, SASRec dẫn temporal và LOO; ALS vs ItemKNN LOO p = 0,153, CI chứa 0. Mới 1 seed, tuning 0, eval subset; không báo Mean±Std. Bảng đầy đủ 10 cột ở A1; 20 cặp kiểm định ở A2.
+
 ===== SLIDE 18 =====
 Hiệu quả, rủi ro, kế hoạch
 Chặn sớm để khỏi kết luận sai
@@ -353,6 +405,9 @@ Mốc | Việc làm | Kết quả
 03/2027 | Phản biện nội bộ | Bản sửa
 06/2027 | Bảo vệ | Slide + demo
 Máy: laptop i7-13620H · 32 GB · RTX 4050 6 GB · không dùng cloud. Mã: https://github.com/StreetParkourZombie/Recommendation_System
+--- NOTES ---
+ROI ở đây là tránh kết luận sai, không phải tối ưu điểm số. Kế hoạch 5 mốc đến 06/2027. RQ5 sang tập khác để mở rộng, không cam kết trong đề cương.
+
 ===== SLIDE 19 =====
 Tự đánh giá và giới hạn
 Nói thẳng điều đã làm và chưa làm
@@ -372,11 +427,14 @@ G1–G5 đến 06/2027.
 Còn việc
 Hướng thêm
 Thêm seed, thêm tập.
-Độ bộ nhớ, chỉnh SASRec.
+Chỉnh SASRec, thêm so sánh.
 Giới hạn nói thẳng: local[4] không phải cụm; container MapReduce đã gỡ; mới 1 seed; không báo Mean±Std.
-Không so thời gian CPU với GPU; không đo bộ nhớ; không chạy Nemenyi; chưa đo 'bất ngờ' vì thiếu mô hình mốc.
+Không so thời gian CPU với GPU ở bảng chất lượng; đã có benchmark chi phí riêng trên cùng GPU. Chưa chạy Nemenyi; chưa đo 'bất ngờ' vì thiếu mô hình mốc.
 Không nhận tái lập SOTA đầy đủ. Muốn chắc hơn thì thêm seed, thêm tập dữ liệu, đo thêm bộ nhớ.
 Bốn nhóm an toàn: dữ liệu · thiết kế · đo lường · thống kê — mới đáp ứng một phần, cách giảm rủi ro ghi ngay dòng trên.
+--- NOTES ---
+Đưa giới hạn trước khi hội đồng hỏi. Đã đo RAM/VRAM/đĩa ở benchmark chi phí riêng, nhưng vẫn không overclaim về ổn định hay SOTA replication.
+
 ===== SLIDE 20 =====
 Hỏi và đáp
 13 bài: 10 bài đánh giá + 3 bài gốc mô hình
@@ -389,7 +447,7 @@ Hỏi và đáp
 [A5] | Chen, TOIS 41(3), 2023 · 10.1145/3564284
 [A6] | Klimashevskaia, UMAI 34(5), 2024 · 10.1007/s11257-024-09406-0
 [A7] | Meehan & Pauwels, RecSys '25 · 10.1145/3705328.3748035
-[A8] | Shi, TOIS 42(2), 2024 · 10.1145/3618107
+[A8] | Shi, TOIS 42(2), 2023 · 10.1145/3618107
 [A9] | Tamm, RecSys '21 · 10.1145/3460231.3478848
 [A10] | Meng, RecSys '20 · 10.1145/3383313.3418479
 [B1] | Sarwar, WWW 2001 · 10.1145/371920.372071
@@ -403,6 +461,9 @@ Mới 1 seed → chưa nói ổn định.
 SASRec là đối chuẩn, không phải mô hình thắng.
 Nguồn dữ liệu: Harper & Konstan, TIST 5(4), 2015 · DOI 10.1145/2827872.
 Mã: https://github.com/StreetParkourZombie/Recommendation_System
+--- NOTES ---
+Nhóm B chỉ trích, chưa tải PDF; manifest ghi referenced-not-downloaded. Mọi DOI đã verify Crossref 2026-11-24. Không dùng arXiv cho cơ sở trích dẫn.
+
 ===== SLIDE 21 =====
 Bảng kết quả đầy đủ
 Phụ lục A1
@@ -410,12 +471,15 @@ A1 / 4
 Mô hình | NDCG t | NDCG g | NDCG c | MRR t | MRR g | MRR c | Đa dạng t | Đa dạng g | Đa dạng c
 ItemKNN | 0,2679 | 0,1409 | 0,0461 | 0,4604 | 0,2644 | 0,0330 | 0,7878 | 0,7921 | 0,7891
 ALS | 0,2581 | 0,1332 | 0,0469 | 0,4342 | 0,2491 | 0,0328 | 0,7440 | 0,7351 | 0,7472
-SASRec + CE | 0,0163 | 0,0187 | 0,0067 | 0,0380 | 0,0449 | 0,0043 | 0,8234 | 0,8149 | 0,8240
+SASRec + CE | 0,1570 | 0,1596 | 0,0904 | 0,2979 | 0,3041 | 0,0672 | 0,7190 | 0,7564 | 0,7221
 MostPopular | 0,0852 | 0,0455 | 0,0183 | 0,1751 | 0,0964 | 0,0123 | 0,7648 | 0,7883 | 0,7648
 Random | 0,0003 | 0,0009 | 0,0001 | 0,0009 | 0,0023 | 0,0001 | 0,8410 | 0,8296 | 0,8400
 ItemKNN − ALS | +0,0098 | +0,0077 | −0,0008 | +0,0262 | +0,0153 | +0,0002 | +0,0438 | +0,0570 | +0,0419
 t = trộn ngẫu nhiên · g = theo mốc thời gian · c = giữ lượt cuối. Đa dạng@10 = trung bình 1 − Jaccard(bộ thể loại) trên 5.000 người.
 Random có độ đa dạng cao nhất mà NDCG ≈ 0 → đa dạng không đồng nghĩa tốt. Bất ngờ (serendipity) chưa đo.
+--- NOTES ---
+Nguồn runs/20261126_134605.../comparison.json, năm summary tương ứng (SASRec run 20261126_122314...). Mỗi split tính trên tập người đủ điều kiện riêng; không so chéo giữa các split như phép thử ghép cặp.
+
 ===== SLIDE 22 =====
 20 cặp kiểm định
 Phụ lục A2
@@ -425,10 +489,10 @@ random: ALS – Pop | 158.626 | < 1e-300 | 0,1718 … 0,1740 | 0,696
 random: ALS – Random | 158.626 | < 1e-300 | 0,2567 … 0,2589 | 0,999
 random: KNN – Pop | 158.692* | < 1e-300 | 0,1816 … 0,1838 | 0,736
 random: ALS – KNN | 158.626 | 2,84e-60 | −0,0109 … −0,0089 | −0,030
-random: SASRec – Pop | 158.472 | < 1e-300 | −0,0696 … −0,0683 | −0,739
-random: SASRec – ALS | 158.472 | < 1e-300 | −0,2431 … −0,2409 | −0,938
-random: SASRec – Random | 158.472 | < 1e-300 | 0,0157 … 0,0162 | 0,955
-random: SASRec – KNN | 158.472 | < 1e-300 | −0,2531 … −0,2507 | −0,942
+random: SASRec – Pop | 158.472 | < 1e-300 | 0,0708 … 0,0727 | 0,348
+random: SASRec – ALS | 158.472 | < 1e-300 | −0,1025 … −0,1001 | −0,374
+random: SASRec – Random | 158.472 | < 1e-300 | 0,1558 … 0,1575 | 0,996
+random: SASRec – KNN | 158.472 | < 1e-300 | −0,1125 … −0,1099 | −0,356
 temporal: ALS – Pop | 6.214 | 1,12e-297 | 0,0833 … 0,0924 | 0,646
 temporal: ALS – Random | 6.214 | < 1e-300 | 0,1274 … 0,1371 | 0,986
 temporal: KNN – Pop | 6219* | < 1e-300 | 0,0909 … 0,0999 | 0,702
@@ -437,11 +501,14 @@ LOO: ALS – Pop | 95.977 | < 1e-300 | 0,0276 … 0,0297 | 0,531
 LOO: ALS – Random | 95.977 | < 1e-300 | 0,0458 … 0,0479 | 0,996
 LOO: KNN – Pop | 96003* | < 1e-300 | 0,0268 … 0,0289 | 0,517
 LOO: ALS – KNN | 95.977 | 0,153 | −0,0003 … 0,0018 | 0,005
-LOO: SASRec – Pop | 95.938 | 2,47e-202 | −0,0123 … −0,0108 | −0,450
-LOO: SASRec – ALS | 95.938 | < 1e-300 | −0,0413 … −0,0391 | −0,767
-LOO: SASRec – Random | 95.938 | 2,25e-225 | 0,0062 … 0,0070 | 0,972
-LOO: SASRec – KNN | 95.938 | < 1e-300 | −0,0405 … −0,0383 | −0,766
+LOO: SASRec – Pop | 95.938 | < 1e-300 | 0,0706 … 0,0737 | 0,703
+LOO: SASRec – ALS | 95.938 | < 1e-300 | 0,0420 … 0,0450 | 0,400
+LOO: SASRec – Random | 95.938 | < 1e-300 | 0,0889 … 0,0918 | 0,998
+LOO: SASRec – KNN | 95.938 | < 1e-300 | 0,0428 … 0,0459 | 0,391
 Wilcoxon signed-rank hai phía + CI 95% + rank-biserial r. n có dấu * là số người của ItemKNN/MostPopular (viết không dấu chấm ngàn); các dòng khác là của ALS. ALS – KNN ở LOO: p = 0,153, CI chứa 0.
+--- NOTES ---
+Nguồn runs/20261126_134612_12_paired_stats_54c01e2b/outputs/paired_stats.json. Friedman riêng: chi2 = 7017,283 / 4205,956 / 773,127; Nemenyi chưa chạy.
+
 ===== SLIDE 23 =====
 Tham số và cấu hình máy
 Phụ lục A3
@@ -451,14 +518,18 @@ Random | seed 42; chọn đều từ catalog | FULL 162.541 người | 48,1 / 17
 MostPopular | xếp theo số lượt chấm | FULL 162.541 người | 10,5 / 2,5 / 3,8 s
 ItemKNN | 100 hàng xóm; cosine | FULL 162.541 người | 203,1 / 88,0 / 172,3 s
 ALS | rank 16; maxIter 8; alpha 10; reg 0,05 | FULL 162.541 người | 103,7 / 65,9 / 91,6 s
-SASRec + CE | maxlen 50; 1 block; 1 head; lr 0,001 | FULL 162.541 người | 558,2 / 332,1 / 564,1 s GPU
-Hạng mục | Giá trị
-Spark | 4.2.0 · local[4] · driver 6g · CPU
-SASRec CUDA | torch 2.14.1+cu126 · CUDA 12.6 · RTX 4050 Laptop 6.140 MiB
-Ngưỡng liên quan | rating ≥ 4,0
-Ngưỡng min_train | 5 lượt
-Seed | 42 · một seed duy nhất
-Tuning budget | SASRec 0; baseline giữ cấu hình cố định
+SASRec + CE | maxlen 50; 1 block; 1 head; lr 0,001 | FULL 162.541 người | 2056,0 / 1042,0 / 1795,5 s GPU
+Mô hình | Tổng 3 split (s) | RAM max (MB) | VRAM max (MiB) | Đọc/ghi đĩa (MB) | Tác vụ fit/score/eval
+MostPopular | 0,91 | 2.878,88 | 2.111,30 | 0,00 / 0,02 | 3 / 462.921 / 462.921
+Random | 441,11 | 2.287,23 | 2.110,90 | 2.259,58 / 467,68 | 0 / 462.921 / 462.921
+ALS_implicit | 382,73 | 2.297,17 | 2.481,19 | 214,28 / 497,87 | 48 / 462.921 / 462.921
+ItemKNN_cosine | 1.204,83 | 10.543,03 | 2.176,82 | 3.042,71 / 1.800,45 | 32.298.636 / 462.921 / 462.921
+SASRec_CE | 1.269,70 | 10.722,14 | 2.119,20 | 823,06 / 1.377,34 | 12 / 0 / 0
+Bảng dưới: benchmark chi phí riêng, 5 mô hình × 3 split, cùng RTX 4050 6 GB. Nguồn reports/gpu_cost_benchmark.json.
+--- NOTES ---
+Bảng trên: t/g/c = trộn ngẫu nhiên / theo mốc thời gian / giữ lượt cuối. Spark 4.2.0 local[4] driver 6g; SASRec CUDA torch 2.14.1+cu126, CUDA 12.6, RTX 4050 Laptop 6.140 MiB; rating >= 4.0; min_train 5; seed 42; tuning budget 0.
+Bảng dưới: benchmark_gpu_cost_20261125_224924, 15/15 COMPLETED, 5 mô hình × 3 split trên cùng RTX 4050. benchmark_wall_seconds = 1015,43 là thời gian session resume, không phải tổng 2 session. RAM lấy tại ranh giới phase; VRAM là peak allocated; 4 baseline dùng implementation GPU mới chỉ để đo chi phí, ItemKNN dùng item-blocked sparse co-count block=2048, không phải scipy canonical. ndcg10_probe chỉ sanity check; NDCG canonical vẫn ở comparison.json. Không so bảng này với runtime CPU ở bảng trên.
+
 ===== SLIDE 24 =====
 13 tài liệu đầy đủ
 Phụ lục A4
@@ -471,10 +542,12 @@ A4 | Parajuli — Convergent Validity | ACM RecSys '26 | 10.1145/3773078.3831818
 A5 | Chen — Bias and Debias | ACM TOIS 41(3), 2023 | 10.1145/3564284
 A6 | Klimashevskaia — Survey | Springer UMAI 34(5), 2024 | 10.1007/s11257-024-09406-0
 A7 | Meehan — Cold-Start Bias | ACM RecSys '25 | 10.1145/3705328.3748035
-A8 | Shi — Relieving Popularity Bias | ACM TOIS 42(2), 2024 | 10.1145/3618107
+A8 | Shi — Relieving Popularity Bias | ACM TOIS 42(2), 2023 | 10.1145/3618107
 A9 | Tamm — Quality Metrics | ACM RecSys '21 | 10.1145/3460231.3478848
 A10 | Meng — Data Splitting | ACM RecSys '20 | 10.1145/3383313.3418479
 B1 | Sarwar — Item-based CF | ACM WWW 2001 | 10.1145/371920.372071
 B2 | Hu — Implicit Feedback | IEEE ICDM 2008 | 10.1109/ICDM.2008.22
 B3 | Kang — SASRec | IEEE ICDM 2018 | 10.1109/ICDM.2018.00035
 Nhóm A = đánh giá/chia tập. Nhóm B = bài gốc mô hình. B1–B3 verify Crossref 2026-11-24; PDF chưa tải, trạng thái referenced-not-downloaded.
+--- NOTES ---
+Mọi DOI đều kiểm tra qua api.crossref.org trước khi ghi. Không dùng bản arXiv làm trích dẫn chính.

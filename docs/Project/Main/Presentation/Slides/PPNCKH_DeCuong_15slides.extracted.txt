@@ -162,14 +162,14 @@ Chương 2 — 10 bài bản nhà xuất bản, không dùng arXiv
 6 / 15
 10
 bài được giữ lại
-9
-bài CORE A*/A
+5
+bài RecSys CORE A
 0
 bài chỉ có arXiv
 Nguồn | Xếp hạng | Số bài
-ACM TOIS / TORS | Q1 · CORE A | 4
-ACM RecSys ('25, '26, '21, '20) | Q1 · CORE A* | 5
-Springer UMAI 2024 | Q1 · CORE — | 1
+ACM TOIS / TORS | Q1: TOIS only | 4
+ACM RecSys ('20, '21, '25, '26) | CORE A (2020: B) | 5
+Springer UMAI 2024 | Q1 chưa verify | 1
 Cách làm
 Kiểm tra từng bài
 10/10 là bản nhà xuất bản.
@@ -181,7 +181,7 @@ Zotero: rò rỉ 1 · thiên lệch 5 · chia tập 4
 Mã đối chuẩn: github.com/putatu/dataLeakageRec
 Chụp trang đầu từng PDF có trong phụ lục. Tìm theo 3 trục: bài toán – cách làm – phạm vi.
 --- NOTES ---
-Quy trình tìm: DOI từ OpenAlex/Unpaywall → chỉ lấy bản nhà xuất bản → kiểm tra /Creator → tra SCImago/CORE → ghi manifest sha256. 10 bài, 9 bài CORE A*/A. Mã nguồn bài đối chuẩn: github.com/putatu/dataLeakageRec.
+Quy trình tìm: DOI từ OpenAlex/Unpaywall → chỉ lấy bản nhà xuất bản → kiểm tra /Creator → DOI/venue từ Crossref/OpenAlex → ghi manifest sha256. 10 bài, 5 bài RecSys CORE A hiện hành. Mã nguồn bài đối chuẩn: github.com/putatu/dataLeakageRec.
 
 ===== SLIDE 7 =====
 Bảng tổng hợp và khoảng trống
@@ -200,7 +200,7 @@ Meng, RecSys '20 | So sánh cách chia tập | Chia tập là lựa chọn thi�
 [4] RecSys '26: chưa gắn Big Data; thiếu bias quy mô lớn
 Khoảng trống: chưa có nghiên cứu đo đồng thời đổi thứ hạng + thiên lệch + chi phí trên cùng một pipeline dữ liệu lớn. Đề tài bổ sung SLI theo lịch sử từng người; KHÔNG nhận mô hình mới hay miền mới.
 --- NOTES ---
-Bảng 5 bài lấy từ synthesis matrix 10 bài cuối; S13/S14 chỉ đối chiếu bảo vệ. 4 ảnh là câu hạn chế cắt từ bản nhà xuất bản, có trang nguồn trong phụ lục. Cột hạn chế là nền trực tiếp của Critical Gap: (i) đổi thứ hạng, (ii) popularity bias định lượng, (iii) chi phí trên pipeline Big Data. Ngoài ra đề tài bổ sung SLI theo lịch sử từng người: Ji có định nghĩa rò rỉ toàn cục nhưng chưa có SLI tương đối. Chi phí ở đây là runtime đã đo; bộ nhớ và so sánh CPU/GPU chưa đo, nên không overclaim. 07_Gap có bảng trích dẫn cũ (Wang/Abdollahpouri, TOIS 41(2), TIST 6(4)); slide dùng final list từ 03_Tai_lieu_tham_khao. Đóng góp theo 4 loại của bài giảng: bài toán một phần, phương pháp SLI/giao thức, miền ứng dụng không, lý giải một phần.
+Bảng 5 bài lấy từ synthesis matrix 10 bài cuối; S13/S14 chỉ đối chiếu bảo vệ. 4 ảnh là câu hạn chế cắt từ bản nhà xuất bản, có trang nguồn trong phụ lục. Cột hạn chế là nền trực tiếp của Critical Gap: (i) đổi thứ hạng, (ii) popularity bias định lượng, (iii) chi phí trên pipeline Big Data. Ngoài ra đề tài bổ sung SLI theo lịch sử từng người: Ji có định nghĩa rò rỉ toàn cục nhưng chưa có SLI tương đối. Chi phí ở đây là runtime đã đo; bộ nhớ và so sánh CPU/GPU chưa đo, nên không overclaim. 07_Gap có bảng trích dẫn cũ (Wang/Abdollahpouri, TOIS 41(2), TIST 6(4)) — đã hiệu đính; slide dùng final list từ 03_Tai_lieu_tham_khao. Đóng góp theo 4 loại của bài giảng: bài toán một phần, phương pháp SLI/giao thức, miền ứng dụng không, lý giải một phần.
 
 ===== SLIDE 8 =====
 Mục tiêu và câu hỏi

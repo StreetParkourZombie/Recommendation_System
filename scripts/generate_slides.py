@@ -769,15 +769,15 @@ notes(s, "O1 = docs/Project/Main/Presentation/Slides/audit_report.json: một "
 s = add_slide("Kiểm tra tài liệu", "10 bài đánh giá/chia tập · 3 bài gốc mô hình")
 add_stat_card(s, 0.60, 1.42, 3.90, 0.92, "10", "bài Nhóm A", ACCENT, BLUE_PALE,
               name="decor_doc_n")
-add_stat_card(s, 4.70, 1.42, 3.90, 0.92, "9", "CORE A*/A", TEAL, TEAL_PALE,
+add_stat_card(s, 4.70, 1.42, 3.90, 0.92, "5", "RecSys CORE A", TEAL, TEAL_PALE,
               name="decor_doc_quality")
 add_stat_card(s, 8.80, 1.42, 3.90, 0.92, "0", "bài chỉ có arXiv", ORANGE,
               ORANGE_PALE, name="decor_doc_arxiv")
 add_table(s, [
     ["Nguồn", "Xếp hạng", "Số bài"],
-    ["ACM TOIS / TORS", "Q1 · CORE A", "4"],
-    ["ACM RecSys ('20, '21, '25, '26)", "Q1 · CORE A*", "5"],
-    ["Springer UMAI 2024", "Q1", "1"],
+    ["ACM TOIS / TORS", "Q1: TOIS only", "4"],
+    ["ACM RecSys ('20, '21, '25, '26)", "CORE A (2020: B)", "5"],
+    ["Springer UMAI 2024", "Q1 chưa verify", "1"],
 ], 0.60, 2.54, 7.20, 2.30, col_widths=[4.0, 2.0, 1.0],
     header_size=14, body_size=14, name="decor_doc_table")
 add_card(s, 8.05, 2.54, 4.70, 2.90, ACCENT, BLUE_PALE,
@@ -792,9 +792,12 @@ add_banner(s, 0.60, 5.66, 12.15, 0.70,
            "2026-11-24; chỉ trích, chưa tải PDF.",
            fill=PAPER, size=14, color=GREY, name="decor_doc_footer")
 notes(s, "Quy trình: DOI từ Crossref/OpenAlex → chỉ lấy bản nhà xuất bản → "
-         "kiểm tra /Creator bằng pypdf → tra SCImago/CORE → ghi sha256. "
-         "Không viện dẫn arXiv. Ba bài Nhóm B có DOI nhưng chưa có PDF trên "
-         "máy, ghi rõ trạng thái referenced-not-downloaded.")
+         "kiểm tra /Creator bằng pypdf → ghi sha256. CORE xếp hội nghị, không "
+         "xếp tạp chí; CORE journal ranking đã ngừng từ 02/2022. RecSys hiện "
+         "CORE2023/ICORE2026 A; RecSys '20 từng CORE2020 B. SJR Q1 của tạp chí "
+         "chỉ ghi theo tài liệu cũ vì SCImago chặn truy cập trực tiếp. Không "
+         "viện dẫn arXiv. Ba bài Nhóm B có DOI nhưng chưa có PDF trên máy, ghi "
+         "rõ trạng thái referenced-not-downloaded.")
 
 # ---- S9 ----
 s = add_slide("Mô hình đối chuẩn đi với bài nào",
@@ -1150,7 +1153,7 @@ refs = [
     ("[A5]", "Chen, TOIS 41(3), 2023 · 10.1145/3564284"),
     ("[A6]", "Klimashevskaia, UMAI 34(5), 2024 · 10.1007/s11257-024-09406-0"),
     ("[A7]", "Meehan & Pauwels, RecSys '25 · 10.1145/3705328.3748035"),
-    ("[A8]", "Shi, TOIS 42(2), 2024 · 10.1145/3618107"),
+    ("[A8]", "Shi, TOIS 42(2), 2023 · 10.1145/3618107"),
     ("[A9]", "Tamm, RecSys '21 · 10.1145/3460231.3478848"),
     ("[A10]", "Meng, RecSys '20 · 10.1145/3383313.3418479"),
     ("[B1]", "Sarwar, WWW 2001 · 10.1145/371920.372071"),
@@ -1291,7 +1294,7 @@ refs_full = [
     ["A5", "Chen — Bias and Debias", "ACM TOIS 41(3), 2023", "10.1145/3564284"],
     ["A6", "Klimashevskaia — Survey", "Springer UMAI 34(5), 2024", "10.1007/s11257-024-09406-0"],
     ["A7", "Meehan — Cold-Start Bias", "ACM RecSys '25", "10.1145/3705328.3748035"],
-    ["A8", "Shi — Relieving Popularity Bias", "ACM TOIS 42(2), 2024", "10.1145/3618107"],
+    ["A8", "Shi — Relieving Popularity Bias", "ACM TOIS 42(2), 2023", "10.1145/3618107"],
     ["A9", "Tamm — Quality Metrics", "ACM RecSys '21", "10.1145/3460231.3478848"],
     ["A10", "Meng — Data Splitting", "ACM RecSys '20", "10.1145/3383313.3418479"],
     ["B1", "Sarwar — Item-based CF", "ACM WWW 2001", "10.1145/371920.372071"],

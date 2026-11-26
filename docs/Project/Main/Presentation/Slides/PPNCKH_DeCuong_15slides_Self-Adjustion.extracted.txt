@@ -81,29 +81,29 @@ Chuỗi phát biểu vấn đề: Thực trạng — đa số đánh giá trên 
 ===== SLIDE 6 =====
 6 / 15
 Nhóm tạp chí / hội nghị | SCImago | CORE | Số bài
-ACM TOIS / TORS (Trans. Information Systems, Rec. Systems) | Q1 | A | 4
-ACM RecSys ('25, '26, '23, '21, '20) | Q1 | A* | 5
-ACM SIGIR '23 | Q1 | A* | 1
-Springer UMAI 2024 / J. Big Data 2019 | Q1 | —/C | 2
+ACM TOIS / TORS | Q1: TOIS only | 4
+ACM RecSys ('20/'21/'23/'25/'26) | CORE A (2020: B) | 5
+ACM SIGIR '23 | Q1 (tài liệu cũ) | chưa verify | 1
+Springer UMAI 2024 / J. Big Data 2019 | Q1 (tài liệu cũ) | không CORE rank / C | 2
 Elsevier ESWA 2023 | Q1 | B | 1
 • 14/14 PDF là bản nhà xuất bản (verify /Creator: acmart · Springer · Elsevier)
-• 10/14 có DOI ACM DL; 9 bài CORE A*/A
+• 10/14 có DOI ACM DL; 5 bài RecSys CORE A hiện hành
 • Đã loại arXiv-only: 10.48550/arxiv.2011.07931 (không có bản tạp chí)
 • Think–Check–Submit: DOI resolve được; footer bản quyền ACM/Springer/Elsevier trên PDF
 • Manifest truy vết: _manifest.json (sha256 từng file, provenance từng bài)
 • Zotero/Mendeley: phân nhóm thẻ — leakage (5), bias (6), split (2), Big Data (2)
 Quản lý tài liệu & đánh giá độ uy tín
 --- NOTES ---
-Quy trình: (1) thu thập qua DOI từ OpenAlex/Unpaywall; (2) chỉ lấy bản nhà xuất bản, không preprint arXiv; (3) verify /Creator bằng pypdf để chắc bản thật; (4) tra SCImago + CORE; (5) ghi manifest với sha256. Kết quả: 14 bài, tất cả ≥ Q1 hoặc CORE B, 9 bài A*/A. Hội đồng có thể yêu cầu xem ảnh chụp — đã chuẩn bị 14 thumbnail trang đầu trong phụ lục.
+Quy trình: (1) thu thập qua DOI từ OpenAlex/Unpaywall; (2) chỉ lấy bản nhà xuất bản, không preprint arXiv; (3) verify /Creator bằng pypdf để chắc bản thật; (4) tra CORE cho hội nghị; (5) ghi manifest với sha256. Kết quả: 14 bài bản nhà xuất bản; 5 bài RecSys có CORE A hiện hành; tạp chí không có CORE rank; SJR Q1 chỉ theo tài liệu cũ. Hội đồng có thể yêu cầu xem ảnh chụp — đã chuẩn bị 14 thumbnail trang đầu trong phụ lục.
 
 ===== SLIDE 7 =====
 7 / 15
 Tài liệu | Phương pháp | Kết quả | Hạn chế → gap
-Wang et al. TOIS 2022 (Q1) | So sánh protocol có/không global timeline; 4 model DL | Leakage đổi accuracy + thứ hạng | Chưa định nghĩa CHỈ SỐ đo rò rỉ
-Abdollahpouri et al. TOIS 2023 (Q1) | Tách 4 yếu tố: data/algorithm/group/eval | Eval strategy giải thích mâu thuẫn bias | Chưa gắn quy mô Big Data
-Chen et al. RecSys '25 (A*) | SASRec+/BERT4Rec/GRU4Rec × 8 dataset | Split đổi thứ hạng sequential | Chỉ sequential RS; cần H100 GPU
-RecSys '26 (A*) | Convergent validity của thiết kế offline | Sparse ranking ≠ dense judgment | Chưa đo coverage/bias kèm rank
-RecSys '20 (A*) | So sánh split strategies | Split là lựa chọn thiết kế | Tiền thân, quy mô vừa
+Ji et al., TOIS 41(3), 2023 | So sánh protocol có/không global timeline; 4 model DL | Leakage đổi accuracy + thứ hạng | Chưa định nghĩa CHỈ SỐ đo rò rỉ
+Daniil et al., TORS 2(1), 2024 | Tách 4 yếu tố: data/algorithm/group/eval | Eval strategy giải thích mâu thuẫn bias | Chưa gắn quy mô Big Data
+Gusak et al., RecSys '25 (CORE A) | SASRec+/BERT4Rec/GRU4Rec × 8 dataset | Split đổi thứ hạng sequential | Chỉ sequential RS; cần H100 GPU
+Parajuli et al., RecSys '26 (CORE A) | Convergent validity của thiết kế offline | Sparse ranking ≠ dense judgment | Chưa đo coverage/bias kèm rank
+Meng et al., RecSys '20 (CORE2020 B; hiện A) | So sánh split strategies | Split là lựa chọn thiết kế | Tiền thân, quy mô vừa
 Khoảng trống: CHƯA có nghiên cứu nào đo ĐỒNG THỜI (i) đảo chiều thứ hạng, (ii) mức biến mất của thiên lệch phổ biến, (iii) chi phí Big Data — trên CÙNG pipeline. Đo riêng lẻ thì không biết các hiệu ứng CỘNG HƯỞNG hay TRIỆT TIÊU nhau.
 Ma trận tổng hợp & khoảng trống nghiên cứu
 --- NOTES ---
@@ -201,7 +201,7 @@ Phần tự đánh giá chiếm 5% thời lượng nhưng quan trọng: nêu th�
 15 / 15
 # | Tài liệu tham khảo (IEEE)
 [1] | Y. Wang et al., "A Critical Study on Data Leakage in Recommender System Offline Evaluation," ACM Trans. Inf. Syst., 41(3), Art. 75, 2022. DOI: 10.1145/3569930
-[2] | H. Abdollahpouri et al., "Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies," ACM Trans. Recomm. Syst., 2(1), Art. 5, 2023. DOI: 10.1145/3637066
+[2] | S. Daniil et al., "Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies," ACM Trans. Recomm. Syst., 2(1), Art. 5, 2024. DOI: 10.1145/3637066
 [3] | Y. Chen et al., "Time to Split: Exploring Data Splitting Strategies for Offline Evaluation of Sequential Recommenders," in Proc. RecSys '25, 2025, pp. 874–883. DOI: 10.1145/3705328.3748164
 [4] | "On the Convergent Validity of Offline Evaluation Designs for Recommender Systems," in Proc. RecSys '26, 2026. DOI: 10.1145/3773078.3831818
 [5] | F. M. Harper and J. A. Konstan, "The MovieLens Datasets: History and Context," ACM Trans. Interact. Intell. Syst., 5(4), Art. 19, 2015. DOI: 10.1145/2827872

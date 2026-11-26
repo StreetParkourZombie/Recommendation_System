@@ -44,7 +44,7 @@
 | 12 | Mục tiêu và câu hỏi — GO/SO/RQ, MRQ, H0/H1 | C3 45% | `08` §6 |
 | 13 | FINER — 5 ô, mỗi ô 1 bằng chứng | C3 45% | `01` §5 |
 | 14 | Quy trình chạy thật — INPUT trái / OUTPUT phải | C3 45% | `Architecture.md`, `fig_architecture.png` |
-| 15 | Cách đo rò rỉ và độ đúng — SLI + NDCG@10 | C3 45% | `08` §1, `Metrics.md` |
+| 15 | Bộ độ đo: đúng/phủ/chi phí — MRR·NDCG·Hit, Coverage·Novelty·Diversity, SLI, wall/RAM/VRAM/I/O/task | C3 45% | `raw_04` §RecSys, `raw_03` §biến số, `Metrics.md` |
 | 16 | Năm mô hình dùng để thử — 3 nhóm + tham số | C3 45% | `05C`, §9.3 |
 | 17 | Kết quả: chia khác, điểm đổi + verdict | C3 45% | `comparison.json`, `audit_report.json` |
 | 18 | Hiệu quả, rủi ro, kế hoạch | C3 45% | `06` §1/§4, `01` §9 |
@@ -473,7 +473,7 @@ Quy tắc: title 30–32pt, thân card 20–24pt, **không quá 3 dòng/card, kh
 | 12 | Tiêu đề + GO/SO/RQ | 4 thẻ SO + 5 dòng RQ→SO | 20 |
 | 13 | FINER | 5 thẻ | 20 |
 | 14 | Quy trình 4 tầng | ảnh có **làn INPUT trái / OUTPUT phải** | 20 |
-| 15 | Chỉ số: SLI + NDCG | 2 thẻ công thức, 3 ngưỡng SLI | 22 |
+| 15 | Chỉ số: SLI + NDCG + MRR/Hit/Coverage/Novelty/Diversity + chi phí | 4 thẻ công thức, 3 ngưỡng SLI | 22 |
 | 16 | Baseline 3 tầng + tham số | 3 thẻ + 1 dòng repo/ngân sách tuning | 20 |
 | 17 | Kết quả sơ bộ + verdict | bảng 5 dòng × 3 cột (NDCG 3 split) + 3 thẻ verdict SAFE/WARN/BLOCK | 20 |
 | 18 | Hiệu quả · ROI · kế hoạch | 2 thẻ + bảng G1–G5 rút còn 3 cột | 20 |
@@ -481,7 +481,7 @@ Quy tắc: title 30–32pt, thân card 20–24pt, **không quá 3 dòng/card, kh
 | 20 | Q&A + TLTK | bảng 13 dòng chia 2 nhóm A/B (bảng nhỏ 14pt, chấp nhận) | 14 |
 
 **Phụ lục (không tính 20, footer `A1/4`…):**
-- **A1** — Bảng kết quả đầy đủ 5 mô hình × 3 split × 10 cột (NDCG/MRR/Đa dạng).
+- **A1** — Bảng kết quả đầy đủ 5 mô hình × 3 split: NDCG/MRR/Hit/Coverage/Novelty/Diversity. Serendipity chưa đo.
 - **A2** — Bảng kiểm định 20 cặp: p, 95% CI, rank-biserial r.
 - **A3** — Bảng tham số chi tiết từng mô hình + cấu hình máy.
 - **A4** — Bảng 13 tài liệu đầy đủ: venue, năm, DOI, xếp hạng đã verify, vai trò.

@@ -96,11 +96,11 @@
 
 **Khái niệm:** Mỗi lần chạy ghi log + JSON + manifest: Spark 4.2.0, checksum, tham số, thời gian. Seed 42; không dùng hàm random không seed. SASRec chạy riêng trên GPU RTX 4050, không so thời gian với CPU.
 
-## Slide 15 — Cách đo rò rỉ và độ đúng
+## Slide 15 — Bộ độ đo: đúng, phủ, chi phí
 
-**Nói:** "SLI tương đối lấy từng user: trong số dòng test của user đó, có bao nhiêu dòng cũ hơn lượt mới nhất mà mô hình từng thấy. Cùng timestamp thì không tính là rò rỉ; dùng dấu nhỏ hơn. Công thức: SLI_u = số dòng test rò rỉ của u chia số dòng test của u; SLI là trung bình trên mọi user. Ba ngưỡng: dưới 0,05 an toàn, 0,05 đến 0,30 nhẹ, từ 0,30 nặng. Độ đúng dùng NDCG@10 = DCG chia IDCG, chiết khấu log₂(rank+1)."
+**Nói:** "Bốn nhóm. Xếp hạng: MRR là 1/rank phim đúng đầu tiên, NDCG@10 chiết khấu log₂(rank+1), Hit@10 là có phim đúng trong top-10. Bổ sung: Coverage là phim được đề xuất, Novelty là -log2(xác suất phim trong train), Diversity là 1 − Jaccard thể loại. Serendipity chưa đo vì thiếu mô hình mốc. Chi phí: wall, RAM, VRAM, I/O, task; Latency P99, throughput TPS/FPS và FLOP chưa đo. Kiểm toán: SLI lấy dòng test cũ hơn lượt mới nhất của chính người đó, ngưỡng 0,05 / 0,30 do đề tài đặt; số người lệch quá 1,20 lần thì dừng."
 
-**Khái niệm:** Công thức toàn cục SLI_global lấy mốc T_max của toàn train, cho kết quả ngược ở giữ lượt cuối. Ngưỡng 0,05 / 0,30 do đề tài chọn từ số liệu đo được, không phải chuẩn công bố. TOIS 41(3) không đưa công thức SLI.
+**Khái niệm:** Theo bài 04, RecSys cần MRR, NDCG@k, Diversity, Novelty, Serendipity; bài 03 thêm VRAM/CPU/thời gian khi phù hợp đề tài. Giá trị cụ thể nằm ở A1 và A3. Ngưỡng SLI là đề tài tự đặt, không phải chuẩn TOIS 41(3).
 
 ## Slide 16 — Năm mô hình dùng để thử
 

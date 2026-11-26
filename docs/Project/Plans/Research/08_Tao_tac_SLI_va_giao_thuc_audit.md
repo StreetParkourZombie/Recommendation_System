@@ -120,7 +120,7 @@ ngưỡng chuẩn công bố trong paper.**
 | `leave_one_out` | 0,0000 | **an toàn** | 0,0469 | 95.977 |
 
 Nguồn số NDCG/`eval_users`: đường C — ALS fit FULL 162.541 user, run `20261117_185700_08_als_implicit_7be22080`
-(`als_summary.json`), đối chuẩn bởi `runs/20261118_151159_09_compare_and_reversal_1e0f72fa/outputs/comparison.json`.
+(`als_summary.json`), đối chuẩn bởi `runs/20261126_134605_09_compare_and_reversal_6b0b99be/outputs/comparison.json` (canonical sau sửa SASRec; bản `20261118_151159_09_compare_and_reversal_1e0f72fa` giữ truy vết).
 `eval_rel_users` ở đây là `eval_users` của riêng ALS, không phải `eval_users_pop` (`158.692 / 6219 / 96003`).
 Không trộn với đường script cũ: số cũ chỉ ghi trong lịch sử ở đây, không dùng làm số báo cáo.
 

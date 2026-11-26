@@ -17,7 +17,7 @@
 | Notebook | [`notebooks/jupyter/13_sasrec_ce.ipynb`](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/notebooks/jupyter/13_sasrec_ce.ipynb) | đã tồn tại, **đã regenerate 2026-11-18 14:34 sau sửa `attn_mask` bool**; smoke run PASS (`20261118_143029_13_sasrec_ce_29c68c40`), **full 3 split đã chạy** |
 
 > [!NOTE]
-> `torch` **đã cài xong** (`2.14.1+cu126`, CUDA 12.6). Nhánh `torch` (`make_model` / `train_model` / `evaluate_ndcg` / `recommend_topk`) **đã chạy smoke PASS**: module test `logs/scratch/smoke_sasrec.py` → `ALL SMOKE PASS` (hết warning `mismatched key_padding_mask and attn_mask`), smoke notebook run `20261118_143029_13_sasrec_ce_29c68c40` → 0 cell error, seen-exclusion 2.933/0 leak. nhưng **Full 3 split đã chạy xong** (`20261118_144646_13_sasrec_ce_8225755a`, 3/3 split COMPLETED). Số smoke không được đưa vào slide.
+> `torch` **đã cài xong** (`2.14.1+cu126`, CUDA 12.6). Nhánh `torch` (`make_model` / `train_model` / `evaluate_ndcg` / `recommend_topk`) **đã chạy smoke PASS**: module test `logs/scratch/smoke_sasrec.py` → `ALL SMOKE PASS` (hết warning `mismatched key_padding_mask and attn_mask`), smoke notebook run `20261118_143029_13_sasrec_ce_29c68c40` → 0 cell error, seen-exclusion 2.933/0 leak. nhưng **Full 3 split đã chạy xong** (`20261126_122314_13_sasrec_ce_9ff61016`, 3/3 split COMPLETED sau sửa lỗi lệch mục tiêu 1 bước ở `src/audit/sasrec.py::SeqData.batch`; run cũ `20261118_144646_13_sasrec_ce_8225755a` giữ truy vết). Số smoke không được đưa vào slide.
 
 ### A.1 Cài PyTorch bản CUDA
 
@@ -170,7 +170,7 @@ Chạy xong → báo tôi. Tôi sẽ nối vào notebook 09 (so sánh 5 model) v
 | 10 | Random | 111,1 s | `.\.venv\Scripts\python.exe scripts\run_notebook.py 10` |
 | 08 | ALS | 286,7 s | `.\.venv\Scripts\python.exe scripts\run_notebook.py 08` |
 | 11 | ItemKNN | 499,7 s | `.\.venv\Scripts\python.exe scripts\run_notebook.py 11 --timeout 21600` |
-| 13 | SASRec | đã đo 3 split, run `20261118_144646_13_sasrec_ce_8225755a` | xem A.4 |
+| 13 | SASRec | đã đo 3 split, run `20261126_122314_13_sasrec_ce_9ff61016` | xem A.4 |
 
 Tổng 4 baseline ≈ **15 phút**. Chạy được cả 4 liên tục:
 

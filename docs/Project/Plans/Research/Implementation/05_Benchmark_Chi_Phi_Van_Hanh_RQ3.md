@@ -45,7 +45,7 @@ Nguồn run id:
 | MostPopular | `20261118_021147_06_mostpopular_baseline_6d59bb2c` | `outputs/mostpopular_summary.json` |
 | ItemKNN | `20261118_150305_11_itemknn_baseline_0b7511ee` | `outputs/itemknn_summary.json` (+ 3 `itemknn_<split>.json`, 3 npz per-user) |
 | Ghép đối chiếu (5 model) | `20261118_151159_09_compare_and_reversal_1e0f72fa` | `outputs/comparison.json` (bản 3 model cũ: `20261118_004106_..._e9779077`) |
-| Kiểm định cặp (20 cặp) | `20261118_151202_12_paired_stats_9b864f59` | `outputs/paired_stats.json` (bản 6 cặp cũ: `20261118_021517_..._f77a212b`) |
+| Kiểm định cặp (20 cặp, canonical) | `20261126_134612_12_paired_stats_54c01e2b` | `outputs/paired_stats.json` (nền `20261118_151202_..._9b864f59`; bản 6 cặp cũ: `20261118_021517_..._f77a212b`) |
 
 ## 3. Field phụ (test rows, positive train rows, gate)
 
@@ -95,7 +95,7 @@ Cách đo rẻ, đề xuất (**chưa triển khai** — cần duyệt trước 
 4. **MostPopular rẻ nhất rõ rệt**: 15,3 s cho cả 3 split (≈ **5%** ALS, **14%** Random), vì chỉ cần một bảng đếm phổ biến và top-10 chung cho mọi user. Cặp đánh đổi cần nêu: rẻ nhất về compute, tệ nhất về độ phủ (catalog_coverage 0,00017–0,00029).
 5. **Chi phí không tỷ lệ với số eval user**: `temporal_global` chỉ có 6.214 user eval (bằng 4% `random80_20`) nhưng ALS fit **43,2 s** — chậm nhất trong 3 split. Runtime chủ yếu theo **train_rows** (20,0M ở cả hai split), không theo eval_users.
 6. **`leave_one_out` có train rows lớn nhất** (24.837.554, hơn 24% so với hai split còn lại) nhưng fit 38,4 s — thấp hơn `temporal_global` (43,2 s với 20,0M rows), nên chi phí fit **không đơn điệu theo train_rows**. Khác biệt 4,8 s nằm trong biên độ dao động của `local[4]` trên máy 16 logical CPU có tiến trình khác chạy — không diễn giải quá xa.
-7. **Chi phí phần thống kê gần bằng 0**: run 09 bản 5 model (`20261118_151159_..._1e0f72fa`) tổng **0,88 s** (cộng `duration_seconds` mọi cell trong `manifest.json`: 0,008+0,007+0,006+0,831+0,017+0,009+0,003), run 12 bản 20 cặp (`20261118_151202_..._9b864f59`) **0,48 s** (0,418 + 0,064) — chỉ đọc `.npz`/ JSON đã lưu. Wilcoxon + 95% CI + rank-biserial r cho 20 cặp (lớn nhất 158.692 user ghép) không đáng kể so với 107,1 s của một split ALS → **kiểm định cặp không thể lý do bỏ qua**.
+7. **Chi phí phần thống kê gần bằng 0**: run 09 bản 5 model (`20261118_151159_..._1e0f72fa`) tổng **0,88 s** (cộng `duration_seconds` mọi cell trong `manifest.json`: 0,008+0,007+0,006+0,831+0,017+0,009+0,003), run 12 bản 20 cặp (`20261118_151202_..._9b864f59`) **0,48 s** (0,418 + 0,064); rerun canonical 2026-11-26: 09 `20261126_134605_..._6b0b99be` **3,78 s**, 12 `20261126_134612_..._54c01e2b` **0,846 s** — chỉ đọc `.npz`/ JSON đã lưu. Wilcoxon + 95% CI + rank-biserial r cho 20 cặp (lớn nhất 158.692 user ghép) không đáng kể so với 107,1 s của một split ALS → **kiểm định cặp không thể lý do bỏ qua**.
    *(Bản cũ đo trước khi có ItemKNN: run 09 3 model = 1,05 s, run 12 6 cặp = 0,22 s — cùng kết luận.)*
 8. **Đối chiếu với số hiệu quả** (không trộn bảng): ALS/sàn = 860,3× / 148,0× / 469,0×; ItemKNN/sàn = 893,0× / 156,6× / 461,0×; MostPopular/sàn = 284,0× / 50,6× / 183,0×; `reversals_found = 0` (so với sàn) nhưng `best_model_reversals_found = 2` (ngôi đầu đổi chỗ giữa ALS và ItemKNN ở 2/3 split). Wilcoxon 20/20 cặp đều `n_paired >= 30`; các cặp ALS-vs-Pop, ALS-vs-Random, ItemKNN-vs-Pop: CI 95% không chứa 0, `rank_biserial_r` 0,5172–0,9987; cặp ALS-vs-ItemKNN: p = 2,84e-60 / 3,01e-03 / 0,153 với |r| = 0,005–0,030 (gần như không). Bảng này mới cung cấp **cột runtime**, chưa phải bảng đối chuẩn đầy đủ (thiếu memory + SASRec).
 
@@ -108,7 +108,7 @@ Cách đo rẻ, đề xuất (**chưa triển khai** — cần duyệt trước 
 - [ ] Thêm cột **memory** — cần instrument theo mục 4 (chưa làm, chưa tự ý triển khai).
 - [ ] MostPopular: để cùng bộ cột với ALS/Random/ItemKNN, notebook 06 phải ghi thêm `fit_seconds`/`total_seconds`/`train_rows`/`test_rows`/`seen_exclusion` — chi phí chạy lại thấp (~15 s) nên đáng làm, **chờ duyệt**.
 - [x] `mrr_at_k` đã có trong `src/audit/metrics.py` và đã đo ở cả 5 model (xem `Metrics.md` §4.10).
-- [ ] Bảng slide 12: bold tốt nhất, underline nhì, `(*)` p<0,05 — lấy nguồn dấu sao từ `paired_stats.json` (run `20261118_151202_..._9b864f59`).
+- [ ] Bảng slide 12: bold tốt nhất, underline nhì, `(*)` p<0,05 — lấy nguồn dấu sao từ `paired_stats.json` (run canonical `20261126_134612_..._54c01e2b`).
 - [x] Cột `fit_seconds`/`total_seconds` cho 5 model trên slide 12 (footer chi phí RQ3: ALS 286,7 s, ItemKNN 499,7 s, Random 111,1 s, MostPopular 15,3 s).
 
 ---
@@ -143,7 +143,7 @@ Tổng 3 split theo đợt run này: ALS **261,2 s**, ItemKNN **463,4 s**, Rando
 
 **Cảnh báo đọc cột total:** SASRec+CE chạy **GPU RTX 4050 6 GB**, 4 baseline còn lại chạy **CPU** Spark `local[4]`. Không được kết luận "SASRec đắt hơn 5×" — khác phần cứng.
 
-Run id đợt này: `20261120_004801_06_..._cde8a34b` (MostPopular), `20261120_012429_08_..._73a9947b` (ALS), `20261120_004945_10_..._dc453187` (Random), `20261120_005139_11_..._979f28e2` (ItemKNN), `20261120_005943_13_..._f31d7945` (SASRec), ghép đối chiếu `20261120_012944_09_..._21d0811a`. Chi tiết chỉ số: `Metrics.md` §4.12.
+Run id đợt 2026-11-20: `20261120_004801_06_..._cde8a34b` (MostPopular), `20261120_012429_08_..._73a9947b` (ALS), `20261120_004945_10_..._dc453187` (Random), `20261120_005139_11_..._979f28e2` (ItemKNN), `20261120_005943_13_..._f31d7945` (SASRec trước sửa), ghép đối chiếu `20261120_012944_09_..._21d0811a`. **Run SASRec canonical sau sửa:** `20261126_122314_13_..._9ff61016`; ghép `20261126_134605_09_..._6b0b99be`; paired `20261126_134612_12_..._54c01e2b`. Chi tiết chỉ số: `Metrics.md` §4.10b + §4.12.
 
 ---
 

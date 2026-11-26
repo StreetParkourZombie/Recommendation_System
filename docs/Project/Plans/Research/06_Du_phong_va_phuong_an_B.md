@@ -34,7 +34,7 @@ Ba thứ này **không phải hạ tầng** — chúng là **thiết kế nghiê
 | R → Python (scipy/matplotlib) | kiểm định cặp Wilcoxon + 95% CI + rank-biserial r (notebook 12) |
 | Streamlit → bảng Markdown | Khai báo CPU/GPU/RAM + wall-clock |
 | ItemKNN chậm trên Spark | đã xử lý: `scipy.sparse` driver-side, 503 s/3 split — **không thay bằng BPR** (không đăng kí) |
-| SASRec+CE đã chạy 3 split (xem `Metrics.md` §4.10) | khai báo "SOTA tham chiếu, đã reproduce 3 split trên GPU local (không tuning)" + 20 cặp kiểm định Wilcoxon trên 5 model |
+| SASRec+CE đã chạy 3 split (xem `Metrics.md` §4.10b + §4.11) | khai báo "SOTA tham chiếu, đã reproduce 3 split trên GPU local (không tuning)" + 20 cặp kiểm định Wilcoxon trên 5 model |
 
 ---
 

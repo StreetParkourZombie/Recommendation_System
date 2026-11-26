@@ -204,9 +204,10 @@ G = (2 Σ_{i=1..n} i·e_i) / (n · Σ e_i) − (n+1)/n
 | **B** | 2026-11-15 | lịch sử — chỉ để chứng minh ổn định | notebook 06/08 (subsample 30k) |
 | **C** | 2026-11-17 | chuẩn từ 17/11 — fit FULL 162.541 user | `runs/20261117_185700_08_als_implicit_7be22080` |
 | **D** | 2026-11-18 | chuẩn — ghép 4 model | `runs/20261118_022749_09_compare_and_reversal_c9482d3f` |
-| **E** | 2026-11-20 | **chuẩn hiện hành — 5 model + Friedman** | `runs/20261120_012944_09_compare_and_reversal_21d0811a` |
+| **E** | 2026-11-20 | nền 5 model + Friedman; giữ truy vết | `runs/20261120_012944_09_compare_and_reversal_21d0811a` |
+| **E-fix** | 2026-11-26 | **chuẩn hiện hành — SASRec next-item sau sửa target** | `runs/20261126_134605_09_compare_and_reversal_6b0b99be`; paired `20261126_134612_12_paired_stats_54c01e2b` |
 
-**Luật:** đề cương/báo cáo/slide chỉ được trích **C, D, E**. Mục §4 và §4.4 giữ số đường A nguyên văn để truy vết — **không** xoá, **không** trích.
+**Luật:** đề cương/báo cáo/slide chỉ được trích **C, D, E-fix**. Với SASRec, trích số 2026-11-26 ở §4.10b — không trích số trước sửa ở §4.10. Mục §4 và §4.4 giữ số đường A nguyên văn để truy vết — **không** xoá, **không** trích.
 
 **Hai tập eval khác nhau (đừng lẫn):**
 - `eval_relevant_users` của Popularity/Random/ItemKNN: **158.692 / 6.219 / 96.003**
@@ -268,7 +269,7 @@ Nguồn (đường A): `scripts/11_peruser_ndcg.py` → `scripts/12_stats_tests.
 Các file `reports/stats_*` **đã bị gỡ khỏi repo** — số trong §4.4 giữ nguyên làm bản ghi lịch sử; chạy lại hai script trên để tái tạo.
 Đường B (notebook 08) sinh `runs/<run_id>/outputs/peruser_ndcg_<split>.npz` — cùng định nghĩa chỉ số, khác đường top-K.
 
-> **Đường chính thức hiện nay là §4.10** (notebook 12, 20 cặp, 5 model, run `20261118_151202_..._9b864f59`). §4.9 là nền 12 cặp/4 model; §4.4 là đường A lịch sử (2 model, subsample) — **không trích số từ §4.4 cho slide/đề cương**.
+> **Đường chính thức hiện nay là §4.11** (notebook 12, 20 cặp, 5 model, run `20261126_134612_..._54c01e2b` — canonical sau sửa SASRec; nền `20261118_151202_..._9b864f59`). §4.9 là nền 20 cặp/5 model trước sửa; §4.4 là đường A lịch sử (2 model, subsample) — **không trích số từ §4.4 cho slide/đề cương**.
 
 ### 4.4.1 Vì sao cần per-user
 
@@ -435,7 +436,7 @@ Bài giảng 04 yêu cầu bảng đối chuẩn có **cột chi phí vận hàn
 
 \* MostPopular chỉ ghi `elapsed_seconds` (không tách fit/eval) — không phải `total_seconds` như ALS/Random.
 
-Điều kiện đo: Spark 4.2.0, `local[4]`, `driver_memory` 6g (ItemKNN 10g), 16 logical CPU, seed 42, FULL 162.541 user. Nguồn run cuối (đã re-run có MRR): ALS `20261118_144944_08_als_implicit_aaf45746`, ItemKNN `20261118_150305_11_itemknn_baseline_0b7511ee`, Random `20261118_144717_10_random_baseline_d8644ac1`, MostPopular `20261118_144642_06_mostpopular_baseline_eaa120f4`, SASRec `20261118_144646_13_sasrec_ce_8225755a`, ghép đối chiếu `20261118_151159_09_compare_and_reversal_1e0f72fa`, kiểm định cặp `20261118_151202_12_paired_stats_9b864f59`. Run cũ (17–18/11) giữ truy vết, không trích số vào bảng cuối.
+Điều kiện đo: Spark 4.2.0, `local[4]`, `driver_memory` 6g (ItemKNN 10g), 16 logical CPU, seed 42, FULL 162.541 user. Nguồn bản gốc (2026-11-18, đã re-run có MRR): ALS `20261118_144944_08_als_implicit_aaf45746`, ItemKNN `20261118_150305_11_itemknn_baseline_0b7511ee`, Random `20261118_144717_10_random_baseline_d8644ac1`, MostPopular `20261118_144642_06_mostpopular_baseline_eaa120f4`, SASRec `20261118_144646_13_sasrec_ce_8225755a`, ghép đối chiếu `20261118_151159_09_compare_and_reversal_1e0f72fa`, kiểm định cặp `20261118_151202_12_paired_stats_9b864f59`. **Canonical hiện tại:** SASRec `20261126_122314_13_sasrec_ce_9ff61016`, compare `20261126_134605_09_compare_and_reversal_6b0b99be`, paired `20261126_134612_12_paired_stats_54c01e2b` (§4.10b). Bản gốc giữ truy vết, không trích SASRec vào bảng cuối.
 
 Bốn điều nói được:
 
@@ -474,7 +475,7 @@ Run cuối: `20261118_150305_11_itemknn_baseline_0b7511ee`, FULL 162.541 user, `
 
 Bài giảng 04 Phần 4 yêu cầu chênh điểm trung bình phải kèm **p-value + 95% CI + effect size**. Notebook 12 đọc trực tiếp `peruser_ndcg_*.npz` do notebook 06/08/10/11 lưu (**không chạy lại pipeline**), khớp user per-user trong **cùng một split**, kiểm định **Wilcoxon signed-rank** (không dùng t-test vì NDCG per-user lệch phải nặng) + 95% CI của hiệu số (t-crit) + **rank-biserial r** (|r| ≥ 0,7 = lớn).
 
-Run nền `20261118_151202_12_paired_stats_9b864f59` — 12 cặp nền; run tổng 20 cặp sau sửa SASRec `20261126_134612_12_paired_stats_54c01e2b`, mọi cặp `n_paired ≥ 30`, artifact `paired_stats.json`.
+Run nền `20261118_151202_12_paired_stats_9b864f59` — 20 cặp nền; run tổng 20 cặp sau sửa SASRec `20261126_134612_12_paired_stats_54c01e2b` (canonical), mọi cặp `n_paired ≥ 30`, artifact `paired_stats.json`.
 
 | Split | Cặp | n | mean d | p | 95% CI | r | Mức |
 |---|---|---:|---:|---:|---|---:|---|
@@ -500,9 +501,9 @@ Run nền `20261118_151202_12_paired_stats_9b864f59` — 12 cặp nền; run t�
 
 Bài học phương pháp (đưa vào báo cáo + slide 12): nếu chỉ so model với **sàn**, kết luận sẽ là "không đảo chiều" — vì ALS và ItemKNN đều hơn sàn hàng trăm lần. Đảo chiều chỉ lộ ra khi **so hai model ngang tầm**. Đề tài có cả hai tầng baseline nên thấy được cả hai hiện tượng.
 
-### 4.10 MRR@10 — 5 model, 3 split (2026-11-18, số cuối)
+### 4.10 MRR@10 — 5 model, 3 split (2026-11-18, số gốc trước sửa SASRec)
 
-Re-run thêm MRR xong cho cả 5 baseline đã đăng kí. Cùng seed 42, protocol `project_protocol_v1`; NDCG/Hit/Recall giữ nguyên. Nguồn: `comparison.json` (`20261118_151159_09_compare_and_reversal_1e0f72fa`) + 5 summary run cuối.
+Re-run thêm MRR xong cho cả 5 baseline đã đăng kí. Cùng seed 42, protocol `project_protocol_v1`; NDCG/Hit/Recall giữ nguyên. Nguồn bản gốc: `comparison.json` (`20261118_151159_09_compare_and_reversal_1e0f72fa`) + 5 summary run cuối. Không dùng bảng này để trích SASRec vào báo cáo cuối.
 
 | Model | MRR r80 | MRR temp | MRR LOO | NDCG r80 | NDCG temp | NDCG LOO |
 |---|---:|---:|---:|---:|---:|---:|
@@ -512,7 +513,7 @@ Re-run thêm MRR xong cho cả 5 baseline đã đăng kí. Cùng seed 42, protoc
 | SASRec + CE (trước sửa) | 0,0381 | 0,0449 | 0,0043 | 0,0163 | 0,0188 | 0,0067 |
 | Random | 0,0009 | 0,0023 | 0,0001 | 0,0003 | 0,0009 | 0,0001 |
 
-SASRec + CE chạy GPU RTX 4050 6 GB (`torch 2.14.1+cu126`, CUDA 12.6), fit **toàn bộ 162.541 user** nhưng đánh giá trên **subset user** (`val_fraction_users = 0.1`, eval 158.472 / 6.211 / 95.938 user); mọi cặp Wilcoxon có SASRec dùng **giao user**. `tuning_budget = 0`, 1 seed — bảng trên là số trước sửa lỗi target; số sau sửa ở §4.10b. Không dùng bảng này để kết luận SOTA. 4 baseline chạy CPU Spark `local[4]` — **KHÔNG so sánh runtime GPU-vs-CPU**. Số smoke (`0,1064`, 1 split, 2.933 user) không xuất hiện ở bảng này.
+SASRec + CE chạy GPU RTX 4050 6 GB (`torch 2.14.1+cu126`, CUDA 12.6), fit **toàn bộ 162.541 user** nhưng đánh giá trên **subset user** (`val_fraction_users = 0.1`, eval 158.472 / 6.211 / 95.938 user ở bản gốc); mọi cặp Wilcoxon có SASRec dùng **giao user**. `tuning_budget = 0`, 1 seed — bảng trên là số trước sửa lỗi target; số canonical sau sửa ở §4.10b. Không dùng bảng này để kết luận SOTA. 4 baseline chạy CPU Spark `local[4]` — **KHÔNG so sánh runtime GPU-vs-CPU**. Số smoke (`0,1064`, 1 split, 2.933 user) không xuất hiện ở bảng này.
 
 > [!WARNING] Số SASRec ở bảng trên là số **trước khi sửa lỗi** — chỉ giữ làm truy vết.
 > Run `20261118_144646_13_sasrec_ce_8225755a` (và bản đường E `20261120_005943_13_sasrec_ce_f31d7945`) bị **lệch mục tiêu 1 bước** ở `src/audit/sasrec.py::SeqData.batch`: `y` bằng chính `x` thay vì item kế tiếp, nên model học phép **copy input**, không học dự đoán next-item. Dấu hiệu: CE loss tụt còn ~0,09 trong khi `ln(n_items) ≈ 10,55`, NDCG validation **giảm** theo epoch, `best_epoch = 1`. Đã sửa 2026-11-26 và chạy lại — số mới ở §4.10b. Chi tiết lỗi + cách nhận biết: [`MetErrors/python.md`](MetErrors/python.md) §5.
@@ -611,9 +612,9 @@ SASRec+CE nằm giữa: novelty cao hơn ItemKNN/ALS nhưng diversity cao gần 
 
 Nguồn: `novelty10` / `diversity10` trong từng `runs/<run_id>/outputs/*_summary.json` (xem §4.12.5 cho run id).
 
-#### 4.12.4 Chi phí vận hành — số re-run 2026-11-20
+#### 4.12.4 Chi phí vận hành — SASRec cập nhật 2026-11-26, 4 baseline re-run 2026-11-20
 
-Re-run 5 notebook để lấy novelty/diversity nên `total_seconds` thay đổi nhẹ so với §4.7 (cùng máy, cùng `local[4]`, cùng seed — chênh do dao động I/O). Bảng §4.7 vẫn giữ làm bản gốc; **bảng dưới là bản dùng cho báo cáo cuối** vì cùng một đợt run với novelty/diversity.
+Re-run 5 notebook để lấy novelty/diversity nên `total_seconds` thay đổi nhẹ so với §4.7 (cùng máy, cùng `local[4]`, cùng seed — chênh do dao động I/O). Bảng §4.7 vẫn giữ làm bản gốc; **bảng dưới là bản dùng cho báo cáo cuối**. Dòng SASRec+CE lấy từ run sửa target `20261126_122314_13_sasrec_ce_9ff61016` (§4.10b); 4 baseline giữ re-run 2026-11-20.
 
 | Split | Model | fit (giây) | total (giây) |
 |---|---|---:|---:|
@@ -654,7 +655,7 @@ Notebook 12 dùng Wilcoxon cho **từng cặp** (2 model). Bài 04 yêu cầu: k
 3. **Khoảng cách hạng giữa MostPopular / ALS / ItemKNN rất hẹp** ở `leave_one_out` (2,449 / 2,449 / 2,458) — khớp với §4.9: ở split này hiệu ứng co lại gần bằng 0 và Wilcoxon không có ý nghĩa (p = 0,153).
 4. Hạng của MostPopular và ALS **trùng nhau** (2,147 / 2,147; 2,262 / 2,262; 2,449 / 2,449) là hệ quả của việc hai model cho NDCG gần bằng nhau trên phần lớn user — không phải lỗi code. Cặp bằng điểm được scipy xử lý theo hạng trung bình.
 
-Nguồn: key `friedman` trong `runs/<run_id>/outputs/comparison.json`, block `(b3)` trong `rq1_answer.md`.
+Nguồn: key `friedman` trong `runs/<run_id>/outputs/comparison.json` (canonical `20261126_134605_09_compare_and_reversal_6b0b99be`), block `(b3)` trong `rq1_answer.md`.
 
 #### 4.12.6 Run id dùng cho mục này (2026-11-20)
 
@@ -666,7 +667,7 @@ Nguồn: key `friedman` trong `runs/<run_id>/outputs/comparison.json`, block `(b
 | 10 Random | `20261120_004945_10_random_baseline_dc453187` |
 | 11 ItemKNN | `20261120_005139_11_itemknn_baseline_979f28e2` |
 | 12 paired (mới) | `20261126_134612_12_paired_stats_54c01e2b` |
-| 13 SASRec+CE (mới) | `20261126_122314_13_sasrec_ce_9ff61016` |
+| 13 SASRec+CE (canonical sau sửa target) | `20261126_122314_13_sasrec_ce_9ff61016` |
 
 Run 2026-11-18 / 2026-11-20 giữ nguyên truy vết; số SASRec trước 2026-11-26 không trích vào báo cáo cuối.
 

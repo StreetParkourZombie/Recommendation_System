@@ -59,7 +59,7 @@ Tải code không đồng nghĩa với reproduction thành công. Mỗi reposito
 - PDF và text 14 bài đã có ở `docs/References/Papers/`.
 - `Exploration/` trước đây trống; bộ hồ sơ cạnh đây là tài liệu đọc đầu tiên.
 - Protocol project đã khóa ở `configs/experiment_protocol_v1.json`.
-- Đã qua: hồ sơ 01-04 + full matrix 5 model × 3 split (10/10 gate PASS); SASRec+CE đã đo 3 split, run `20261118_144646_13_sasrec_ce_8225755a`.
+- Đã qua: hồ sơ 01-04 + full matrix 5 model × 3 split (10/10 gate PASS); SASRec+CE đã đo 3 split, run `20261126_122314_13_sasrec_ce_9ff61016` (sau sửa target; run cũ `20261118_144646_13_sasrec_ce_8225755a` giữ truy vết).
 
 ## Definition of Done
 

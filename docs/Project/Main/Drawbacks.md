@@ -125,7 +125,7 @@
 - Đường C (notebook FULL, 2026-11-17): ALS NDCG **0,2581 / 0,1332 / 0,0469** — fit toàn bộ 162.541 user.
 - Chênh lệch ≤ 0,0053 do khác đường chọn tập user + khác đường top-K; B vs C chênh ≤ 1%.
 - Đường D (2026-11-18): thêm Random + ItemKNN + MostPopular rerun, **ghép 4 model** ở run `20261118_022749_09_compare_and_reversal_c9482d3f` + kiểm định 12 cặp ở `20261118_022320_12_paired_stats_077f538e`. Số ALS đường D **trùng khớp đường C** (0,2581 / 0,1332 / 0,0469).
-- Đường E (2026-11-18, cuối): thêm SASRec GPU + MRR cho cả 5 model; `comparison.json` `20261118_151159_09_compare_and_reversal_1e0f72fa`, `paired_stats.json` `20261118_151202_12_paired_stats_9b864f59` (20 cặp, min n=6.214). NDCG/ALS giữ nguyên đường D — bằng chứng pipeline ổn định khi ghép model thứ 5. **Số SASRec ở đường E là trước khi sửa target; đã thay bằng run 2026-11-26 ở báo cáo cuối.**
+- Đường E (2026-11-18, cuối): thêm SASRec GPU + MRR cho cả 5 model; `comparison.json` `20261118_151159_..._1e0f72fa`, `paired_stats.json` `20261118_151202_..._9b864f59` (20 cặp, min n=6.214). NDCG/ALS giữ nguyên đường D — bằng chứng pipeline ổn định khi ghép model thứ 5. **Canonical hiện tại:** `comparison.json` `20261126_134605_09_compare_and_reversal_6b0b99be`, `paired_stats.json` `20261126_134612_12_paired_stats_54c01e2b` (sau sửa target SASRec); run cũ giữ truy vết.
 - Đường F (2026-11-26, sau sửa target SASRec): SASRec `20261126_122314_13_sasrec_ce_9ff61016`, compare `20261126_134605_09_compare_and_reversal_6b0b99be`, paired `20261126_134612_12_paired_stats_54c01e2b`; 4 baseline giữ nguyên số, hash artifact đường E không đổi. Run cũ giữ làm truy vết.
 - **Ràng buộc:** không trộn số A/B/C trong cùng một bảng. Xem `Metrics.md` §4.5. Kết luận định tính giống nhau ở cả ba đường.
 

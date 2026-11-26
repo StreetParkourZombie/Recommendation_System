@@ -179,8 +179,8 @@ Bảng 5 model × 3 cách chia (từ artifact cuối):
 
 ### Slide 13 — Hiệu quả + ROI + Kế hoạch 5 giai đoạn + rủi ro
 
-- **Hiệu quả dự kiến (định lượng):** giao thức audit chặn **3/3 cặp so sánh** không hợp lệ (tỷ lệ mẫu 25,5×/1,65×/15,4× > ngưỡng 1,2) → tránh kết luận sai trước khi công bố. SLI tính được trong ~2 phút cho split mới.
-- **ROI:** chi phí = 1 laptop i7-13620H/32 GB/RTX 4050 6 GB, không cloud; đầu ra = 3 tạo tác (thước đo SLI, cách kiểm tra 3 bước, pipeline chạy lại được) — đạt yêu cầu Bài 03 "đóng góp dạng 2 + 3".
+- **Hiệu quả thực tế (định lượng):** kiểm tra SLI + số người trên 25 triệu dòng mất **73 giây / 3 split**; chặn **3/3 cặp so sánh** lệch **1,65–25,5 lần** (> ngưỡng 1,20) trước khi công bố.
+- **ROI thực tế:** chi phí = 1 laptop i7-13620H/32 GB/RTX 4050 6 GB, **0 đồng cloud**; tránh chạy lại pipeline ~55 phút trên cùng GPU; đầu ra = SLI + giao thức 3 bước + pipeline chạy lại được.
 - **Kế hoạch 5 giai đoạn** (đến 06/2027): G1 xong SASRec GPU + bảng 3 split × 5 model → G2 xong Wilcoxon/CI/độ lớn, 20/20 cặp → G3 báo cáo + thử giao diện → G4 phản biện nội bộ → G5 bảo vệ. Không cam kết thêm seed trong kế hoạch hiện tại.
 - **Rủi ro** (4 dòng từ `06` §4): thiếu SOTA → EASE; hạ tầng lỗi → giữ trục khoa học (PySpark local); thiếu thời gian → cắt cross-domain; seed đơn → khai báo giới hạn.
 
@@ -191,8 +191,8 @@ Bảng 5 model × 3 cách chia (từ artifact cuối):
 | Dữ liệu | Hợp pháp, ẩn danh, đã kiểm tra sha256, dùng cho nghiên cứu |
 | Kỹ thuật | PySpark + MapReduce Java + MongoDB + R + Streamlit; MapReduce chạy thật 2026-11-04 |
 | Thời gian & máy | Laptop RTX 4050 6 GB; G1–G5 đến 06/2027 |
-| Giới hạn (nói thẳng) | `local[4]` không phải cụm; container đã gỡ; 5/5 model chạy (SASRec GPU, tập người con); không so CPU/GPU; 1 seed; không Mean±Std; không đo bộ nhớ; không so NDCG giữa split |
-| Hướng mở rộng | Sang tập khác (Amazon/Steam); thêm seed; chỉnh SASRec; đo bộ nhớ; nếu có thời gian thêm Friedman/Nemenyi |
+| Giới hạn (nói thẳng) | 1 seed; chưa Mean±Std; SASRec tuning = 0, đánh giá tập người con; `local[4]` không phải cụm; container đã gỡ; chưa Nemenyi; chưa đo "bất ngờ"; không so CPU/GPU ở bảng chất lượng |
+| Hướng mở rộng | Sang tập khác (Amazon/Steam); thêm seed; chỉnh SASRec; đo thêm bộ nhớ; hậu kiểm Nemenyi |
 
 ### Slide 15 — Q&A + Tài liệu tham khảo
 
@@ -220,7 +220,7 @@ Bảng 5 model × 3 cách chia (từ artifact cuối):
 | Bố cục 4 phần đúng tỷ trọng | 2 | ✅ |
 | DIKW áp dụng đề tài, không chép định nghĩa | 3 | ✅ |
 | Phương pháp tư duy | 4 | ✅ |
-| W5H2 + chuỗi phát biểu vấn đề | 5 | ✅ |
+| W5H2 + phát biểu vấn đề rõ (thực trạng → hậu quả → hạn chế → giải pháp) | 5 | ✅ |
 | ≥ 5 bài báo, IEEE, venue/DOI rõ + ảnh chụp + bảng xếp hạng đã verify | 6, 15 | ✅ |
 | Ma trận (Tài liệu/Phương pháp/Kết quả/Hạn chế) + gap | 7 | ✅ |
 | Tiêu đề [cách làm]+[mục tiêu]+[phạm vi] | 8 | ✅ |

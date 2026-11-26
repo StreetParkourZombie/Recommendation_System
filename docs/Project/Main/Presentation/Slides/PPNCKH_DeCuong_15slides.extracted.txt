@@ -1,6 +1,3 @@
-FILE: PPNCKH_DeCuong_15slides.pptx
-SLIDES: 15
-
 ===== SLIDE 1 =====
 1 / 15
 HỌC PHẦN: PHƯƠNG PHÁP NGHIÊN CỨU KHOA HỌC TRONG CNTT
@@ -123,38 +120,32 @@ Có quy luật sẵn → diễn dịch · Có nhiều quan sát → quy nạp ·
 Ba phương pháp tư duy theo báo cáo và bài giảng: diễn dịch, quy nạp, suy đoán. Chủ đạo là quy nạp vì kết luận chính rút từ nhiều quan sát trên dữ liệu thật. Diễn dịch: lý thuyết TOIS 2022 nói đánh giá offline cần mốc thời gian chung; đem kiểm định trên 3 split thì random 80/20 có SLI tương đối 98,91%, leave-one-out (LOO) là 0%. Một phản ví dụ LOO đủ bác định nghĩa rò rỉ toàn cục. Phản chứng ở đây là bước kiểm chứng thêm, không phải phương pháp thứ 4. Quy nạp: 3 split × 2 mô hình × 6 chỉ số trên 25.000.095 lượt chấm; giới hạn là mới 1 seed; ALS đã chạy đủ 162.541 người. Suy đoán: cùng ALS, NDCG@10 rơi 0,2584 → 0,0474 (đường chạy script 2026-11-04 / Metrics.md mục 4); đoán rò rỉ ở split random; đếm thì 98,91% mẫu test cũ hơn lượt mới nhất của chính người đó, giả thuyết thành bằng chứng. Không trộn số 0,2581 → 0,0469 của đường notebook/FULL vào slide này.
 
 ===== SLIDE 5 =====
-6 câu hỏi của bài toán
-Chương 2 — hỏi đúng thì làm đúng
+Phát biểu vấn đề: 6 câu hỏi W5H2
+Thực trạng → hậu quả → hạn chế → giải pháp
 5 / 15
-Chia dữ liệu
-Cái gì?
+WHAT · Cái gì?
 Trộn ngẫu nhiên, theo thời gian,
 giữ lượt cuối của mỗi người.
 Cách chia đổi thước đo và thiên lệch.
-Ai bị ảnh hưởng
-Ai?
+WHO · Ai?
 Người làm gợi ý đọc kết quả.
 Người dùng ít phim dễ bị che khuất.
-Phạm vi
-Ở đâu / khi nào?
+WHERE / WHEN · Ở đâu / khi nào?
 Spark trên máy cá nhân.
 Phim 1995–2019; nghiên cứu 11/2026–06/2027.
-Lý do
-Vì sao?
+WHY · Nguyên nhân
 Chia sai → rò rỉ → kết luận sai
 → chọn sai mô hình.
-Mức chênh
-Bao nhiêu?
+HOW MUCH · Thiệt hại
 ALS NDCG 0,2581 (trộn) → 0,0469
 (giữ lượt cuối): chênh 5,5 lần.
-Cách kiểm tra
-Làm sao?
+HOW · Giải pháp
 Chạy 3 cách chia × 5 mô hình;
 so SLI → số người đánh giá → rồi mới đọc NDCG.
 Xem chi tiết slide 3.
-Chuỗi phát biểu vấn đề: thực trạng → hậu quả → hạn chế của tài liệu → giải pháp (SLI + kiểm tra 3 bước).
+Phát biểu vấn đề: thực trạng → hậu quả → hạn chế tài liệu → giải pháp: phiếu SLI + số người + kết luận.
 --- NOTES ---
-W5H2: What, Who, Where/When, Why, How much, How. Thực trạng: đa số dùng random 80/20. Hậu quả: chỉ số phóng đại, thứ hạng có thể đảo. Hạn chế: bài trước đo riêng từng mặt. Giải pháp: SLI + kiểm tra 3 bước. Cách kiểm tra 3 bước (xem slide 3): (1) xem SLI (độ rò rỉ) trước NDCG; (2) báo số người đánh giá cạnh mọi chỉ số; (3) so số người giữa 2 cách chia — random80_20 có 158.688, temporal_global có 6.219, tỷ lệ 25,5 lần (> 1,20) — thì chỉ nói 'điểm cao hơn trên mẫu khác', cấm nói 'tốt hơn'. Chạy 3 cách chia × 5 mô hình là thí nghiệm; 3 bước kia là cách đọc kết quả.
+W5H2 + phát biểu vấn đề. Thực trạng: random chiếm đa số, giữ cuối bị đọc nhầm. Hậu quả: ALS 0,2581 → 0,0469 khi đổi cách chia (5,5 lần). Hạn chế tài liệu: chưa có SLI theo từng người trên Big Data. Giải pháp: phiếu chẩn đoán SLI + số người + kết luận.
 
 ===== SLIDE 6 =====
 Kiểm tra tài liệu
@@ -163,25 +154,25 @@ Chương 2 — 10 bài bản nhà xuất bản, không dùng arXiv
 10
 bài được giữ lại
 5
-bài RecSys CORE A
+bài bài RecSys CORE A
 0
 bài chỉ có arXiv
 Nguồn | Xếp hạng | Số bài
 ACM TOIS / TORS | Q1: TOIS only | 4
-ACM RecSys ('20, '21, '25, '26) | CORE A (2020: B) | 5
+ACM RecSys ('25, '26, '21, '20) | Q1: TOIS only* | 5
 Springer UMAI 2024 | Q1 chưa verify | 1
 Cách làm
 Kiểm tra từng bài
 10/10 là bản nhà xuất bản.
-9/10 có DOI ACM.
-Loại bản chỉ có arXiv: 10.48550/arxiv.2011.07931
+5/10 có DOI ACM.
+Loại bản chỉ có arXiv: 10.48550/arxiv.2011.07531
 DOI mở được, có bản quyền rõ.
 Ghi sha256 trong _manifest.json.
 Zotero: rò rỉ 1 · thiên lệch 5 · chia tập 4
 Mã đối chuẩn: github.com/putatu/dataLeakageRec
 Chụp trang đầu từng PDF có trong phụ lục. Tìm theo 3 trục: bài toán – cách làm – phạm vi.
 --- NOTES ---
-Quy trình tìm: DOI từ OpenAlex/Unpaywall → chỉ lấy bản nhà xuất bản → kiểm tra /Creator → DOI/venue từ Crossref/OpenAlex → ghi manifest sha256. 10 bài, 5 bài RecSys CORE A hiện hành. Mã nguồn bài đối chuẩn: github.com/putatu/dataLeakageRec.
+Quy trình tìm: DOI từ OpenAlex/Unpaywall → chỉ lấy bản nhà xuất bản → kiểm tra /Creator → tra SCImago/CORE → ghi manifest sha256. 10 bài, 5 bài bài RecSys CORE A. Mã nguồn bài đối chuẩn: github.com/putatu/dataLeakageRec.
 
 ===== SLIDE 7 =====
 Bảng tổng hợp và khoảng trống
@@ -191,9 +182,9 @@ Chương 2 — hạn chế trong bảng dẫn tới câu hỏi
 Bài | Cách làm | Kết quả | Hạn chế → chỗ đề tài vào
 Ji, TOIS 41(3) | So sánh có/không dùng mốc thời gian chung | Rò rỉ đổi độ đúng và thứ hạng | Thiếu SLI theo từng người
 Daniil, TORS 2024 | Tách dữ liệu / thuật toán / nhóm người / cách đánh giá | Cách đánh giá giải thích mâu thuẫn | Chưa đo thứ hạng/chi phí
-Gusak, RecSys '25 | SASRec+ / BERT4Rec / GRU4Rec trên 8 tập | Cách chia đổi thứ hạng | Chỉ chuỗi; thiếu bias/chi phí
-Parajuli, RecSys '26 | Kiểm tra độ tin của đánh giá offline | Xếp hạng thưa khác đánh giá dày | Chưa gắn Big Data; thiếu bias
-Meng, RecSys '20 | So sánh cách chia tập | Chia tập là lựa chọn thiết kế | Thiếu bias + chi phí
+Gusak, RecSys '25 (CORE A) (CORE A) | SASRec+ / BERT4Rec / GRU4Rec trên 8 tập | Cách chia đổi thứ hạng | Chỉ chuỗi; thiếu bias/chi phí
+Parajuli, RecSys '26 (CORE A) (CORE A) | Kiểm tra độ tin của đánh giá offline | Xếp hạng thưa khác đánh giá dày | Chưa gắn Big Data; thiếu bias
+Meng, RecSys '20 (CORE2020 B; hiện A) (CORE2020 B; hiện A) | So sánh cách chia tập | Chia tập là lựa chọn thiết kế | Thiếu bias + chi phí
 [1] Ji et al., TOIS 41(3): thiếu SLI theo lịch sử từng người
 [2] Daniil et al., TORS 2(1): chưa đo đổi thứ hạng/chi phí
 [3] RecSys '25: chỉ mô hình chuỗi; thiếu bias/chi phí
@@ -341,13 +332,12 @@ Số SASRec lấy từ run 20261120_005943_13_sasrec_ce_f31d7945 (MRR trộn 0,0
 Hiệu quả, chi phí và kế hoạch
 Chương 3 — chặn sớm, làm tiếp theo lộ trình
 13 / 15
-Hiệu quả
-Chạy nhanh, chặn sớm
-3/3 cặp so số người đều > 1,20: chỉ nói 'điểm cao hơn', không nói 'tốt hơn'.
-Số người: random 158.688 · thời gian 6.219 · giữ cuối 96.003.
-Tỷ lệ: random/thời gian 25,5× · random/giữ cuối 1,65× · thời gian/giữ cuối 15,4× (> 1,20).
-Tính SLI khoảng 2 phút cho mỗi cách chia mới.
-3 kết quả: thước đo SLI · kiểm tra 3 bước · pipeline chạy lại được.
+ROI thực tế
+Kiểm tra 73 giây, chặn chạy sai
+Check SLI + số người: 73 giây / 3 split.
+Tránh chạy lại 55 phút trên cùng GPU.
+Chặn 3/3 cặp lệch 1,65–25,5 lần.
+Chi phí: 1 laptop, 0 đồng cloud.
 Rủi ro
 Có phương án dự phòng
 SASRec chạy được trên GPU 6 GB; chưa chỉnh thêm.
@@ -363,11 +353,11 @@ G5 | Bảo vệ | Slide + demo | 06/2027
 Chi phí: 1 laptop i7-13620H, 32 GB, RTX 4050 6 GB; không dùng cloud.
 Mã nguồn và tham số: https://github.com/StreetParkourZombie/Recommendation_System
 --- NOTES ---
-Giao thức chặn 3/3 cặp so sai. ROI: 1 laptop, 3 kết quả. Kế hoạch 5 giai đoạn đến 06/2027. Repo công khai: https://github.com/StreetParkourZombie/Recommendation_System
+ROI tính bằng thời gian: kiểm tra SLI + số người trên 25 triệu dòng mất 73 giây cho 3 split. Chặn 3/3 cặp so người lệch 1,65–25,5 lần (ngưỡng 1,20). Chạy lại 5 mô hình trên cùng RTX 4050 mất ~55 phút. Chi phí tiền 0 đồng cloud; ROI kiểm toán, không phải tối ưu điểm số.
 
 ===== SLIDE 14 =====
 Tự đánh giá và giới hạn
-Kết luận — nói thẳng điều đã làm và chưa làm
+Dữ liệu · năng lực · nguồn lực · phạm vi
 14 / 15
 Hợp lệ
 Dữ liệu
@@ -385,13 +375,10 @@ Còn việc
 Hướng thêm
 Sang tập khác; thêm seed.
 Chỉnh SASRec; đo bộ nhớ.
-Giới hạn nói thẳng: local[4] không phải cụm; container đã gỡ; 5/5 mô hình chạy (SASRec GPU, tập người con);
-không so CPU/GPU; 1 seed; không Mean±Std; không đo bộ nhớ; không so NDCG giữa các split;
-Nemenyi KHÔNG chạy; chưa đo "bất ngờ" (serendipity) vì thiếu mô hình mốc — mới lạ và đa dạng thì đã đo.
-Chưa nhận bản sao SOTA đầy đủ; muốn chắc hơn thì thêm seed, thêm tập dữ liệu, đo thêm bộ nhớ.
+Giới hạn: 1 seed, chưa Mean±Std; SASRec tuning = 0 và đánh giá trên tập người con. local[4] không phải cụm; container đã gỡ; chưa Nemenyi; chưa đo 'bất ngờ'. Chỉ so chi phí trên cùng GPU, không so CPU/GPU ở bảng chất lượng; không nhận tái lập SOTA đầy đủ.
 Bốn nhóm an toàn của nghiên cứu: dữ liệu/thiết kế/đo lường/thống kê — mới đáp ứng một phần; cách giảm rủi ro được ghi ở dòng giới hạn.
 --- NOTES ---
-Nói thẳng giới hạn trước khi hội đồng hỏi. Chưa chứng minh ổn định qua seed, chưa đo memory, chưa so runtime CPU/GPU. Không nhận SOTA replication đầy đủ.
+Tự đánh giá 4 nhóm: dữ liệu hợp lệ, năng lực chạy thật, nguồn lực rõ, giới hạn nói thẳng. RAM/VRAM/đĩa/task đã đo ở A3 nhưng không suy ra độ ổn định hay SOTA replication. Nemenyi chưa chạy, 'bất ngờ' chưa đo.
 
 ===== SLIDE 15 =====
 Hỏi và đáp

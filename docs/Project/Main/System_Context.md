@@ -159,8 +159,8 @@ Notebook 04–09 là đường **quan sát được từng bước**; script v�
 | [`MetErrors/python.md`](MetErrors/python.md) | error log: Jupyter kernel, PySpark 4.x API, Spark NPE |
 | [`../../notebooks/jupyter/README.md`](../../notebooks/jupyter/README.md) | bảng 10 notebook + run ID + cách chạy |
 | [`../../docs/References/Papers/_manifest.json`](../References/Papers/_manifest.json) | manifest 9/9 paper (DOI, file, sha256, bytes) |
-| `runs/<run_id>/outputs/comparison.json` | so sánh **5 mô hình** × 3 split (notebook 09, run `20261118_151159_..._1e0f72fa`) |
-| `runs/<run_id>/outputs/paired_stats.json` | 20 cặp kiểm định Wilcoxon + 95% CI + rank-biserial r (notebook 12, run `20261118_151202_..._9b864f59`) |
+| `runs/<run_id>/outputs/comparison.json` | so sánh **5 mô hình** × 3 split (notebook 09, run `20261126_134605_..._6b0b99be`) |
+| `runs/<run_id>/outputs/paired_stats.json` | 20 cặp kiểm định Wilcoxon + 95% CI + rank-biserial r (notebook 12, run `20261126_134612_..._54c01e2b`) |
 | `runs/<run_id>/outputs/reversal_table.csv` | bảng đảo chiều thứ hạng |
 | `docs/Project/Main/report/Big_Data/figures/` | fig1–fig7 (R) · fig8 PRISMA (SVG) · fig9 dashboard (PNG) · fig_interaction (notebook 09) |
 
@@ -247,7 +247,7 @@ Các kết quả PoC trước cập nhật này vẫn là kết quả project-co
 
 Chi tiết đầy đủ: [`Metrics.md`](Metrics.md) §4.4 (đường A, lịch sử).
 
-> **Bản chính thức hiện nay là §12.2b + [`Metrics.md`](Metrics.md) §4.10–4.11**: 20 cặp kiểm định trên 5 model, run `20261118_151202_12_paired_stats_9b864f59`. Bảng dưới đây (đường A, 2 model, subsample 30k, `reports/stats_*.json` đã bị gỡ khỏi repo) **không dùng để trích cho slide/đề cương**.
+> **Bản chính thức hiện nay là §12.2b + [`Metrics.md`](Metrics.md) §4.10–4.11**: 20 cặp kiểm định trên 5 model, run `20261126_134612_12_paired_stats_54c01e2b`. Bảng dưới đây (đường A, 2 model, subsample 30k, `reports/stats_*.json` đã bị gỡ khỏi repo) **không dùng để trích cho slide/đề cương**.
 
 ---
 
@@ -267,9 +267,9 @@ Chi tiết đầy đủ: [`Metrics.md`](Metrics.md) §4.4 (đường A, lịch s
 | L6c-FULL | `08_als_implicit` | `20261117_185700_08_als_implicit_7be22080` | ALS fit FULL 162.541 user |
 | L10 | `10_random_baseline` | `20261118_144717_10_random_baseline_d8644ac1` | Random sàn 3 split + MRR, bias ≈ 1 |
 | L6a-RERUN | `06_mostpopular_baseline` | `20261118_144642_06_mostpopular_baseline_eaa120f4` | MostPopular chạy lại + MRR, gate reproduction PASS (0,0852/0,0455/0,0183) + **lưu `peruser_ndcg_{split}.npz`** 3 split |
-| L7 | `09_compare_and_reversal` | `20261118_151159_09_compare_and_reversal_1e0f72fa` | so sánh **5 model** + RQ1 (reversals 0 ở cặp vs sàn; **2/3 ở cặp ngôi đầu**) |
+| L7 | `09_compare_and_reversal` | `20261126_134605_09_compare_and_reversal_6b0b99be` | so sánh **5 model** + RQ1 (reversals 0 ở cặp vs sàn; **2/3 ở cặp ngôi đầu**) |
 | L11 | `11_itemknn_baseline` | `20261118_150305_11_itemknn_baseline_0b7511ee` | ItemKNN cosine scipy sparse 3 split + MRR, seen PASS, NDCG > Random |
-| L12 | `12_paired_stats` | `20261118_151202_12_paired_stats_9b864f59` | Wilcoxon + 95% CI + rank-biserial r, **20 cặp / 5 model**, all `n>=30`, min 6.214 |
+| L12 | `12_paired_stats` | `20261126_134612_12_paired_stats_54c01e2b` | Wilcoxon + 95% CI + rank-biserial r, **20 cặp / 5 model**, all `n>=30`, min 6.214 |
 
 ### 12.2 RQ1 — đảo chiều ngôi đầu GIỮA HAI MODEL KINH ĐIỂN
 
@@ -286,9 +286,9 @@ Chi tiết đầy đủ: [`Metrics.md`](Metrics.md) §4.4 (đường A, lịch s
 
 Đây là phát hiện phương pháp quan trọng nhất của RQ1: nếu thực nghiệm chỉ so model với đường cơ sở tầm thường thì **kết luận "chia tập không làm đổi thứ hạng" là sai lệch** — độ phân giải của so sánh quyết định phát hiện.
 
-Số FULL run cuối: ALS `20261118_144944_08_als_implicit_aaf45746`, ItemKNN `20261118_150305_11_itemknn_baseline_0b7511ee`, Random `20261118_144717_10_random_baseline_d8644ac1`, MostPopular `20261118_144642_06_mostpopular_baseline_eaa120f4`, SASRec `20261118_144646_13_sasrec_ce_8225755a`.
+Số FULL run cuối: ALS `20261118_144944_08_als_implicit_aaf45746`, ItemKNN `20261118_150305_11_itemknn_baseline_0b7511ee`, Random `20261118_144717_10_random_baseline_d8644ac1`, MostPopular `20261118_144642_06_mostpopular_baseline_eaa120f4`, SASRec `20261126_122314_13_sasrec_ce_9ff61016` (**sau sửa lỗi lệch mục tiêu 1 bước ở `SeqData.batch`**; NDCG `0,1570 / 0,1596 / 0,0904`; run cũ `20261118_144646_...8225755a` / `20261120_005943_...f31d7945` giữ làm truy vết, xem `MetErrors/python.md` §5).
 
-### 12.2b RQ1 — kiểm định cặp (notebook 12, run cuối `20261118_151202_12_paired_stats_9b864f59`, 20 cặp / 5 model)
+### 12.2b RQ1 — kiểm định cặp (notebook 12, run cuối `20261126_134612_12_paired_stats_54c01e2b`, 20 cặp / 5 model)
 
 Chênh NDCG trung bình chưa đủ bằng chứng. Notebook 12 đọc trực tiếp `peruser_ndcg_*.npz` đã lưu (**không chạy lại pipeline**), khớp user per-user, kiểm định **Wilcoxon signed-rank** + 95% CI của hiệu số + effect size **rank-biserial r** (quy định Bài giảng 04 Phần 4; NDCG per-user lệch phải nặng nên không dùng t-test).
 
@@ -311,7 +311,7 @@ Chênh NDCG trung bình chưa đủ bằng chứng. Notebook 12 đọc trực ti
 
 Điểm phải nói kèm: cặp ALS vs ItemKNN có p nhỏ nhưng **|r| chỉ 0,005–0,030** — khác biệt ~0,008 điểm NDCG, tức **về thực hành hai model ngang nhau**. Đảo chiều THỨ TỰ có thật; đảo chiều ĐỘ LỚN không đáng kể.
 
-Nguồn run per-user cuối: MostPopular `20261118_144642_...eaa120f4`, ALS `20261118_144944_...aaf45746`, Random `20261118_144717_...d8644ac1`, ItemKNN `20261118_150305_...0b7511ee`, SASRec `20261118_144646_...8225755a`. Artifact: `paired_stats.json` (20 cặp).
+Nguồn run per-user cuối: MostPopular `20261120_004801_...cde8a34b`, ALS `20261120_012429_...73a9947b`, Random `20261120_004945_...dc453187`, ItemKNN `20261120_005139_...979f28e2`, SASRec `20261126_122314_...9ff61016` (sau sửa lỗi target shift). Artifact: `paired_stats.json` (20 cặp, 8 cặp SASRec mới).
 
 > **Giới hạn bắt buộc khai báo:** 1 seed (42); cả 5 baseline đăng kí đã chạy (Random, MostPopular, ALS, ItemKNN CPU + SASRec+CE GPU) — EASE không đăng kí nên không chạy. SASRec fit FULL 162.541 user nhưng eval subset (`val_fraction_users=0.1`), pairing dùng giao user, `tuning_budget=0`; **KHÔNG so runtime GPU-vs-CPU**. ALS/ItemKNN fit FULL user; ItemKNN chạy trên driver (scipy sparse) nên chi phí không so được với ALS trong môi trường phân tán thật; mỗi split có population riêng nên NDCG **không so cặp** giữa split; kiểm định cặp chỉ so **trong cùng split**; memory chưa instrument.
 

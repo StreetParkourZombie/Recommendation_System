@@ -474,7 +474,7 @@ Run cuối: `20261118_150305_11_itemknn_baseline_0b7511ee`, FULL 162.541 user, `
 
 Bài giảng 04 Phần 4 yêu cầu chênh điểm trung bình phải kèm **p-value + 95% CI + effect size**. Notebook 12 đọc trực tiếp `peruser_ndcg_*.npz` do notebook 06/08/10/11 lưu (**không chạy lại pipeline**), khớp user per-user trong **cùng một split**, kiểm định **Wilcoxon signed-rank** (không dùng t-test vì NDCG per-user lệch phải nặng) + 95% CI của hiệu số (t-crit) + **rank-biserial r** (|r| ≥ 0,7 = lớn).
 
-Run `20261118_151202_12_paired_stats_9b864f59` — 20 cặp, mọi cặp `n_paired ≥ 30`, artifact `paired_stats.json`.
+Run nền `20261118_151202_12_paired_stats_9b864f59` — 12 cặp nền; run tổng 20 cặp sau sửa SASRec `20261126_134612_12_paired_stats_54c01e2b`, mọi cặp `n_paired ≥ 30`, artifact `paired_stats.json`.
 
 | Split | Cặp | n | mean d | p | 95% CI | r | Mức |
 |---|---|---:|---:|---:|---|---:|---|
@@ -509,14 +509,29 @@ Re-run thêm MRR xong cho cả 5 baseline đã đăng kí. Cùng seed 42, protoc
 | ItemKNN cosine | 0,4604 | 0,2644 | 0,0330 | 0,2679 | 0,1409 | 0,0461 |
 | ALS implicit | 0,4342 | 0,2491 | 0,0328 | 0,2581 | 0,1332 | 0,0469 |
 | MostPopular | 0,1751 | 0,0964 | 0,0123 | 0,0852 | 0,0455 | 0,0183 |
-| SASRec + CE | 0,0381 | 0,0449 | 0,0043 | 0,0163 | 0,0188 | 0,0067 |
+| SASRec + CE (trước sửa) | 0,0381 | 0,0449 | 0,0043 | 0,0163 | 0,0188 | 0,0067 |
 | Random | 0,0009 | 0,0023 | 0,0001 | 0,0003 | 0,0009 | 0,0001 |
 
-SASRec + CE chạy GPU RTX 4050 6 GB (`torch 2.14.1+cu126`, CUDA 12.6), fit **toàn bộ 162.541 user** nhưng đánh giá trên **subset user** (`val_fraction_users = 0.1`, eval 158.472 / 6.211 / 95.938 user); mọi cặp Wilcoxon có SASRec dùng **giao user**. `tuning_budget = 0`, 1 seed — SASRec **thua** 4 baseline về NDCG/MRR; không gọi là model thắng. 4 baseline chạy CPU Spark `local[4]` — **KHÔNG so sánh runtime GPU-vs-CPU**. Số smoke (`0,1064`, 1 split, 2.933 user) không xuất hiện ở bảng này.
+SASRec + CE chạy GPU RTX 4050 6 GB (`torch 2.14.1+cu126`, CUDA 12.6), fit **toàn bộ 162.541 user** nhưng đánh giá trên **subset user** (`val_fraction_users = 0.1`, eval 158.472 / 6.211 / 95.938 user); mọi cặp Wilcoxon có SASRec dùng **giao user**. `tuning_budget = 0`, 1 seed — bảng trên là số trước sửa lỗi target; số sau sửa ở §4.10b. Không dùng bảng này để kết luận SOTA. 4 baseline chạy CPU Spark `local[4]` — **KHÔNG so sánh runtime GPU-vs-CPU**. Số smoke (`0,1064`, 1 split, 2.933 user) không xuất hiện ở bảng này.
 
-### 4.11 Kiểm định cặp mở rộng — 20 cặp, 5 model (run `20261118_151202_12_paired_stats_9b864f59`)
+> [!WARNING] Số SASRec ở bảng trên là số **trước khi sửa lỗi** — chỉ giữ làm truy vết.
+> Run `20261118_144646_13_sasrec_ce_8225755a` (và bản đường E `20261120_005943_13_sasrec_ce_f31d7945`) bị **lệch mục tiêu 1 bước** ở `src/audit/sasrec.py::SeqData.batch`: `y` bằng chính `x` thay vì item kế tiếp, nên model học phép **copy input**, không học dự đoán next-item. Dấu hiệu: CE loss tụt còn ~0,09 trong khi `ln(n_items) ≈ 10,55`, NDCG validation **giảm** theo epoch, `best_epoch = 1`. Đã sửa 2026-11-26 và chạy lại — số mới ở §4.10b. Chi tiết lỗi + cách nhận biết: [`MetErrors/python.md`](MetErrors/python.md) §5.
 
-20 cặp = 20 cặp nền (4 baseline × 3 split) + 8 cặp SASRec (SASRec vs 4 baseline trên `random80_20` và `leave_one_out`; bỏ cặp `temporal_global` để giữ đúng 20). Mọi cặp `n_paired ≥ 30`, `min_n = 6.214`, `model_count = 5`. 20 cặp nền giữ nguyên số ở §4.9. 8 cặp SASRec: p < 0,05 ở cả 8; SASRec thua MostPopular/ALS/ItemKNN (|r| = 0,450–0,942), thắng Random (r = 0,955 / 0,972) — nhưng so trên giao user, không phải toàn population, và `tuning_budget = 0`. Không kết luận SOTA yếu hơn bản chất; đây là chứng minh khả thi + minh bạch điều kiện chạy.
+### 4.10b SASRec sau sửa lỗi target (2026-11-26)
+
+Run mới `20261126_122314_13_sasrec_ce_9ff61016`; compare `20261126_134605_09_compare_and_reversal_6b0b99be`; paired `20261126_134612_12_paired_stats_54c01e2b`. Cùng seed 42, `tuning_budget = 0`, 1 block, 1 head, `hidden = 50`, `maxlen = 50`, eval subset user (`val_fraction_users = 0.1`), `seen_exclusion PASS` 3/3.
+
+| Split | NDCG@10 | MRR@10 | Novelty@10 | Diversity@10 | fit (s) | total (s) | best_epoch / epochs_run |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `random80_20` | 0,1570 | 0,2979 | 10,8884 | 0,7190 | 1970,1 | 2056,0 | 12 / 15 |
+| `temporal_global` | 0,1596 | 0,3041 | 12,0500 | 0,7564 | 1013,6 | 1042,0 | 10 / 13 |
+| `leave_one_out` | 0,0904 | 0,0672 | 10,9307 | 0,7221 | 1756,6 | 1795,5 | 10 / 13 |
+
+Training histories không collapse: epoch 1 loss `7,30988 / 7,21111 / 7,25558`, val NDCG `0,03717 / 0,04318 / 0,04536`; val tăng tới best_epoch (`0,05783 / 0,06834 / 0,06625`) rồi sớm dừng. So sánh: SASRec dẫn temporal + LOO, thua ItemKNN/ALS trên `random80_20` (SLI 98,92%). Đây không phải bằng chứng SOTA yếu hơn bản chất: tuning 0, 1 seed, kiến trúc nhỏ, eval subset user, hardware khác 4 baseline.
+
+### 4.11 Kiểm định cặp mở rộng — 20 cặp, 5 model (run `20261126_134612_12_paired_stats_54c01e2b`)
+
+20 cặp = 20 cặp nền (4 baseline × 3 split) + 8 cặp SASRec (SASRec vs 4 baseline trên `random80_20` và `leave_one_out`; bỏ cặp `temporal_global` để giữ đúng 20). Mọi cặp `n_paired ≥ 30`, `min_n = 6.214`, `model_count = 5`. 20 cặp nền giữ nguyên số ở §4.9. 8 cặp SASRec sau sửa: mọi p < 0,05. Random: thắng MostPopular (`+0,0717`, r = 0,348), thắng Random (`+0,1567`, r = 0,996), thua ALS (`−0,1013`, r = −0,374) và ItemKNN (`−0,1112`, r = −0,356). LOO: thắng cả 4 (`+0,0721 / +0,0435 / +0,0903 / +0,0443`, r = 0,703 / 0,400 / 0,998 / 0,391). So trên giao user, không phải toàn population; `tuning_budget = 0`, 1 seed. Không kết luận SOTA yếu hơn bản chất.
 
 ### 4.5.3 Vì sao lệch — và đường nào là chuẩn
 
@@ -574,17 +589,17 @@ Cài đặt: [`src/audit/metrics.py`](../../../src/audit/metrics.py) — `novelt
 
 | Split | Random | MostPopular | ItemKNN | ALS | SASRec+CE |
 |---|---:|---:|---:|---:|---:|
-| `random80_20` | 20,9153 | 8,4909 | 9,2263 | 9,9637 | 11,7014 |
-| `temporal_global` | 20,1790 | 8,4194 | 9,4513 | 10,8393 | 12,3186 |
-| `leave_one_out` | 21,0842 | 8,4907 | 9,2901 | 10,1006 | 11,5506 |
+| `random80_20` | 20,9153 | 8,4909 | 9,2263 | 9,9637 | 10,8884 |
+| `temporal_global` | 20,1790 | 8,4194 | 9,4513 | 10,8393 | 12,0500 |
+| `leave_one_out` | 21,0842 | 8,4907 | 9,2901 | 10,1006 | 10,9307 |
 
 #### 4.12.3 Kết quả — Diversity@10 (cao hơn = đa dạng genre hơn)
 
 | Split | Random | MostPopular | ItemKNN | ALS | SASRec+CE |
 |---|---:|---:|---:|---:|---:|
-| `random80_20` | 0,8410 | 0,7648 | 0,7878 | 0,7440 | 0,8234 |
-| `temporal_global` | 0,8296 | 0,7883 | 0,7921 | 0,7351 | 0,8149 |
-| `leave_one_out` | 0,8400 | 0,7648 | 0,7891 | 0,7472 | 0,8240 |
+| `random80_20` | 0,8410 | 0,7648 | 0,7878 | 0,7440 | 0,7190 |
+| `temporal_global` | 0,8296 | 0,7883 | 0,7921 | 0,7351 | 0,7564 |
+| `leave_one_out` | 0,8400 | 0,7648 | 0,7891 | 0,7472 | 0,7221 |
 
 Đọc số — ba điều **ngược trực giác**, phải nói đúng:
 
@@ -606,17 +621,17 @@ Re-run 5 notebook để lấy novelty/diversity nên `total_seconds` thay đổi
 | `random80_20` | Random | 0,0 | 48,1 |
 | `random80_20` | ALS | 38,7 | 103,7 |
 | `random80_20` | ItemKNN | 61,5 | 203,1 |
-| `random80_20` | SASRec+CE | 491,9 | 558,2 |
+| `random80_20` | SASRec+CE | 1970,1 | 2056,0 |
 | `temporal_global` | MostPopular | — | 2,5 * |
 | `temporal_global` | Random | 0,0 | 17,1 |
 | `temporal_global` | ALS | 36,2 | 65,9 |
 | `temporal_global` | ItemKNN | 55,0 | 88,0 |
-| `temporal_global` | SASRec+CE | 304,6 | 332,1 |
+| `temporal_global` | SASRec+CE | 1013,6 | 1042,0 |
 | `leave_one_out` | MostPopular | — | 3,8 * |
 | `leave_one_out` | Random | 0,0 | 34,2 |
 | `leave_one_out` | ALS | 35,2 | 91,6 |
 | `leave_one_out` | ItemKNN | 77,4 | 172,3 |
-| `leave_one_out` | SASRec+CE | 524,4 | 564,1 |
+| `leave_one_out` | SASRec+CE | 1756,6 | 1795,5 |
 
 \* MostPopular chỉ ghi `elapsed_seconds`.
 
@@ -647,12 +662,13 @@ Nguồn: key `friedman` trong `runs/<run_id>/outputs/comparison.json`, block `(b
 |---|---|
 | 06 MostPopular | `20261120_004801_06_mostpopular_baseline_cde8a34b` |
 | 08 ALS | `20261120_012429_08_als_implicit_73a9947b` |
-| 09 ghép đối chiếu | `20261120_012944_09_compare_and_reversal_21d0811a` |
+| 09 ghép đối chiếu (mới) | `20261126_134605_09_compare_and_reversal_6b0b99be` |
 | 10 Random | `20261120_004945_10_random_baseline_dc453187` |
 | 11 ItemKNN | `20261120_005139_11_itemknn_baseline_979f28e2` |
-| 13 SASRec+CE | `20261120_005943_13_sasrec_ce_f31d7945` |
+| 12 paired (mới) | `20261126_134612_12_paired_stats_54c01e2b` |
+| 13 SASRec+CE (mới) | `20261126_122314_13_sasrec_ce_9ff61016` |
 
-Run 2026-11-18 giữ nguyên truy vết, không trích số vào §4.12 (thiếu `novelty10`/`diversity10`).
+Run 2026-11-18 / 2026-11-20 giữ nguyên truy vết; số SASRec trước 2026-11-26 không trích vào báo cáo cuối.
 
 #### 4.12.7 Benchmark chi phí GPU riêng (2026-11-25)
 

@@ -171,7 +171,7 @@ Bảng 5 model × 3 cách chia (từ artifact cuối):
 |---|---|---|---|
 | ItemKNN | 0,2679 | 0,1409 | 0,0461 |
 | ALS | 0,2581 | 0,1332 | 0,0469 |
-| SASRec+CE (GPU) | 0,0163 | 0,0188 | 0,0067 |
+| SASRec+CE (GPU, sau sửa) | 0,1570 | 0,1596 | 0,0904 |
 | MostPopular | 0,0852 | 0,0455 | 0,0183 |
 | Random | 0,0003 | 0,0009 | 0,0001 |
 
@@ -404,7 +404,7 @@ Quy tắc trình bày: tách rõ 2 nhóm trong TLTK —
 
 ### `scripts/generate_slide_figures.py`
 1. `fig_sli.png` đang **hardcode** `sli_global = [1.0000, 0.0000, 0.999988]`, `sli_user = [0.989084, …]`. Đổi sang đọc từ `runs\…\outputs\comparison.json` / `audit_*.json`; nếu thiếu file thì **fail to**, không vẽ số cũ.
-2. `fig_interaction.png` đã đọc từ `runs\20261120_012944_09_compare_and_reversal_21d0811a` — giữ, nhưng đổi hardcode path thành tham số `--run`.
+2. `fig_interaction.png` đọc từ `runs\20261126_134605_09_compare_and_reversal_6b0b99be` — giữ, nhưng đổi hardcode path thành tham số `--run`.
 3. **Thêm** `fig_io.png`: 1 làn vào (4 trường) → 3 khối → 1 làn ra (4 vật thể). Dùng cho S6.
 4. **Sửa** `fig_architecture.png`: thêm nhãn `INPUT` / `OUTPUT` hai bên; hiện chỉ có 4 tầng, không có vào/ra.
 5. Bỏ `plt.rcParams.update({"font.size": 15})` đặt giữa file (rò sang figure sau) → đặt trong `with plt.rc_context()`.
@@ -545,7 +545,7 @@ Nhóm B bổ sung 3 dòng vào `03_Tai_lieu_tham_khao.md` §0C; DOI đã verify 
 | # | Việc |
 |---|---|
 | 1 | `fig_sli.png`: bỏ hardcode `[1.0000, 0.0000, 0.999988]` / `[0.989084,…]`, đọc từ `runs\…\outputs\comparison.json`; thiếu file → raise |
-| 2 | Thêm `--run` CLI, mặc định `20261120_012944_09_compare_and_reversal_21d0811a` |
+| 2 | Thêm `--run` CLI, mặc định `20261126_134605_09_compare_and_reversal_6b0b99be` |
 | 3 | **Mới `fig_io.png`**: làn INPUT (4 trường + 25M) → 3 khối xử lý → làn OUTPUT (4 vật thể O1–O4) |
 | 4 | `fig_architecture.png`: thêm nhãn INPUT trái / OUTPUT phải; 4 tầng giữ nguyên |
 | 5 | `plt.rcParams.update({"font.size":15})` → đặt trong `plt.rc_context()` (đang rò sang figure sau) |

@@ -4,6 +4,8 @@
 > **Đóng 2026-11-20:** plan trong file này đã xong. Bổ sung cuối: rerun 06/08/10/11/13 lấy Novelty/Diversity, 09 lấy Friedman (Nemenyi KHÔNG chạy), 15/15 fixture PASS. Không còn hành động nào từ TEMP; số cuối ở `../../../Main/Metrics.md` §4.12.
 > **Mở lại 2026-11-25:** chỉ bổ sung benchmark chi phí GPU riêng (xem cuối file). Các quyết định cũ — 1 seed, không Nemenyi, không EASE/BPR, không trộn số A/B — giữ nguyên.
 
+> **Mở lại 2026-11-26:** phát hiện + sửa lỗi **lệch mục tiêu 1 bước** trong `src/audit/sasrec.py::SeqData.batch` (`y = seg` thay vì `y = seg[1:]`) — model đang học copy input, không học next-item. Chạy lại SASRec: run `20261126_122314_13_sasrec_ce_9ff61016`. Số SASRec cũ (`20261118_144646_...8225755a`, `20261120_005943_...f31d7945`) giữ làm truy vết, **không ghi đè**. Chi tiết lỗi + cách nhận biết: `docs/Project/Main/MetErrors/python.md` §5. Benchmark GPU 2026-11-25 không bị ảnh hưởng (đo chi phí, không phải chất lượng).
+
 ---
 
 ## 0. Trả lời câu hỏi chính: notebook 10–12 + ma trận 3 seed còn cần không? (đã chốt 2026-11-19)

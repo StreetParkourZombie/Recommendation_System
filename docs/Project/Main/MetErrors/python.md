@@ -111,3 +111,28 @@ Format: `### [YYYY-MM-DD] [Category] Title` -> Vấn đề / Nguyên nhân / Gi�
 - **Vấn đề:** Full 3 split, `torch.sparse.mm` + chuyển dense toàn catalog trên RTX 4050 6 GB → `memory allocation failed ... 44642074624 bytes (free: 836763648, total: 6438780928)`.
 - **Nguyên nhân:** công thức cosine全catalog cần ma trận ~59k×59k; không vừa VRAM laptop.
 - **Giải pháp:** item-blocked co-count (`block=2048` item): mỗi block tính `R_itm @ R_usr` riêng, lấy top-100 rồi merge vào `nbr_idx/nbr_w`; không bao giờ cấp phát ma trận đầy. Smoke PASS 7,47 s. Đây là implementation đo chi phí, không thay `src/audit/itemknn.py` canonical (scipy sparse trên driver).
+
+---
+
+## 5. Lỗi logic mô hình (không phải lỗi môi trường)
+
+### [2026-11-26] [SASRec] Lệch mục tiêu 1 bước trong `SeqData.batch` — model học "copy input"
+
+- **Vấn đề (trước sửa):** SASRec+CE cho NDCG@10 `0,0163 / 0,0188 / 0,0067`, thấp hơn MostPopular `0,0852 / 0,0455 / 0,0183` và ItemKNN `0,2679 / 0,1409 / 0,0461`. Nghi vấn ban đầu "SOTA yếu hơn bản chất" là sai. Sau sửa, NDCG@10 `0,1570 / 0,1596 / 0,0904` (dẫn temporal + LOO, thua ItemKNN/ALS ở random).
+- **Dấu hiệu nhận biết (dùng lại được cho mọi mô hình sequence):**
+  1. `CrossEntropyLoss` epoch 1 → 2 tụt từ `3,10618` xuống `0,0947`, trong khi mức đoán đều (uniform) là `ln(n_items) = ln(38328) ≈ 10,554`. Loss **thấp hơn** cả mức ngẫu nhiên là bất khả thi nếu bài toán đúng.
+  2. NDCG@10 tập validation **giảm** dần theo epoch: `0,0053 → 0,00253 → 0,00198`. Học đúng thì phải tăng.
+  3. `best_epoch = 1` ở cả 3 split, `epochs_run = 4` (patience 3 kích hoạt ngay) — model không học được gì thêm.
+  4. Novelty cao (`11,70`) + coverage cao (`0,136`) + bias ratio thấp (`6,96`) cùng lúc: sau khi mask item đã xem, model xếp hạng gần như tùy ý.
+- **Nguyên nhân:** trong `src/audit/sasrec.py::SeqData.batch`, `x[b] = seg + 1` (item tại vị trí `j`) nhưng `y[b] = seg` (cùng item tại vị trí `j`). Với causal self-attention, vị trí `j` đọc được chính embedding input của nó → bài toán trở thành **identity/copy**, không phải next-item. Eval lại đúng (`truth = x[:, -1]`, `xt = x[:, :-1]`) nên mục tiêu train và eval lệch nhau: train tối ưu copy, eval đòi dự đoán item kế tiếp.
+- **Giải pháp:** dịch mục tiêu 1 bước, vị trí cuối không có item kế tiếp thì gán `-1` để bị mask:
+  ```python
+  nxt = np.full(n, -1, dtype=np.int64)
+  if n > 1:
+      nxt[:-1] = seg[1:]
+  y[b, width - n:] = nxt
+  ```
+  `train_model` đã lọc `valid = target >= 0` trước khi gọi `CrossEntropyLoss`, nên `-1` không lọt vào loss — không cần đổi `ignore_index`.
+- **Kiểm chứng:** user có sequence `[3,7,11,12,20]` → `x = [4,8,12,13,21]`, `y = [7,11,12,20,-1]`; thoả `y[j] == x[j+1] - 1` với `j < n-1` và `y[n-1] == -1`. User ngắn `[5,6,9]` padding đúng: `x = [0,0,6,7,10]`, `y = [-1,-1,6,9,-1]`.
+- **Truy vết:** run lỗi cũ giữ nguyên, **không ghi đè**: `runs/20261118_144646_13_sasrec_ce_8225755a` và `runs/20261120_005943_13_sasrec_ce_f31d7945`. Run sửa: `runs/20261126_122314_13_sasrec_ce_9ff61016`; compare `20261126_134605_09_compare_and_reversal_6b0b99be`; paired `20261126_134612_12_paired_stats_54c01e2b`.
+- **Bài học:** với mô hình tự hồi quy, luôn so loss với `ln(n_items)` và kiểm tra **chiều** của đường validation. Loss thấp bất thường + val giảm = lệch mục tiêu, không phải "học tốt".

@@ -87,7 +87,8 @@ class SeqData:
         return int(self.users.size)
 
     def batch(self, rows: Iterable[int], torch, device):
-        """rows = chi so user. Tra (x, y) voi x: 0=pad, item = pos+1; y: -100=pad."""
+        """rows = chi so user. Tra (x, y) voi x: 0=pad, item = pos+1; y: -1=pad."""
+
         rows = np.asarray(list(rows), dtype=np.int64)
         ln = self.lens[rows]
         width = int(ln.max())
@@ -98,7 +99,14 @@ class SeqData:
             seg = self.flat[s:e]
             n = seg.size
             x[b, width - n:] = seg + 1
-            y[b, width - n:] = seg
+            # Target = item KE TIEP (lech 1 buoc), khong phai chinh item dang
+            # lam input. Vi tri cuoi khong co item ke tiep -> -1 de bi mask.
+            # Truoc day dat y = seg (lech 0 buoc) nen model chi hoc phep copy
+            # input; loss tut ve ~0,09 trong khi ln(n_items) ~ 10,55.
+            nxt = np.full(n, -1, dtype=np.int64)
+            if n > 1:
+                nxt[:-1] = seg[1:]
+            y[b, width - n:] = nxt
         return (
             torch.from_numpy(x).to(device),
             torch.from_numpy(y).to(device),

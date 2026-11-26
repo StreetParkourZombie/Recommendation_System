@@ -39,6 +39,8 @@ Script đơn khối `04_audit_spark.py` chạy 40–60 phút và chỉ in kết 
    │                             (rerun 2026-11-20: novelty10/diversity10)
    └── 13_sasrec_ce              SASRec+CE, GPU local, eval subset user      → đã chạy 3 split
                                   (rerun 2026-11-20: novelty10/diversity10)
+                                  (rerun 2026-11-26: SUA LOI lech muc tieu 1 buoc trong
+                                   SeqData.batch — y = item ke tiep, khong phai x)
                 │
                 ▼
 09_compare_and_reversal   comparison.json (5 model), reversal_table.csv, rq1_answer.md → L7 PASS

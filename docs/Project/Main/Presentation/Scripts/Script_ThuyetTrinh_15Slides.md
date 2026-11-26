@@ -110,9 +110,9 @@
 
 ## Slide 17 — Kết quả: chia khác, điểm đổi
 
-**Nói:** "Số thật ngày 20/11/2026. ItemKNN 0,2679 / 0,1409 / 0,0461. ALS 0,2581 / 0,1332 / 0,0469. SASRec 0,0163 / 0,0187 / 0,0067. MostPopular 0,0852 / 0,0455 / 0,0183. Random 0,0003 / 0,0009 / 0,0001. Giữ lượt cuối: tính gộp 99,9988%, riêng từng người 0% — hai cách đếm cho kết luận ngược nhau. Phiếu chẩn đoán: trộn ngẫu nhiên BLOCK vì SLI 98,92%; theo mốc thời gian BLOCK vì chỉ 6.214 người, ít hơn 25,5 lần; giữ cuối BLOCK khi đem so sánh vì 95.977 người, ít hơn 1,65 lần."
+**Nói:** "Số thật ngày 26/11/2026. ItemKNN 0,2679 / 0,1409 / 0,0461. ALS 0,2581 / 0,1332 / 0,0469. SASRec 0,1570 / 0,1596 / 0,0904 (sau sửa target). MostPopular 0,0852 / 0,0455 / 0,0183. Random 0,0003 / 0,0009 / 0,0001. Giữ lượt cuối: tính gộp 99,9988%, riêng từng người 0% — hai cách đếm cho kết luận ngược nhau. Phiếu chẩn đoán: trộn ngẫu nhiên BLOCK vì SLI 98,92%; theo mốc thời gian BLOCK vì chỉ 6.214 người, ít hơn 25,5 lần; giữ cuối BLOCK khi đem so sánh vì 95.977 người, ít hơn 1,65 lần."
 
-**Khái niệm:** Cột SLI và số người đứng trước cột điểm. ItemKNN−ALS ở giữ lượt cuối: p=0,153, CI [−0,0003, 0,0018] chứa 0 → không kết luận khác biệt. SASRec thấp là điều kiện GPU local + 1 seed + tuning_budget=0, không phải bằng chứng SOTA yếu. Bảng đầy đủ ở A1, 20 cặp kiểm định ở A2.
+**Khái niệm:** Cột SLI và số người đứng trước cột điểm. ItemKNN−ALS ở giữ lượt cuối: p=0,153, CI [−0,0003, 0,0018] chứa 0 → không kết luận khác biệt. SASRec dẫn temporal + LOO, thua ItemKNN/ALS ở random (SLI 98,92%); GPU local, 1 seed, tuning_budget=0, eval subset — không phải bằng chứng SOTA yếu. Bảng đầy đủ ở A1, 20 cặp kiểm định ở A2.
 
 ## Slide 18 — Hiệu quả, rủi ro, kế hoạch
 
@@ -137,7 +137,7 @@
 | Tính mới là gì, có phải mô hình mới? | Không. Mới ở SLI tương đối + giao thức 3 bước. Giữ lượt cuối: gộp 99,9988%, riêng từng người 0%. |
 | 1 seed đủ tin? | Chưa; em khai báo giới hạn. Mọi chênh có Wilcoxon + 95% CI + rank-biserial r, không báo Mean±Std bừa. |
 | Sao Wilcoxon không dùng t-test? | Hiệu số NDCG cùng user không đảm bảo chuẩn; Wilcoxon xếp hạng \|d\|, chịu ngoại lai tốt hơn. k≥3 → Friedman. |
-| SASRec thấp, SOTA hư à? | Không. GPU local, seed 42, tuning_budget=0; em gọi là đối chuẩn, không phải mô hình thắng. |
+| SASRec có thắng tuyệt đối không? | Không. Sau sửa target: dẫn temporal + LOO, thua ItemKNN/ALS ở random (SLI 98,92%); seed 42, tuning_budget=0, eval subset; em gọi là đối chuẩn, không phải mô hình thắng tuyệt đối. |
 | Sao không so trực tiếp 3 split? | Giao thức Bước 3 chặn: 25,5× / 1,65× / 15,4× > 1,20. Chỉ nói "điểm cao hơn trên mẫu khác". |
 
 ## Nguồn đối chiếu

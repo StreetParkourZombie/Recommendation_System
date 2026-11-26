@@ -1048,7 +1048,7 @@ notes(s, "SASRec + CE là đối chuẩn SOTA chạy lại, không phải mô h�
           "không thay điểm số canonical, không so với runtime CPU ở bảng chất lượng.")
 
 # ---- S17 ----
-s = add_slide("Kết quả: chia khác, điểm đổi", "Số thật 20/11/2026 · NDCG@10")
+s = add_slide("Kết quả: chia khác, điểm đổi", "Số thật 26/11/2026 · NDCG@10")
 add_pic(s, os.path.join(FIGS, "fig_sli.png"), 0.40, 1.46, 5.55)
 add_pic(s, os.path.join(FIGS, "fig_interaction.png"), 6.15, 1.52, 6.75)
 add_caption(s, "Giữ cuối: gộp 99,9988%, riêng từng người 0% — hai cách "
@@ -1058,7 +1058,7 @@ add_table(s, [
     ["Model", "Random 80/20", "Temporal", "Leave-one-out"],
     ["ItemKNN", "0,2679", "0,1409", "0,0461"],
     ["ALS", "0,2581", "0,1332", "0,0469"],
-    ["SASRec + CE", "0,0163", "0,0187", "0,0067"],
+    ["SASRec + CE", "0,1570", "0,1596", "0,0904"],
     ["MostPopular", "0,0852", "0,0455", "0,0183"],
     ["Random", "0,0003", "0,0009", "0,0001"],
 ], 0.40, 4.52, 12.50, 1.40,
@@ -1069,12 +1069,12 @@ add_banner(s, 0.40, 5.98, 12.50, 0.92,
            "theo mốc thời gian BLOCK (chỉ 6.214 người, ít hơn 25,5 lần); "
            "giữ cuối BLOCK khi so sánh (95.977 người, ít hơn 1,65 lần).",
            fill=ORANGE_PALE, size=14, color=DARK, name="decor_verdict_banner")
-notes(s, "Số NDCG lấy từ runs/20261120_012944.../comparison.json. Mỗi split "
-         "tính trên đúng tập người đủ điều kiện của split đó, nên không được "
-         "coi là so sánh ghép cặp giữa các split. ItemKNN dẫn ở random và "
-         "temporal; ALS dẫn ở LOO nhưng p = 0,153 với ItemKNN, CI chứa 0. "
-         "Mới 1 seed, không báo Mean±Std. Bảng đầy đủ 10 cột ở A1; 20 cặp "
-         "kiểm định ở A2.")
+notes(s, "Số NDCG lấy từ runs/20261126_134605.../comparison.json (SASRec sau sửa target: "
+          "run 20261126_122314...). Mỗi split tính trên đúng tập người đủ điều kiện của "
+          "split đó, nên không được coi là so sánh ghép cặp giữa các split. ItemKNN dẫn "
+          "random, SASRec dẫn temporal và LOO; ALS vs ItemKNN LOO p = 0,153, CI chứa 0. "
+          "Mới 1 seed, tuning 0, eval subset; không báo Mean±Std. Bảng đầy đủ 10 cột ở A1; "
+          "20 cặp kiểm định ở A2.")
 
 # ---- S18 ----
 s = add_slide("Hiệu quả, rủi ro, kế hoạch", "Chặn sớm để khỏi kết luận sai")
@@ -1190,7 +1190,7 @@ add_table(s, [
      "Đa dạng t", "Đa dạng g", "Đa dạng c"],
     ["ItemKNN", "0,2679", "0,1409", "0,0461", "0,4604", "0,2644", "0,0330", "0,7878", "0,7921", "0,7891"],
     ["ALS", "0,2581", "0,1332", "0,0469", "0,4342", "0,2491", "0,0328", "0,7440", "0,7351", "0,7472"],
-    ["SASRec + CE", "0,0163", "0,0187", "0,0067", "0,0380", "0,0449", "0,0043", "0,8234", "0,8149", "0,8240"],
+    ["SASRec + CE", "0,1570", "0,1596", "0,0904", "0,2979", "0,3041", "0,0672", "0,7190", "0,7564", "0,7221"],
     ["MostPopular", "0,0852", "0,0455", "0,0183", "0,1751", "0,0964", "0,0123", "0,7648", "0,7883", "0,7648"],
     ["Random", "0,0003", "0,0009", "0,0001", "0,0009", "0,0023", "0,0001", "0,8410", "0,8296", "0,8400"],
     ["ItemKNN − ALS", "+0,0098", "+0,0077", "−0,0008", "+0,0262", "+0,0153", "+0,0002", "+0,0438", "+0,0570", "+0,0419"],
@@ -1203,9 +1203,9 @@ add_banner(s, 0.35, 5.10, 12.62, 0.92,
            "người.\nRandom có độ đa dạng cao nhất mà NDCG ≈ 0 → đa dạng "
            "không đồng nghĩa tốt. Bất ngờ (serendipity) chưa đo.",
            fill=PAPER, size=13, color=DARK, name="decor_a1_footer")
-notes(s, "Nguồn runs/20261120_012944.../comparison.json và năm summary "
-         "tương ứng. Mỗi split tính trên tập người đủ điều kiện riêng; không "
-         "so chéo giữa các split như phép thử ghép cặp.")
+notes(s, "Nguồn runs/20261126_134605.../comparison.json, năm summary tương ứng "
+          "(SASRec run 20261126_122314...). Mỗi split tính trên tập người đủ điều kiện "
+          "riêng; không so chéo giữa các split như phép thử ghép cặp.")
 
 # ---- A2 ----
 s = appendix_slide("20 cặp kiểm định", "A2")
@@ -1215,10 +1215,10 @@ pairs = [
     ["random: ALS – Random", "158.626", "< 1e-300", "0,2567 … 0,2589", "0,999"],
     ["random: KNN – Pop", "158.692*", "< 1e-300", "0,1816 … 0,1838", "0,736"],
     ["random: ALS – KNN", "158.626", "2,84e-60", "−0,0109 … −0,0089", "−0,030"],
-    ["random: SASRec – Pop", "158.472", "< 1e-300", "−0,0696 … −0,0683", "−0,739"],
-    ["random: SASRec – ALS", "158.472", "< 1e-300", "−0,2431 … −0,2409", "−0,938"],
-    ["random: SASRec – Random", "158.472", "< 1e-300", "0,0157 … 0,0162", "0,955"],
-    ["random: SASRec – KNN", "158.472", "< 1e-300", "−0,2531 … −0,2507", "−0,942"],
+    ["random: SASRec – Pop", "158.472", "< 1e-300", "0,0708 … 0,0727", "0,348"],
+    ["random: SASRec – ALS", "158.472", "< 1e-300", "−0,1025 … −0,1001", "−0,374"],
+    ["random: SASRec – Random", "158.472", "< 1e-300", "0,1558 … 0,1575", "0,996"],
+    ["random: SASRec – KNN", "158.472", "< 1e-300", "−0,1125 … −0,1099", "−0,356"],
     ["temporal: ALS – Pop", "6.214", "1,12e-297", "0,0833 … 0,0924", "0,646"],
     ["temporal: ALS – Random", "6.214", "< 1e-300", "0,1274 … 0,1371", "0,986"],
     ["temporal: KNN – Pop", "6219*", "< 1e-300", "0,0909 … 0,0999", "0,702"],
@@ -1227,10 +1227,10 @@ pairs = [
     ["LOO: ALS – Random", "95.977", "< 1e-300", "0,0458 … 0,0479", "0,996"],
     ["LOO: KNN – Pop", "96003*", "< 1e-300", "0,0268 … 0,0289", "0,517"],
     ["LOO: ALS – KNN", "95.977", "0,153", "−0,0003 … 0,0018", "0,005"],
-    ["LOO: SASRec – Pop", "95.938", "2,47e-202", "−0,0123 … −0,0108", "−0,450"],
-    ["LOO: SASRec – ALS", "95.938", "< 1e-300", "−0,0413 … −0,0391", "−0,767"],
-    ["LOO: SASRec – Random", "95.938", "2,25e-225", "0,0062 … 0,0070", "0,972"],
-    ["LOO: SASRec – KNN", "95.938", "< 1e-300", "−0,0405 … −0,0383", "−0,766"],
+    ["LOO: SASRec – Pop", "95.938", "< 1e-300", "0,0706 … 0,0737", "0,703"],
+    ["LOO: SASRec – ALS", "95.938", "< 1e-300", "0,0420 … 0,0450", "0,400"],
+    ["LOO: SASRec – Random", "95.938", "< 1e-300", "0,0889 … 0,0918", "0,998"],
+    ["LOO: SASRec – KNN", "95.938", "< 1e-300", "0,0428 … 0,0459", "0,391"],
 ]
 add_table(s, pairs, 0.35, 1.36, 12.62, 5.28,
           col_widths=[3.3, 1.5, 1.8, 3.8, 1.2],
@@ -1239,9 +1239,9 @@ add_caption(s, "Wilcoxon signed-rank hai phía + CI 95% + rank-biserial r. "
                "n có dấu * là số người của ItemKNN/MostPopular (viết không dấu chấm "
                "ngàn); các dòng khác là của ALS. ALS – KNN ở LOO: p = 0,153, CI chứa 0.",
             0.35, 6.66, 12.62, size=11)
-notes(s, "Nguồn runs/20261118_151202_12_paired_stats_9b864f59/outputs/"
-         "paired_stats.json. Friedman riêng: chi2 = 7017,283 / 4205,956 / "
-         "773,127; Nemenyi chưa chạy.")
+notes(s, "Nguồn runs/20261126_134612_12_paired_stats_54c01e2b/outputs/"
+          "paired_stats.json. Friedman riêng: chi2 = 7017,283 / 4205,956 / "
+          "773,127; Nemenyi chưa chạy.")
 
 # ---- A3 ----
 s = appendix_slide("Tham số và cấu hình máy", "A3")
@@ -1251,7 +1251,7 @@ add_table(s, [
     ["MostPopular", "xếp theo số lượt chấm", "FULL 162.541 người", "10,5 / 2,5 / 3,8 s"],
     ["ItemKNN", "100 hàng xóm; cosine", "FULL 162.541 người", "203,1 / 88,0 / 172,3 s"],
     ["ALS", "rank 16; maxIter 8; alpha 10; reg 0,05", "FULL 162.541 người", "103,7 / 65,9 / 91,6 s"],
-    ["SASRec + CE", "maxlen 50; 1 block; 1 head; lr 0,001", "FULL 162.541 người", "558,2 / 332,1 / 564,1 s GPU"],
+    ["SASRec + CE", "maxlen 50; 1 block; 1 head; lr 0,001", "FULL 162.541 người", "2056,0 / 1042,0 / 1795,5 s GPU"],
 ], 0.40, 1.38, 12.52, 2.60,
     col_widths=[1.9, 5.2, 2.4, 3.0], header_size=12, body_size=12,
     name="decor_a3_table")

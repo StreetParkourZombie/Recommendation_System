@@ -215,7 +215,7 @@ Ngưỡng liên quan `rating >= 4,0`; ALS implicit (rank 16, maxIter 8, regParam
 | **Popularity-bias ratio — Popularity** | **158,64** | **101,26** | **165,27** |
 | **Popularity-bias ratio — ALS**        | **12,26**  | **11,20**  | **12,41**  |
 
-### 7.3b Số chính thức — đường C/D/E (2026-11-20, `runs/20261120_012944_09_compare_and_reversal_21d0811a`)
+### 7.3b Số chính thức — đường F sau sửa SASRec (2026-11-26, `runs/20261126_134605_09_compare_and_reversal_6b0b99be`)
 
 | Chỉ số | random 80/20 | temporal global | leave-one-out |
 |---|---:|---:|---:|
@@ -223,11 +223,11 @@ Ngưỡng liên quan `rating >= 4,0`; ALS implicit (rank 16, maxIter 8, regParam
 | NDCG@10 — ALS | **0,2581** | **0,1332** | **0,0469** |
 | NDCG@10 — MostPopular | 0,0852 | 0,0455 | 0,0183 |
 | NDCG@10 — Random | 0,0003 | 0,0009 | 0,0001 |
-| NDCG@10 — SASRec+CE | 0,0163 | 0,0187 | 0,0067 |
+| NDCG@10 — SASRec+CE | 0,1570 | 0,1596 | 0,0904 |
 | eval_relevant_users (Pop/Random/ItemKNN) | 158.692 | 6.219 | 96.003 |
 | eval_relevant_users (ALS) | 158.626 | 6.214 | 95.977 |
 
-> Đọc bảng này: **thứ hạng giữa 5 model không đảo khi so với sàn**, nhưng ngôi đầu đổi chỗ ItemKNN ↔ ALS ở 2/3 split (`best_model_reversals_found = 2`) — khác biệt nhỏ hơn sai số thực hành.
+> Đọc bảng này: SASRec dẫn temporal + LOO, thua ItemKNN/ALS ở random (SLI 98,92%). Ngôi đầu ItemKNN ↔ ALS ở cặp kinh điển đổi chỗ 2/3 split; SASRec không có bằng chứng thắng tuyệt đối (1 seed, tuning 0, eval subset).
 
 ### 7.4 Bằng chứng định lượng đã có (dùng được cho phần Gap)
 

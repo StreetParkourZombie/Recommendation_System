@@ -24,7 +24,7 @@ OUT = os.path.join(BASE, "docs", "Project", "Main", "Presentation", "Slides",
                    "figures")
 os.makedirs(OUT, exist_ok=True)
 
-DEFAULT_RUN = "20261120_012944_09_compare_and_reversal_21d0811a"
+DEFAULT_RUN = "20261126_134605_09_compare_and_reversal_6b0b99be"
 AUDIT_RUN = "20261115_233616_05_audit_split_leakage_3fa5a49e"
 SPLITS = ["random80_20", "temporal_global", "leave_one_out"]
 SPLITS_LABEL = ["Random 80/20", "Temporal", "Leave-one-out"]

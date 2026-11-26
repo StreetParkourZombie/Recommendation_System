@@ -3,6 +3,8 @@
 > Tổng hợp **từ các artifact đã có sẵn** (`runs/<run_id>/outputs/*_summary.json` + `manifest.json`). Không chạy lại notebook nào. Mọi số lấy nguyên văn từ JSON, chỉ đổi cách trình bày sang quy ước Việt (dấu `,` cho thập phân, `.` cho hàng nghìn).
 >
 > RQ3 (xem [`04_Research_Questions_Gaps_and_Action_Map.md`](04_Research_Questions_Gaps_and_Action_Map.md#L103)): *"Mỗi split và pipeline có runtime, memory, I/O và task cost thế nào trên Spark local/Colab simulation?"* → **phần runtime canonical đã có số; memory / I/O / task chưa đo trong pipeline Spark gốc** (mục 4). Phần bổ sung 2026-11-25 là benchmark GPU riêng, xem §8 cuối file; không thay thế số runtime canonical ở trên.
+>
+> **Cập nhật 2026-11-26:** canonical SASRec+CE (notebook 13) được chạy lại sau khi sửa lỗi lệch mục tiêu 1 bước ở `src/audit/sasrec.py::SeqData.batch` (xem `MetErrors/python.md` §5). Run mới: `20261126_122314_13_sasrec_ce_9ff61016`. Benchmark chi phí GPU (§8, `reports/gpu_cost_benchmark.json`, `benchmark_id = gpu_cost_20261125_224924`) **không bị ảnh hưởng** — đó là đo chi phí, không phải số chất lượng; không chạy lại.
 
 ## 1. Điều kiện đo (chung cho mọi run)
 

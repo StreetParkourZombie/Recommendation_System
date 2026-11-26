@@ -2,7 +2,7 @@
 
 > Tổng hợp **từ các artifact đã có sẵn** (`runs/<run_id>/outputs/*_summary.json` + `manifest.json`). Không chạy lại notebook nào. Mọi số lấy nguyên văn từ JSON, chỉ đổi cách trình bày sang quy ước Việt (dấu `,` cho thập phân, `.` cho hàng nghìn).
 >
-> RQ3 (xem [`04_Research_Questions_Gaps_and_Action_Map.md`](04_Research_Questions_Gaps_and_Action_Map.md#L103)): *"Mỗi split và pipeline có runtime, memory, I/O và task cost thế nào trên Spark local/Colab simulation?"* → **phần runtime đã có số; phần memory / I/O / task chưa đo** (mục 4).
+> RQ3 (xem [`04_Research_Questions_Gaps_and_Action_Map.md`](04_Research_Questions_Gaps_and_Action_Map.md#L103)): *"Mỗi split và pipeline có runtime, memory, I/O và task cost thế nào trên Spark local/Colab simulation?"* → **phần runtime canonical đã có số; memory / I/O / task chưa đo trong pipeline Spark gốc** (mục 4). Phần bổ sung 2026-11-25 là benchmark GPU riêng, xem §8 cuối file; không thay thế số runtime canonical ở trên.
 
 ## 1. Điều kiện đo (chung cho mọi run)
 
@@ -142,3 +142,33 @@ Tổng 3 split theo đợt run này: ALS **261,2 s**, ItemKNN **463,4 s**, Rando
 **Cảnh báo đọc cột total:** SASRec+CE chạy **GPU RTX 4050 6 GB**, 4 baseline còn lại chạy **CPU** Spark `local[4]`. Không được kết luận "SASRec đắt hơn 5×" — khác phần cứng.
 
 Run id đợt này: `20261120_004801_06_..._cde8a34b` (MostPopular), `20261120_012429_08_..._73a9947b` (ALS), `20261120_004945_10_..._dc453187` (Random), `20261120_005139_11_..._979f28e2` (ItemKNN), `20261120_005943_13_..._f31d7945` (SASRec), ghép đối chiếu `20261120_012944_09_..._21d0811a`. Chi tiết chỉ số: `Metrics.md` §4.12.
+
+---
+
+## 8. Cập nhật 2026-11-25 — benchmark chi phí GPU, 5 model × 3 split
+
+Lệnh chạy: `.\.venv\Scripts\python.exe scripts\20_gpu_cost_benchmark.py`
+
+Artifact: `reports/gpu_cost_benchmark.json`, `reports/gpu_cost_benchmark.csv`; `benchmark_id = gpu_cost_20261125_224924`, `finished_at_utc = 2026-11-25T16:53:45+00:00`, `benchmark_wall_seconds = 1015,43`.
+
+Chạy nối 2 session sau khi session đầu bị hủy: `created_at_utc = 2026-11-25T15:49:24+00:00`, `resumed_at_utc = 2026-11-25T16:36:50+00:00`. `benchmark_wall_seconds = 1015,43` là thời gian session resume, `resume_session_wall_seconds = 1015,43`; không phải tổng thời gian 2 session.
+
+- Máy: `MSI` · OS `Windows-11-10.0.26300-SP0` · Python `3.14.5` · 16 logical CPU. GPU: **NVIDIA GeForce RTX 4050 Laptop GPU**, 6140,5 MiB VRAM, capability `8.9`; `nvidia-smi`: `NVIDIA GeForce RTX 4050 Laptop GPU, 6141, 610.78`; torch `2.14.1+cu126` / CUDA `12.6`.
+
+Protocol: `project_protocol_v1`, seed `42`, K=`10`, `rating >= 4.0`, `fit_scope = FULL all users in parquet`. 15/15 dòng `COMPLETED`. Đây là benchmark chi phí riêng, **không** rerun chất lượng và **không** ghi vào `runs/*/outputs`.
+
+| model | prep (s) | fit (s) | score (s) | eval (s) | total (s) | CPU (s) | RSS end max (MB) | VRAM alloc max (MiB) | VRAM reserved max (MiB) | disk read (MB) | disk write (MB) | task fit/score/eval |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| MostPopular | 0,00 | 0,05 | 0,10 | 0,03 | 0,91 | 0,91 | 2878,88 | 2111,30 | 3294,00 | 0,00 | 0,02 | 3/462.921/462.921 |
+| Random | 0,00 | 0,00 | 398,35 | 0,03 | 441,11 | 415,41 | 2287,23 | 2110,90 | 3296,00 | 2259,58 | 467,68 | 0/462.921/462.921 |
+| ALS_implicit | 0,00 | 17,86 | 323,00 | 0,04 | 382,73 | 360,74 | 2297,17 | 2481,19 | 4416,00 | 214,28 | 497,87 | 48/462.921/462.921 |
+| ItemKNN_cosine | 0,00 | 19,05 | 1104,59 | 0,04 | 1204,83 | 1083,66 | 10543,03 | 2176,82 | 14292,00 | 3042,71 | 1800,45 | 32.298.636/462.921/462.921 |
+| SASRec_CE | 19,51 | 1202,40 | 0,01 | 0,00 | 1269,70 | 1191,25 | 10722,14 | 2119,20 | 14292,00 | 823,06 | 1377,34 | 12/0/0 |
+
+Đọc bảng: cột `total` cộng 3 split; cột peak lấy max của 3 split; disk cộng 3 split; task count do script định nghĩa, không phải Spark stage `numTasks`. `prep` chỉ có ở SASRec+CE (dựng vocab/sequence trước train). `ndcg10_probe` trong JSON chỉ sanity check, không thay NDCG canonical.
+
+Giới hạn: RSS lấy tại ranh giới phase, không phải trace liên tục; VRAM là peak allocated/reserved của PyTorch sau reset từng phase; 4 baseline dùng implementation GPU mới chỉ để đo chi phí; 1 seed, không tuning. **Không so sánh bảng này với runtime CPU ở §2/§7 hay `Metrics.md` §4.12.4** — khác protocol, khác phần cứng.
+
+ItemKNN dùng item-blocked sparse co-count trên GPU (`block=2048`) rồi lấy top-100 theo từng block; đây là implementation đo chi phí, không phải driver `scipy` canonical.
+
+Đồng bộ notebook 2026-11-26: generators `00/08/09/10/11/12/13` thêm chú thích benchmark; `09_compare_and_reversal.ipynb` in bảng chi phí từ `reports/gpu_cost_benchmark.json` nhưng không ghi vào `comparison.json`. Các đường chất lượng canonical giữ nguyên.

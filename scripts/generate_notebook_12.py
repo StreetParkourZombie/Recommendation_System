@@ -24,7 +24,7 @@ cells = [
 
 **Output:** `runs/<run_id>/outputs/paired_stats.json` + bảng kiểm định.
 
-**Gate L12:** đúng **20 cặp** = 4 baseline-pair/split × 3 split (12) + SASRec-vs-MostPopular/SASRec-vs-ItemKNN/sasrec-vs-ALS/sasrec-vs-Random cố định theo danh sách code (8). Mọi cặp trong cùng split phải khớp user-per-user (n_paired = số user chung); Wilcoxon chạy khi N>=30; báo cả effect size rank-biserial r. SASRec đánh giá trên tập user khác 4 baseline → mọi cặp SASRec dùng **giao user**, không so tổng thể(full-population), không so runtime GPU-vs-CPU.""" ),
+**Gate L12:** đúng **20 cặp** = 4 baseline-pair/split × 3 split (12) + SASRec-vs-MostPopular/SASRec-vs-ItemKNN/sasrec-vs-ALS/sasrec-vs-Random cố định theo danh sách code (8). Mọi cặp trong cùng split phải khớp user-per-user (n_paired = số user chung); Wilcoxon chạy khi N>=30; báo cả effect size rank-biserial r. SASRec đánh giá trên tập user khác 4 baseline → mọi cặp SASRec dùng **giao user**, không so tổng thể(full-population), không so runtime GPU-vs-CPU. Benchmark chi phí GPU riêng ở `reports/gpu_cost_benchmark.{json,csv}` không tham gia kiểm định thống kê.""" ),
     md("""## Khái niệm — vì sao kiểm định cặp, và test nào
 
 ### Paired test

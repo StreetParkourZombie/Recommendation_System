@@ -12,10 +12,10 @@
 |---|---|
 | [System_Context.md](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/System_Context.md) | Ngữ cảnh toàn hệ thống: luồng dữ liệu 25M dòng, ranh giới Track A/B, hai đường thực thi (§1), ràng buộc môi trường đã giải quyết (§5), cập nhật notebook-first + RQ1 (§12). |
 | [Architecture.md](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/Architecture.md) | Kiến trúc các tầng: Storage (HDFS/Parquet) → Compute (MapReduce/PySpark) → Persist (MongoDB) → Presentation (Streamlit/CLI). |
-| [Environment.md](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/Environment.md) | Môi trường thực tế: Python 3.14.5, Java 24.0.2, PySpark 4.2.0, `local[4]`, `HADOOP_HOME` + winutils/hadoop.dll, Jupyter kernel `recsys-project-venv`. |
+| [Environment.md](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/Environment.md) | Môi trường thực tế: Python 3.14.5, Java 24.0.2, PySpark 4.2.0, `local[4]`, `HADOOP_HOME` + winutils/hadoop.dll, Jupyter kernel `recsys-project-venv`; CUDA chỉ có trong `.venv`, host `python` không có CUDA. |
 | [Dataset_Selection.md](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/Dataset_Selection.md) | Lý do chọn MovieLens-25M, bản quyền, SHA-256 tầng L1, profile phân phối tương tác L2/L3. |
-| [Metrics.md](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/Metrics.md) | Định nghĩa toán học các chỉ số: tầng dữ liệu (rò rỉ 2 định nghĩa), tầng gợi ý (NDCG/Hit/Coverage), tầng công bằng (Gini/Bias Ratio). §4.4 kiểm định thống kê, **§4.5 đối chiếu hai đường tính**, **§4.12 Novelty/Diversity/Friedman**. |
-| [Drawbacks.md](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/Drawbacks.md) | Hạn chế: Spark local không phải cluster, 1 seed, timestamp ties, `longtail_coverage = 0`, Serendipity KHÔNG đo, ALS có Diversity@10 thấp hơn MostPopular, giới hạn đánh giá offline. |
+| [Metrics.md](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/Metrics.md) | Định nghĩa toán học các chỉ số: tầng dữ liệu (rò rỉ 2 định nghĩa), tầng gợi ý (NDCG/Hit/Coverage), tầng công bằng (Gini/Bias Ratio). §4.4 kiểm định thống kê, **§4.5 đối chiếu hai đường tính**, **§4.12 Novelty/Diversity/Friedman**, **§4.12.7 benchmark chi phí GPU riêng**. |
+| [Drawbacks.md](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/Drawbacks.md) | Hạn chế: Spark local không phải cluster, 1 seed, timestamp ties, `longtail_coverage = 0`, Serendipity KHÔNG đo, ALS có Diversity@10 thấp hơn MostPopular, giới hạn đánh giá offline, benchmark GPU riêng không thay canonical. |
 | [Document_Indexing.md](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/Document_Indexing.md) | File chỉ mục này. |
 
 ---
@@ -84,6 +84,7 @@ Chi tiết cách chạy + bảng gate đầy đủ: [`notebooks/jupyter/README.m
 | `scripts/14_perf_benchmark.py` | Benchmark wall-clock/shuffle | ✅ |
 | `scripts/19_audit_report.py` | Gộp `runs/*/outputs` → `audit_report.json` (ô O1 của ma trận) | ✅ |
 | `scripts/generate_slides.py`, `generate_slide_figures.py` | Sinh slide 20+4 và 4 hình minh hoạ | ✅ |
+| `scripts/20_gpu_cost_benchmark.py` | Đo chi phí GPU riêng cho 5 model (wall/CPU/RSS/I/O/VRAM/task); chỉ ghi `reports/` | ✅ |
 
 ---
 
@@ -98,6 +99,9 @@ logs/notebooks/<run_id>.log                    log Spark/notebook
 
 D:\recsys_data\parquet\ratings\part-00000.parquet      176 MB, cache gốc
 D:\recsys_data\splits\<strategy>\{train,test}\*.parquet  735 MB, 3 split
+reports\gpu_cost_benchmark.json                     benchmark chi phí GPU (5 model × 3 split)
+reports\gpu_cost_benchmark.csv                      bản table cùng số
+notebooks 00/08/09/10/11/12/13.sync GPU benchmark  generators tương ứng đã thêm chú thích/đọc artifact riêng
 ```
 
 | Gate | Output chính |

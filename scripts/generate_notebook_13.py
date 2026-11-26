@@ -38,6 +38,8 @@ cells = [
 
 > [!IMPORTANT]
 > **Khác biệt phần cứng phải khai báo.** Bốn baseline chạy trên Spark `local[4]` **CPU**; SASRec chạy trên **GPU RTX 4050 Laptop 6 GB** (`docs/About/Hardware_Resources.md`). Vì vậy **không so sánh runtime** SASRec với ALS/ItemKNN — chỉ so sánh **chất lượng** (NDCG@10, Hit@10, Recall@10) trên cùng protocol. Giới hạn này ghi vào `summary.hardware` và slide.
+>
+> **Bổ sung 2026-11-25:** `scripts/20_gpu_cost_benchmark.py` đo chi phí cả 5 model trên cùng GPU, ghi riêng `reports/gpu_cost_benchmark.{json,csv}`. Đây là bằng chứng chi phí, không rerun chất lượng và không đổi `sasrec_summary.json`.
 
 **Gate L13:** (1) `seen_exclusion` PASS mọi split; (2) SASRec > Random (sàn); (3) khai báo rõ `loss = cross_entropy full-catalog`, `device = cuda`, `tuning_budget = 0`.""")
     ,
@@ -63,7 +65,7 @@ Bài giảng PPNCKH Bài 04 yêu cầu các model so với nhau phải có **cù
     ,
     md("""## 1. Kiểm tra GPU và nạp thư viện
 
-Cell này **dừng ngay** nếu PyTorch bản CUDA chưa được cài. Xem hướng dẫn cài ở `docs/Project/Plans/Research/Implementation/06_Huong_Dan_Chay_SASRec_va_MRR.md`.""")
+Cell này cảnh báo nếu PyTorch bản CUDA chưa có; script benchmark GPU thì dừng ngay khi `torch.cuda.is_available() == False`. Xem hướng dẫn cài ở `docs/Project/Plans/Research/Implementation/06_Huong_Dan_Chay_SASRec_va_MRR.md`.""")
     ,
     code("""from pathlib import Path
 import gc

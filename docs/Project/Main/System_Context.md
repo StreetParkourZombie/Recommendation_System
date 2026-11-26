@@ -326,8 +326,10 @@ src/audit/metrics.py            dcg/idcg/ndcg/hit/precision/recall/mrr/gini/cove
 src/audit/als_rec.py            fit_als_implicit, topk_numpy, collect_truth, subsample_users
 src/audit/itemknn.py            fit() + score_users() — ItemKNN cosine bằng scipy sparse (min_co=2)
 src/audit/io.py                 sha256, save_json, readback_ok
+scripts/20_gpu_cost_benchmark.py  benchmark chi phí GPU riêng, 5 model × 3 split
 
 runs/<run_id>/manifest.json + checkpoints/<step>.json + outputs/ + figures/
+reports/gpu_cost_benchmark.{json,csv}  artifact benchmark riêng, KHÔNG nằm trong runs/
 logs/notebooks/<run_id>.log
 D:\recsys_data\splits\<strategy>\{train,test}\part-*.parquet   (735.030.695 B, 3 split)
 ```
@@ -352,5 +354,5 @@ Rerun 06/08/10/11/13 để ghi `novelty10`/`diversity10` vào `*_summary.json`; 
 
 1. Random có Novelty@10 cao nhất (20,2–21,1) nhưng NDCG ≈ 0 — novelty phải đọc cùng NDCG.
 2. ALS có Diversity@10 thấp nhất (0,735–0,747), thấp hơn cả MostPopular (0,765–0,788) ở cả 3 split — cá nhân hoá không tự động tăng đa dạng genre.
-3. Friedman bác bỏ "mọi model ngang nhau" ở 3 split (p ≈ 0) nhưng không chỉ ra cặp nào; Nemenyi KHÔNG chạy. Serendipity KHÔNG đo; memory KHÔNG đo.
+3. Friedman bác bỏ "mọi model ngang nhau" ở 3 split (p ≈ 0) nhưng không chỉ ra cặp nào; Nemenyi KHÔNG chạy. Serendipity KHÔNG đo; memory/I/O/task KHÔNG đo trong pipeline Spark gốc — phần bổ sung 2026-11-25 là benchmark GPU riêng (`scripts/20_gpu_cost_benchmark.py`, `reports/gpu_cost_benchmark.*`), không thay số canonical, xem `Metrics.md` §4.12.7.
 

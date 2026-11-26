@@ -330,7 +330,7 @@ Bài 04 (Phần 3) nói rõ: NDCG@k và MRR là chuẩn của RecSys/SIGIR, như
 | **Novelty** | đề xuất item đuôi dài, ít người biết | CÓ — `novelty@10 = trung bình -log2(pop(item)/tổng tương tác train)` |
 | **Diversity** | danh sách gợi ý không một màu | CÓ — `diversity@10 = trung bình khoảng cách Jaccard bộ genre` |
 | **Serendipity** | bất ngờ *và* vẫn đúng | **KHÔNG đo** — cần một model "nguyên thuỷ" làm mốc so sánh; đề tài không có model đó, tự bịa mốc là không trung thực |
-| **Chi phí vận hành** | runtime, throughput, bộ nhớ | CÓ một phần — runtime `total_seconds` từng model; **bộ nhớ (VRAM/RAM) KHÔNG đo** |
+| **Chi phí vận hành** | runtime, throughput, bộ nhớ | CÓ một phần — runtime `total_seconds` từng model; canonical **không đo VRAM/RAM**, nhưng benchmark GPU riêng 2026-11-25 có VRAM, RSS, disk I/O và task count |
 
 Vì sao chọn Jaccard trên genre thay vì cosine trên vector ẩn của model: vector ALS/SASRec không được lưu lại sau mỗi run, còn genre có sẵn trong `movies.csv` và là thứ **người xem cảm nhận được**. Đo bằng genre thì con số giải thích được với người đọc, không phải "trục ẩn số 7 của ma trận".
 
@@ -376,7 +376,7 @@ run.checkpoint('supplementary_metrics', 'PASS' if measured else 'INFO',
                checks={'splits_with_novelty': len(measured)})"""),
     md("""## 4c. Chi phí vận hành và kiểm định nhiều model (Friedman / Nemenyi)
 
-**Chi phí.** `total_seconds` là wall-clock của cả split (đọc dữ liệu → fit → chấm điểm), không phải riêng bước fit. Máy: Spark `local[4]`, 16 logical CPU; SASRec chạy GPU. Con số tuyệt đối không so được với cluster thật — chỉ dùng để so **tương đối giữa các model trên cùng máy**.
+**Chi phí canonical.** `total_seconds` là wall-clock của cả split (đọc dữ liệu → fit → chấm điểm), không phải riêng bước fit. Máy: Spark `local[4]`, 16 logical CPU; SASRec chạy GPU. Con số tuyệt đối không so được với cluster thật — chỉ dùng để so **tương đối giữa các model trên cùng máy**. Bảng chi phí 5 model trên **cùng GPU** nằm ở `reports/gpu_cost_benchmark.{json,csv}`; đây là benchmark riêng, không phải canonical và không so với runtime CPU ở bảng dưới.
 
 **Kiểm định nhiều model.** Notebook 12 dùng Wilcoxon cho **từng cặp** (2 model). Bài 04 nói: khi so **≥3 model cùng lúc** thì dùng **Friedman** (giả thuyết không: mọi model ngang nhau), rồi **Nemenyi** để biết cặp nào thực sự khác (Demšar, JMLR 2006). Ô dưới chạy Friedman trên per-user NDCG của 4 model **dùng chung tập user** (bỏ SASRec vì tập eval của nó khác hẳn 4 baseline)."""),
     code("""from scipy import stats as scipy_stats
@@ -389,6 +389,30 @@ for r in rows:
         (r['pop_seconds'], r['rnd_seconds'], r['als_seconds'], r['knn_seconds'], r['sasrec_seconds'])))
 print()
 print('SASRec hardware:', next((r['sasrec_hardware'] for r in rows if r['sasrec_hardware']), '—'))
+
+bench_path = project_root / 'reports' / 'gpu_cost_benchmark.json'
+if not bench_path.is_file():
+    print('\\nGPU cost benchmark: CHUA CO reports/gpu_cost_benchmark.json')
+else:
+    bench = json.loads(bench_path.read_text(encoding='utf-8'))
+    bench_rows = bench.get('rows', [])
+    print(f"\\nGPU cost benchmark: {bench.get('benchmark_id')} | {len(bench_rows)} rows | {bench.get('protocol_id')}")
+    print(f"{'model':<16}{'total(s)':>10}{'CPU(s)':>10}{'RSS(MB)':>10}{'VRAM(MiB)':>11}{'disk R/W(MB)':>15}")
+    for model in ['MostPopular', 'Random', 'ALS_implicit', 'ItemKNN_cosine', 'SASRec_CE']:
+        rs = [r for r in bench_rows if r.get('model') == model and r.get('status') == 'COMPLETED']
+        if len(rs) != 3:
+            print(f'{model:<16}{"—":>10}')
+            continue
+        total = sum(float(r['model_total']['wall_seconds']) for r in rs)
+        cpu_s = sum(float(r['model_total']['cpu_seconds']) for r in rs)
+        rss = max(float(r['model_total']['rss_end_mb']) for r in rs)
+        vram = max(float(r['model_total']['gpu_peak_allocated_mib']) for r in rs)
+        read_mb = sum(int(r['model_total']['disk_read_bytes']) for r in rs) / 1024 / 1024
+        write_mb = sum(int(r['model_total']['disk_write_bytes']) for r in rs) / 1024 / 1024
+        print(f'{model:<16}{total:>10.2f}{cpu_s:>10.2f}{rss:>10.2f}{vram:>11.2f}{read_mb:>8.2f}/{write_mb:<6.2f}')
+    if bench.get('resumed_at_utc'):
+        print('  benchmark_wall_seconds la cua session resume, khong phai tong 2 session.')
+    print('  Chi phi GPU khong thay canonical quality; ndcg10_probe chi sanity check.')
 
 def load_peruser(pattern):
     found = sorted(runs_dir.glob(pattern), key=lambda p: p.stat().st_mtime, reverse=True)
@@ -655,6 +679,7 @@ answer_lines.append('## (c) Gioi han')
 answer_lines.append('- Chi 1 seed (42). Khong tuyen bo on dinh qua seed.')
 answer_lines.append('- Baseline theo de tai dang ki: Random, MostPopular (san), ALS implicit + ItemKNN cosine (kinh dien), SASRec+CE (SOTA, GPU).')
 answer_lines.append('- SASRec+CE chay GPU RTX 4050 6 GB; 4 baseline con lai chay Spark local[4] CPU. KHONG so sanh runtime GPU vs CPU.')
+answer_lines.append('- Bang chi phi GPU rieng 5 model (cung RTX 4050) o reports/gpu_cost_benchmark.{json,csv}; khong thay canonical quality.')
 answer_lines.append('- SASRec+CE eval tren tap user con lai cua split (val_fraction_users=0.1), khong phai toan bo eval_users cua 4 baseline — khong so cap truc tiep NDCGSASRec voi NDCGbaseline.')
 if sasrec_summary:
     answer_lines.append('- SASRec+CE: tuning_budget=0, seed=42, cross-entropy full catalog (38.328 item), 1 seed; xem sasrec_summary.json.')

@@ -25,6 +25,7 @@ cells = [
 **Output:** `runs/<run_id>/outputs/als_{split}.json` + `peruser_ndcg_{split}.npz`.
 
 **Gate L6c:** top-K không chứa item đã thấy trong train; NDCG khớp kết quả đo thật; per-user NDCG được lưu cho kiểm định cặp."""),
+    md("""**Chi phí GPU riêng:** notebook này là đường chất lượng canonical, chạy Spark `local[4]` CPU. Bằng chứng chi phí 5 model trên cùng RTX 4050 nằm ở `reports/gpu_cost_benchmark.{json,csv}` (`scripts/20_gpu_cost_benchmark.py`). Không so runtime GPU benchmark với runtime CPU canonical."""),
     md("""## Khái niệm — vì sao ALS implicit, không phải explicit
 
 ### Lỗi phương pháp đã phát hiện (PoC5)

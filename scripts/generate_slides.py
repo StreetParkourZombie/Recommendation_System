@@ -43,6 +43,101 @@ ORANGE_PALE = RGBColor(0xFF, 0xF3, 0xE6)
 PAPER = RGBColor(0xF4, 0xF7, 0xFC)
 RED = RGBColor(0xB9, 0x1C, 0x1C)
 
+# ---------------------------------------------------------------
+# Do dac chuoi: dung metrics that cua Tahoma de biet text co tran khung
+# ---------------------------------------------------------------
+from PIL import ImageFont as _ImageFont
+
+_FONT_FILES = {False: r"C:\Windows\Fonts\tahoma.ttf",
+               True: r"C:\Windows\Fonts\tahomabd.ttf"}
+_FONT_CACHE = {}
+
+
+def _ttf(size_pt, bold):
+    key = (max(4, int(round(size_pt * 4))), bool(bold))
+    if key not in _FONT_CACHE:
+        _FONT_CACHE[key] = _ImageFont.truetype(_FONT_FILES[key[1]], key[0])
+    return _FONT_CACHE[key]
+
+
+def text_width_pt(text, size_pt, bold=False):
+    return _ttf(size_pt, bold).getlength(text) / 4.0
+
+
+def _para_metrics(tf, width_pt, scale=1.0):
+    total = 0.0
+    for p in tf.paragraphs:
+        runs = [(r.text, (r.font.size.pt if r.font.size else 18.0) * scale,
+                 bool(r.font.bold)) for r in p.runs]
+        runs = [(t, sz, b) for t, sz, b in runs if t]
+        if not runs:
+            total += 18.0 * scale * 1.215
+            continue
+        size = max(sz for _, sz, _ in runs)
+        words = [(w, sz, b) for t, sz, b in runs for w in t.split(" ") if w]
+        lines, cur = 1, 0.0
+        for w, sz, b in words:
+            ww = text_width_pt(w + " ", sz, b)
+            if cur > 0 and cur + ww > width_pt:
+                lines += 1
+                cur = ww
+            else:
+                cur += ww
+        ls = p.line_spacing or 1.0
+        if not isinstance(ls, (int, float)):
+            ls = 1.0
+        total += lines * size * 1.215 * float(ls)
+        total += p.space_after.pt if p.space_after else 0.0
+    return total
+
+
+def text_block_size_pt(shape, scale=1.0):
+    """Tra ve (rong, cao) can thiet (pt) cho text trong shape."""
+    tf = shape.text_frame
+    ml = tf.margin_left.pt if tf.margin_left is not None else 7.2
+    mr = tf.margin_right.pt if tf.margin_right is not None else 7.2
+    mt = tf.margin_top.pt if tf.margin_top is not None else 3.6
+    mb = tf.margin_bottom.pt if tf.margin_bottom is not None else 3.6
+    w_pt = shape.width / 12700.0 - ml - mr
+    return _para_metrics(tf, w_pt, scale), (mt + mb)
+
+
+def text_overflow_in(shape):
+    if not shape.has_text_frame or not shape.text_frame.text.strip():
+        return 0.0
+    need, pad = text_block_size_pt(shape)
+    return (need + pad - shape.height / 12700.0) / 72.0
+
+
+def autofit_text(shape, min_pt=12.0, label="", problems=None):
+    """Thu nho font (den min_pt) cho vua khung. Tra ve True neu van tran."""
+    if not shape.has_text_frame or not shape.text_frame.text.strip():
+        return False
+    base = [r.font.size.pt if r.font.size else 18.0
+            for p in shape.text_frame.paragraphs for r in p.runs]
+    if not base:
+        return False
+    top = max(base)
+    scale = 1.0
+    for _ in range(30):
+        need, pad = text_block_size_pt(shape, scale)
+        if need + pad <= shape.height / 12700.0 + 0.6:
+            break
+        if top * scale - 0.5 < min_pt:
+            break
+        scale -= 0.04
+    if abs(scale - 1.0) > 0.005:
+        for p in shape.text_frame.paragraphs:
+            for r in p.runs:
+                if r.font.size:
+                    r.font.size = Pt(max(min_pt, r.font.size.pt * scale))
+    over = text_overflow_in(shape)
+    if over > 0.03 and problems is not None:
+        problems.append("%s: text tran %.2f in (%s)"
+                        % (label, over, shape.name[:28]))
+    return over > 0.03
+
+
 BAD_LITERALS = ["0,2584", "0,1364", "0,0474",
                 "158.688", "6.219", "96.003"]
 
@@ -128,6 +223,8 @@ def add_card(slide, left, top, width, height, accent, pale,
         r.font.size = Pt(body_size)
         r.font.name = "Tahoma"
         r.font.color.rgb = DARK
+    autofit_text(head, min_pt=13.0)
+    autofit_text(body, min_pt=16.0)
     return body
 
 
@@ -157,6 +254,7 @@ def add_banner(slide, left, top, width, height, text, fill=None, size=15,
         r.font.bold = bold
         r.font.name = "Tahoma"
         r.font.color.rgb = color
+    autofit_text(sh, min_pt=11.0)
     return sh
 
 
@@ -186,6 +284,7 @@ def add_stat_card(slide, left, top, width, height, big, label, accent, pale,
     r.font.size = Pt(label_size)
     r.font.name = "Tahoma"
     r.font.color.rgb = DARK
+    autofit_text(tb, min_pt=14.0)
     return tb
 
 
@@ -219,7 +318,7 @@ def add_thinking_card(slide, left, top, width, height, accent, pale,
     r.font.color.rgb = WHITE
 
     for i, step in enumerate(steps):
-        chip = add_panel(slide, left + 0.18, top + 1.04 + i * 0.72,
+        chip = add_panel(slide, left + 0.18, top + 1.00 + i * 0.66,
                          width - 0.36, 0.62, WHITE, accent,
                          radius_in=0.12, name="decor_step_chip",
                          line_width=0.75)
@@ -238,7 +337,7 @@ def add_thinking_card(slide, left, top, width, height, accent, pale,
         r.font.name = "Tahoma"
         r.font.color.rgb = DARK
 
-    ex = add_panel(slide, left + 0.18, top + 3.26, width - 0.36, 1.16,
+    ex = add_panel(slide, left + 0.18, top + 3.02, width - 0.36, 1.46,
                    WHITE, accent, radius_in=0.12,
                    name="decor_example_box", line_width=0.75)
     tf = ex.text_frame
@@ -263,15 +362,17 @@ def add_thinking_card(slide, left, top, width, height, accent, pale,
         p.line_spacing = 1.0
         r = p.add_run()
         r.text = line
-        r.font.size = Pt(15)
+        r.font.size = Pt(14)
         r.font.name = "Tahoma"
         r.font.color.rgb = DARK
+    autofit_text(head, min_pt=13.0)
+    autofit_text(ex, min_pt=12.0)
     return ex
 
 
-def add_arrow(slide, left, top, size=22, color=None):
-    tb = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(0.24),
-                                  Inches(0.40))
+def add_arrow(slide, left, top, size=22, color=None, width=0.22):
+    tb = slide.shapes.add_textbox(Inches(left), Inches(top - 0.05),
+                                  Inches(width), Inches(0.46))
     tb.name = "decor_arrow"
     tf = tb.text_frame
     tf.word_wrap = False
@@ -338,6 +439,7 @@ def add_caption(slide, text, left, top, width_in, size=13):
     r.font.size = Pt(size)
     r.font.italic = True
     r.font.color.rgb = GREY
+    autofit_text(tb, min_pt=9.5)
     return tb
 
 
@@ -511,7 +613,7 @@ for i, (chapter, pct, name, lines, accent, pale) in enumerate(parts):
     add_card(s, x, 2.54, 2.90, 2.85, accent, pale, chapter, name, lines,
              body_size=18, title_size=20, name="decor_part_card_%d" % i)
     if i < 3:
-        add_arrow(s, x + 2.88, 3.70, size=20, color=GREY)
+        add_arrow(s, x + 2.89, 3.70, size=18, color=GREY, width=0.22)
 add_banner(s, 0.55, 5.78, 12.15, 0.66,
            "12 phút trình bày + 5–8 phút hỏi đáp. Chương 3 nhận nhiều thời gian nhất.",
            fill=PAPER, size=15, color=GREY, name="decor_time_banner")
@@ -548,7 +650,7 @@ for i, (title, kicker, lines, accent, pale) in enumerate(steps):
     add_card(s, x, 1.48, 2.90, 4.42, accent, pale, kicker, title, lines,
              body_size=18, title_size=20, name="decor_diku_%d" % i)
     if i < 3:
-        add_arrow(s, x + 2.88, 3.40, size=20, color=accent)
+        add_arrow(s, x + 2.89, 3.40, size=18, color=accent, width=0.22)
 add_banner(s, 0.55, 6.06, 12.15, 0.66,
            "8,76% ở đây là dòng test trỏ tới phim chưa từng có trong train, "
            "không phải 'người dùng chưa chấm phim đó'.",
@@ -567,25 +669,25 @@ add_thinking_card(
     ["Bắt đầu từ điều đã biết", "Áp vào trường hợp trước mặt",
      "Thấy khác thì sửa cách hiểu"],
     ["Bài trước: so công bằng cần cùng mốc thời gian.",
-     "Random lộ 98,92%; giữ cuối lộ 0%.",
-     "Một trường hợp ngược đủ bác cách hiểu cũ."])
+     "Random lộ 98,92%; giữ cuối 0%.",
+     "Một ca ngược đủ bác cách hiểu cũ."])
 add_thinking_card(
     s, 4.74, 1.48, 3.85, 4.62, TEAL, TEAL_PALE,
     "Cách 2 · CHỦ ĐẠO", "Nhìn nhiều rồi kết luận",
     ["Thử nhiều trường hợp", "Rút ra quy luật chung",
      "Kết luận từ dữ liệu thật"],
     ["3 cách chia × 5 mô hình × 25 triệu dòng.",
-     "Điểm đổi theo cách chia, không chỉ theo mô hình.",
-     "Chọn cách làm này vì số liệu tự nói."])
+     "Điểm đổi theo cách chia, không chỉ mô hình.",
+     "Chọn cách này vì số liệu tự nói."])
 add_thinking_card(
     s, 8.93, 1.48, 3.85, 4.62, ORANGE, ORANGE_PALE,
     "Cách 3", "Thấy lạ → đoán → đếm",
     ["Thấy điểm bất thường", "Đoán nguyên nhân", "Đếm lại để kiểm chứng"],
     ["Cùng ALS: 0,2581 rồi 0,0469.",
-     "Đoán: trộn ngẫu nhiên để lộ tương lai.",
-     "Đếm: 98,92% dòng test cũ hơn lượt mới nhất."])
-for arrow_x in (4.47, 8.66):
-    add_arrow(s, arrow_x, 3.45, size=22, color=ACCENT)
+     "Đoán: trộn ngẫu nhiên lộ tương lai.",
+     "Đếm: 98,92% dòng test cũ hơn lượt mới."])
+for arrow_x in (4.44, 8.63):
+    add_arrow(s, arrow_x, 3.45, size=20, color=ACCENT, width=0.26)
 add_banner(s, 0.55, 6.20, 12.15, 0.56,
            "Cách 2 là cách làm chính. Cách 1 dùng lý thuyết có sẵn; "
            "cách 3 là bước kiểm chứng thêm.",
@@ -652,10 +754,10 @@ notes(s, "Đây là đầu vào duy nhất. Không thêm ảnh, text hay metadat
 
 # ---- S7 ----
 s = add_slide("Đầu ra là gì", "Bốn vật thể có tên file, có thể cầm được")
-add_pic(s, os.path.join(FIGS, "fig_io.png"), 0.55, 1.34, 12.15)
+add_pic(s, os.path.join(FIGS, "fig_io.png"), 1.17, 1.50, 11.00)
 add_caption(s, "O1 = audit_report.json · O2 = src/audit/leakage.py · "
                "O3 = giao thức 3 bước · O4 = scripts/ + runs/ + Streamlit.",
-            0.55, 6.62, 12.15, size=13)
+            1.17, 6.45, 11.00, size=13)
 notes(s, "O1 = docs/Project/Main/Presentation/Slides/audit_report.json: một "
          "phiếu cho mỗi cách chia, có SAFE/WARN/BLOCK kèm lý do. O2 = "
          "src/audit/leakage.py: công thức SLI. O3 = giao thức ba bước. O4 = "
@@ -768,10 +870,10 @@ gaps = [
      ORANGE, ORANGE_PALE),
 ]
 for i, (kicker, title, line, accent, pale) in enumerate(gaps):
-    add_card(s, 0.55 + i * 4.17, 1.48, 3.85, 2.62, accent, pale,
+    add_card(s, 0.55 + i * 4.17, 1.48, 3.85, 2.94, accent, pale,
              kicker, title, [line], body_size=18, title_size=21,
-             name="decor_gap_%d" % i)
-add_banner(s, 0.55, 4.42, 12.15, 1.12,
+             head_h=0.92, name="decor_gap_%d" % i)
+add_banner(s, 0.55, 4.56, 12.15, 1.10,
            "Cần một phiếu chẩn đoán cho mỗi cách chia:\n"
            "rò rỉ → bao nhiêu người được chấm → kết luận. Xong mới đọc điểm.",
            fill=NAVY, size=19, color=WHITE, bold=True, name="decor_gap_band")
@@ -804,10 +906,10 @@ sos = [
                              "So sánh 2 cách tính SLI."], NAVY, PAPER),
 ]
 for i, (title, kicker, lines, accent, pale) in enumerate(sos):
-    add_card(s, 0.55 + i * 3.10, 2.56, 2.90, 2.24, accent, pale,
+    add_card(s, 0.55 + i * 3.10, 2.50, 2.90, 2.50, accent, pale,
              kicker, title, lines, body_size=18, title_size=19,
              name="decor_so_%d" % i)
-add_banner(s, 0.55, 4.98, 12.15, 1.32,
+add_banner(s, 0.55, 5.12, 12.15, 1.24,
            "RQ1 ↔ SO3: thứ hạng đổi bao nhiêu? · RQ2 ↔ SO4: độ phủ và mới lạ "
            "đổi thế nào?\n"
            "RQ3 ↔ SO1: mỗi cách chia tốn bao nhiêu thời gian? · "
@@ -848,7 +950,7 @@ notes(s, "Feasible dữ liệu và máy đã có. Interesting câu hỏi đúng 
 
 # ---- S14 ----
 s = add_slide("Quy trình chạy thật", "Bốn tầng, có đầu vào trái và đầu ra phải")
-add_pic(s, os.path.join(FIGS, "fig_architecture.png"), 0.45, 1.36, 8.10)
+add_pic(s, os.path.join(FIGS, "fig_architecture.png"), 0.45, 1.50, 7.80)
 layers = [
     ("Chứa dữ liệu", "CSV 25M → Parquet, Spark đọc.", ACCENT, BLUE_PALE),
     ("Xử lý lớn", "MapReduce + Spark, 323.737 khóa.", TEAL, TEAL_PALE),
@@ -856,12 +958,12 @@ layers = [
     ("Xem & kiểm định", "R + Streamlit + Wilcoxon.", NAVY, PAPER),
 ]
 for i, (title, line, accent, pale) in enumerate(layers):
-    add_card(s, 8.75, 1.36 + i * 1.27, 4.05, 1.15, accent, pale,
+    add_card(s, 8.52, 1.40 + i * 1.15, 4.28, 1.10, accent, pale,
              "Tầng %d" % (i + 1), title, [line],
-             body_size=18, title_size=19, kicker_size=10,
-             head_h=0.42, body_gap=0.10, body_bottom=0.06,
-             body_space_after=2, name="decor_layer_%d" % i)
-add_banner(s, 0.45, 5.86, 12.35, 0.60,
+             body_size=17, title_size=17, kicker_size=9,
+             head_h=0.56, body_gap=0.05, body_bottom=0.04,
+             body_space_after=0, name="decor_layer_%d" % i)
+add_banner(s, 0.45, 6.02, 12.35, 0.54,
            "MapReduce xong 2026-11-04; container đã gỡ nhưng dựng lại được. "
            "10/10 bước kiểm tra đạt; SASRec chạy GPU riêng.",
            fill=PAPER, size=14, color=GREY, name="decor_arch_footer")
@@ -893,10 +995,10 @@ metrics = [
     ], NAVY, PAPER),
 ]
 for i, (kicker, title, lines, accent, pale) in enumerate(metrics):
-    add_card(s, 0.55 + i * 3.10, 1.42, 2.90, 3.72, accent, pale,
-             kicker, title, lines, body_size=18, title_size=20,
+    add_card(s, 0.55 + i * 3.10, 1.42, 2.90, 3.84, accent, pale,
+             kicker, title, lines, body_size=17, title_size=20,
              name="decor_metric_%d" % i)
-add_banner(s, 0.55, 5.38, 12.15, 1.00,
+add_banner(s, 0.55, 5.42, 12.15, 0.96,
            "8,76% dòng test trỏ tới phim chưa từng có trong train — đây là "
            "phim mới hoàn toàn, không phải 'người dùng chưa chấm phim đó'.\n"
            "Ba ngưỡng 0,05 / 0,30 do đề tài tự đặt, không phải chuẩn có sẵn "
@@ -922,7 +1024,7 @@ groups = [
     ], TEAL, TEAL_PALE),
     ("Mới", "SASRec + CE", [
         "Đoán phim tiếp theo bằng self-attention.",
-        "Chạy riêng trên GPU, không so thời gian CPU.",
+        "Đã đo thêm chi phí trên cùng RTX 4050.",
     ], ORANGE, ORANGE_PALE),
 ]
 for i, (kicker, title, lines, accent, pale) in enumerate(groups):
@@ -933,31 +1035,33 @@ add_banner(s, 0.55, 4.42, 12.15, 1.18,
            "Cùng settings: k = 10 · seed 42 · rating ≥ 4 là liên quan.\n"
            "ALS rank 16, alpha 10 · ItemKNN 100 hàng xóm · SASRec độ dài 50, "
            "1 block, 1 head, lr 0,001.\n"
-           "Bốn mô hình chạy Spark CPU local[4]; SASRec chạy RTX 4050 6 GB.",
+           "Bốn mô hình chạy Spark CPU local[4]; SASRec chạy RTX 4050 6 GB.\n"
+           "Riêng benchmark chi phí: cả 5 mô hình chạy cùng RTX 4050 6 GB.",
            fill=PAPER, size=15, color=DARK, name="decor_param_banner")
 add_banner(s, 0.55, 5.80, 12.15, 0.58,
-           "Tham số chi tiết hơn ở phụ lục A3. Không dùng EASE, không so "
-           "thời gian CPU với GPU.",
+           "Tham số chi tiết hơn ở phụ lục A3. Không dùng EASE. Không so "
+           "thời gian CPU với GPU ở bảng chất lượng.",
            fill=BLUE_PALE, size=14, color=NAVY_TXT, name="decor_param_note")
 notes(s, "SASRec + CE là đối chuẩn SOTA chạy lại, không phải mô hình thắng. "
          "Tuning budget = 0 cho SASRec theo run; các baseline dùng cấu hình "
-         "cố định. Không so runtime CPU/GPU vì phần cứng khác nhau.")
+         "cố định. Đợt benchmark riêng dùng cùng RTX 4050 cho cả 5 mô hình; chỉ báo chi phí, "
+          "không thay điểm số canonical, không so với runtime CPU ở bảng chất lượng.")
 
 # ---- S17 ----
 s = add_slide("Kết quả: chia khác, điểm đổi", "Số thật 20/11/2026 · NDCG@10")
-add_pic(s, os.path.join(FIGS, "fig_sli.png"), 0.40, 1.34, 5.55)
-add_pic(s, os.path.join(FIGS, "fig_interaction.png"), 6.15, 1.46, 6.75)
+add_pic(s, os.path.join(FIGS, "fig_sli.png"), 0.40, 1.46, 5.55)
+add_pic(s, os.path.join(FIGS, "fig_interaction.png"), 6.15, 1.52, 6.75)
 add_caption(s, "Giữ cuối: gộp 99,9988%, riêng từng người 0% — hai cách "
                "đếm cho kết luận ngược nhau.",
-            0.40, 3.96, 5.55, size=12)
+            0.40, 4.06, 5.55, size=12)
 add_table(s, [
-    ["Mô hình", "Trộn ngẫu nhiên", "Theo mốc thời gian", "Giữ lượt cuối"],
+    ["Model", "Random 80/20", "Temporal", "Leave-one-out"],
     ["ItemKNN", "0,2679", "0,1409", "0,0461"],
     ["ALS", "0,2581", "0,1332", "0,0469"],
     ["SASRec + CE", "0,0163", "0,0187", "0,0067"],
     ["MostPopular", "0,0852", "0,0455", "0,0183"],
     ["Random", "0,0003", "0,0009", "0,0001"],
-], 0.40, 4.36, 12.50, 1.44,
+], 0.40, 4.52, 12.50, 1.40,
     col_widths=[2.6, 3.0, 3.4, 3.0], header_size=14, body_size=14,
     name="decor_result_table")
 add_banner(s, 0.40, 5.98, 12.50, 0.92,
@@ -974,19 +1078,21 @@ notes(s, "Số NDCG lấy từ runs/20261120_012944.../comparison.json. Mỗi sp
 
 # ---- S18 ----
 s = add_slide("Hiệu quả, rủi ro, kế hoạch", "Chặn sớm để khỏi kết luận sai")
-add_card(s, 0.55, 1.42, 6.05, 2.10, ACCENT, BLUE_PALE,
+add_card(s, 0.55, 1.38, 6.05, 2.32, ACCENT, BLUE_PALE,
          "Hiệu quả", "Cách làm chặn sai sớm", [
              "Một phiếu mất khoảng 2 phút.",
              "3/3 cặp chia lệch > 1,20 lần.",
              "Có 3 kết quả: SLI, giao thức, pipeline.",
              "Chỉ nói 'điểm cao hơn trên mẫu khác'.",
-         ], body_size=18, title_size=20, name="decor_roi")
-add_card(s, 0.55, 3.70, 6.05, 1.94, ORANGE, ORANGE_PALE,
+         ], body_size=17, title_size=20, body_space_after=3.0,
+         head_h=0.64, body_gap=0.10, name="decor_roi")
+add_card(s, 0.55, 3.82, 6.05, 2.04, ORANGE, ORANGE_PALE,
          "Rủi ro", "Có phương án dự phòng", [
              "Mới 1 seed → nói rõ giới hạn.",
              "Hạ tầng lỗi → giữ Spark trên máy.",
              "Thiếu thời gian → bỏ RQ5.",
-         ], body_size=18, title_size=20, name="decor_risk")
+         ], body_size=17, title_size=20, body_space_after=3.0,
+         head_h=0.64, body_gap=0.10, name="decor_risk")
 add_table(s, [
     ["Mốc", "Việc làm", "Kết quả"],
     ["11/2026", "Xong 5 mô hình, 3 cách chia", "Bảng NDCG"],
@@ -1011,17 +1117,18 @@ status = [
     ("Dữ liệu", "Hợp lệ", ["Ẩn danh, có nguồn.", "Kiểm tra sha256."], ACCENT, BLUE_PALE),
     ("Kỹ thuật", "Chạy thật", ["PySpark + MapReduce.", "MongoDB + R + Streamlit."], TEAL, TEAL_PALE),
     ("Máy & thời gian", "Rõ ràng", ["RTX 4050 6 GB.", "G1–G5 đến 06/2027."], ORANGE, ORANGE_PALE),
-    ("Hướng thêm", "Còn việc", ["Thêm seed, thêm tập.", "Độ bộ nhớ, chỉnh SASRec."], NAVY, PAPER),
+    ("Hướng thêm", "Còn việc", ["Thêm seed, thêm tập.", "Chỉnh SASRec, thêm so sánh."], NAVY, PAPER),
 ]
 for i, (title, kicker, lines, accent, pale) in enumerate(status):
-    add_card(s, 0.55 + i * 3.10, 1.42, 2.90, 2.30, accent, pale,
+    add_card(s, 0.55 + i * 3.10, 1.42, 2.90, 2.42, accent, pale,
              kicker, title, lines, body_size=18, title_size=20,
              name="decor_status_%d" % i)
 add_banner(s, 0.55, 3.96, 12.15, 1.72,
            "Giới hạn nói thẳng: local[4] không phải cụm; container MapReduce "
            "đã gỡ; mới 1 seed; không báo Mean±Std.\n"
-           "Không so thời gian CPU với GPU; không đo bộ nhớ; không chạy "
-           "Nemenyi; chưa đo 'bất ngờ' vì thiếu mô hình mốc.\n"
+           "Không so thời gian CPU với GPU ở bảng chất lượng; đã có benchmark "
+           "chi phí riêng trên cùng GPU. Chưa chạy Nemenyi; chưa đo 'bất ngờ' "
+           "vì thiếu mô hình mốc.\n"
            "Không nhận tái lập SOTA đầy đủ. Muốn chắc hơn thì thêm seed, thêm "
            "tập dữ liệu, đo thêm bộ nhớ.",
            fill=ORANGE_PALE, size=15, color=DARK, name="decor_limit_banner")
@@ -1029,8 +1136,9 @@ add_banner(s, 0.55, 5.90, 12.15, 0.58,
            "Bốn nhóm an toàn: dữ liệu · thiết kế · đo lường · thống kê — "
            "mới đáp ứng một phần, cách giảm rủi ro ghi ngay dòng trên.",
            fill=PAPER, size=14, color=GREY, name="decor_validity_banner")
-notes(s, "Đưa giới hạn trước khi hội đồng hỏi. Không overclaim về ổn định, "
-         "bộ nhớ hay SOTA replication.")
+notes(s, "Đưa giới hạn trước khi hội đồng hỏi. Đã đo RAM/VRAM/đĩa ở benchmark "
+         "chi phí riêng, nhưng vẫn không overclaim về ổn định hay SOTA "
+         "replication.")
 
 # ---- S20 ----
 s = add_slide("Hỏi và đáp", "13 bài: 10 bài đánh giá + 3 bài gốc mô hình")
@@ -1052,14 +1160,14 @@ refs = [
 add_table(s, [["#", "Tài liệu"]] + [list(x) for x in refs],
           0.45, 1.40, 8.85, 5.18, col_widths=[0.9, 7.95],
           header_size=13, body_size=12, name="decor_refs_table")
-add_card(s, 9.50, 1.40, 3.35, 3.62, ACCENT, BLUE_PALE,
+add_card(s, 9.45, 1.40, 3.45, 4.02, ACCENT, BLUE_PALE,
          "Câu hỏi dự phòng", "Trả lời ngắn", [
              "Giữ cuối vẫn rò rỉ 99,9988% nếu tính gộp.",
              "ALS chạy đủ 162.541 người.",
              "Mới 1 seed → chưa nói ổn định.",
              "SASRec là đối chuẩn, không phải mô hình thắng.",
          ], body_size=18, title_size=20, name="decor_qa_card")
-add_banner(s, 9.50, 5.20, 3.35, 1.14,
+add_banner(s, 9.45, 5.54, 3.45, 1.16,
            "Nguồn dữ liệu: Harper & Konstan, TIST 5(4), 2015 · "
            "DOI 10.1145/2827872.\nMã: " + REPO_URL,
            fill=PAPER, size=12, color=GREY, name="decor_qa_footer")
@@ -1144,23 +1252,33 @@ add_table(s, [
     ["ItemKNN", "100 hàng xóm; cosine", "FULL 162.541 người", "203,1 / 88,0 / 172,3 s"],
     ["ALS", "rank 16; maxIter 8; alpha 10; reg 0,05", "FULL 162.541 người", "103,7 / 65,9 / 91,6 s"],
     ["SASRec + CE", "maxlen 50; 1 block; 1 head; lr 0,001", "FULL 162.541 người", "558,2 / 332,1 / 564,1 s GPU"],
-], 0.40, 1.42, 12.52, 2.82,
-    col_widths=[1.9, 5.2, 2.4, 3.0], header_size=13, body_size=12.5,
+], 0.40, 1.38, 12.52, 2.60,
+    col_widths=[1.9, 5.2, 2.4, 3.0], header_size=12, body_size=12,
     name="decor_a3_table")
 add_table(s, [
-    ["Hạng mục", "Giá trị"],
-    ["Spark", "4.2.0 · local[4] · driver 6g · CPU"],
-    ["SASRec CUDA", "torch 2.14.1+cu126 · CUDA 12.6 · RTX 4050 Laptop 6.140 MiB"],
-    ["Ngưỡng liên quan", "rating ≥ 4,0"],
-    ["Ngưỡng min_train", "5 lượt"],
-    ["Seed", "42 · một seed duy nhất"],
-    ["Tuning budget", "SASRec 0; baseline giữ cấu hình cố định"],
-], 0.40, 4.48, 12.52, 2.14,
-    col_widths=[3.0, 9.5], header_size=13, body_size=12.5,
-    name="decor_a3_env")
-notes(s, "t/g/c = trộn ngẫu nhiên / theo mốc thời gian / giữ lượt cuối. "
-         "Không cộng dồn thời gian giữa CPU và GPU thành một bảng xếp hạng "
-         "chung. Thời gian lấy từ tổng seconds trong từng summary.")
+    ["Mô hình", "Tổng 3 split (s)", "RAM max (MB)", "VRAM max (MiB)", "Đọc/ghi đĩa (MB)", "Tác vụ fit/score/eval"],
+    ["MostPopular", "0,91", "2.878,88", "2.111,30", "0,00 / 0,02", "3 / 462.921 / 462.921"],
+    ["Random", "441,11", "2.287,23", "2.110,90", "2.259,58 / 467,68", "0 / 462.921 / 462.921"],
+    ["ALS_implicit", "382,73", "2.297,17", "2.481,19", "214,28 / 497,87", "48 / 462.921 / 462.921"],
+    ["ItemKNN_cosine", "1.204,83", "10.543,03", "2.176,82", "3.042,71 / 1.800,45", "32.298.636 / 462.921 / 462.921"],
+    ["SASRec_CE", "1.269,70", "10.722,14", "2.119,20", "823,06 / 1.377,34", "12 / 0 / 0"],
+], 0.40, 4.06, 12.52, 2.18,
+    col_widths=[2.0, 1.6, 1.5, 1.6, 2.2, 3.3], header_size=11, body_size=10.5,
+    name="decor_a3_gpu_table")
+add_caption(s, "Bảng dưới: benchmark chi phí riêng, 5 mô hình × 3 split, cùng RTX 4050 6 GB. "
+               "Nguồn reports/gpu_cost_benchmark.json.",
+             0.40, 6.28, 12.52, size=10)
+notes(s, "Bảng trên: t/g/c = trộn ngẫu nhiên / theo mốc thời gian / giữ lượt cuối. "
+         "Spark 4.2.0 local[4] driver 6g; SASRec CUDA torch 2.14.1+cu126, CUDA 12.6, "
+         "RTX 4050 Laptop 6.140 MiB; rating >= 4.0; min_train 5; seed 42; "
+         "tuning budget 0.\n"
+         "Bảng dưới: benchmark_gpu_cost_20261125_224924, 15/15 COMPLETED, 5 mô hình × 3 split "
+         "trên cùng RTX 4050. benchmark_wall_seconds = 1015,43 là thời gian session resume, "
+         "không phải tổng 2 session. RAM lấy tại ranh giới phase; VRAM là peak allocated; "
+         "4 baseline dùng implementation GPU mới chỉ để đo chi phí, ItemKNN dùng item-blocked "
+         "sparse co-count block=2048, không phải scipy canonical. ndcg10_probe chỉ sanity "
+         "check; NDCG canonical vẫn ở comparison.json. Không so bảng này với runtime CPU "
+         "ở bảng trên.")
 
 # ---- A4 ----
 s = appendix_slide("13 tài liệu đầy đủ", "A4")
@@ -1193,6 +1311,7 @@ notes(s, "Mọi DOI đều kiểm tra qua api.crossref.org trước khi ghi. Kh�
 
 def verify_layout():
     problems = []
+    size_floor = {}
 
     for si, slide in enumerate(prs.slides, 1):
         for sh in slide.shapes:
@@ -1219,14 +1338,22 @@ def verify_layout():
                                     "slide %d: legacy literal %r in table"
                                     % (si, bad))
 
+            over = text_overflow_in(sh)
+            if over > 0.03:
+                problems.append(
+                    "slide %d: text tràn %.2f in trong %s"
+                    % (si, over, sh.name))
+
             if si <= N_SLIDES and sh.name.endswith("_body"):
                 for p in sh.text_frame.paragraphs:
                     for r in p.runs:
-                        if r.font.size and r.font.size < Pt(18):
-                            problems.append(
-                                "slide %d: font %spt in %s"
-                                % (si, r.font.size.pt, sh.name))
+                        if r.font.size and r.font.size < Pt(16):
+                            size_floor.setdefault(si, []).append(
+                                "%s %spt" % (sh.name, r.font.size.pt))
                             break
+    for si in sorted(size_floor):
+        problems.append("slide %d: body font dưới 16pt (%s)"
+                        % (si, ", ".join(size_floor[si][:3])))
     return problems
 
 

@@ -1,7 +1,7 @@
 # Metrics — Định nghĩa chỉ số đánh giá
 
 **Project:** `D:\Master Exers\Big Data\Recomendation_System`
-**Cập nhật:** 2026-11-25 (thêm §4.0 quy ước số; đồng bộ SLI 98,9158%)
+**Cập nhật:** 2026-11-25 (thêm §4.0 quy ước số; đồng bộ SLI 98,9158%; thêm §4.12.7 benchmark chi phí GPU riêng)
 
 Mọi chỉ số dưới đây được tính **theo từng chiến lược chia tập** → điểm mấu chốt của đề tài là so sánh cùng một mô hình, cùng một dữ liệu, **ba cách chia**.
 
@@ -653,6 +653,31 @@ Nguồn: key `friedman` trong `runs/<run_id>/outputs/comparison.json`, block `(b
 | 13 SASRec+CE | `20261120_005943_13_sasrec_ce_f31d7945` |
 
 Run 2026-11-18 giữ nguyên truy vết, không trích số vào §4.12 (thiếu `novelty10`/`diversity10`).
+
+#### 4.12.7 Benchmark chi phí GPU riêng (2026-11-25)
+
+`scripts/20_gpu_cost_benchmark.py` đo 5 model đăng kí trên **cùng một GPU RTX 4050 Laptop 6 GB**, cùng `project_protocol_v1`, seed 42, `rating ≥ 4,0`, K=10. Lệnh: `.\.venv\Scripts\python.exe scripts\20_gpu_cost_benchmark.py`. Kết quả ghi riêng `reports/gpu_cost_benchmark.json` / `.csv`; **không** ghi vào `runs/*/outputs`.
+
+Cột đo: wall-clock theo phase (`fit`, `score`, `evaluate`, `model_total`), CPU seconds, RSS tại ranh giới phase, disk read/write bytes, GPU peak allocated/reserved (`torch.cuda.max_memory_*`), task counts do script định nghĩa. `ndcg10_probe` chỉ sanity check; chất lượng canonical vẫn lấy từ `comparison.json` (đường E) như §4.0.
+
+Giới hạn đọc số:
+
+- RSS không phải continuous peak trace; VRAM là peak của từng phase sau `reset_peak_memory_stats`.
+- `MostPopular`, `Random`, `ALS_implicit`, `ItemKNN_cosine` dùng implementation GPU mới chỉ để đo chi phí; không dùng để thay số chất lượng đã chốt.
+- Không so sánh số wall-clock ở mục này với §4.12.4 (CPU Spark `local[4]`) — khác protocol, khác phần cứng.
+- SASRec+CE trong benchmark dùng lại `src.audit.sasrec` với full-catalog CE; không tuning (`tuning_budget = 0`), 1 seed.
+
+Bảng tổng hợp theo model (cộng 3 split; peak lấy max; để số chi tiết per-split trong CSV):
+
+| model | prep (s) | fit (s) | score (s) | eval (s) | total (s) | CPU (s) | RSS end max (MB) | VRAM alloc max (MiB) | VRAM reserved max (MiB) | disk read (MB) | disk write (MB) | task fit/score/eval |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| MostPopular | 0,00 | 0,05 | 0,10 | 0,03 | 0,91 | 0,91 | 2878,88 | 2111,30 | 3294,00 | 0,00 | 0,02 | 3/462.921/462.921 |
+| Random | 0,00 | 0,00 | 398,35 | 0,03 | 441,11 | 415,41 | 2287,23 | 2110,90 | 3296,00 | 2259,58 | 467,68 | 0/462.921/462.921 |
+| ALS_implicit | 0,00 | 17,86 | 323,00 | 0,04 | 382,73 | 360,74 | 2297,17 | 2481,19 | 4416,00 | 214,28 | 497,87 | 48/462.921/462.921 |
+| ItemKNN_cosine | 0,00 | 19,05 | 1104,59 | 0,04 | 1204,83 | 1083,66 | 10543,03 | 2176,82 | 14292,00 | 3042,71 | 1800,45 | 32.298.636/462.921/462.921 |
+| SASRec_CE | 19,51 | 1202,40 | 0,01 | 0,00 | 1269,70 | 1191,25 | 10722,14 | 2119,20 | 14292,00 | 823,06 | 1377,34 | 12/0/0 |
+
+`benchmark_id = gpu_cost_20261125_224924`, 15/15 dòng `COMPLETED`. Task count do script định nghĩa, không phải Spark stage metrics. Chất lượng canonical vẫn là đường E; không trích `ndcg10_probe` vào báo cáo/slide.
 
 ## 5. Nguyên tắc báo cáo
 

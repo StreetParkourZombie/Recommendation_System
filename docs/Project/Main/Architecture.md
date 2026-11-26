@@ -1,11 +1,19 @@
 # Architecture — Kiến trúc pipeline đánh giá hệ thống gợi ý
 
 **Project:** `D:\Master Exers\Big Data\Recomendation_System`
-**Cập nhật:** 2026-11-20 (bổ sung §0 Novelty/Diversity/Friedman; rerun 06/08/10/11/13)
+**Cập nhật:** 2026-11-20 (bổ sung §0 Novelty/Diversity/Friedman; rerun 06/08/10/11/13); 2026-11-25 (§0b benchmark chi phí GPU riêng)
 
 > Architecture contains two isolated tracks: Paper 01 reproduction and project controlled experiment.
 >
 > **Từ 2026-11-15:** pipeline project có **hai đường thực thi** — notebook-first (`notebooks/jupyter/04`–`13` + `src/audit/*`, đã PASS gate; rerun 2026-11-20 thêm Novelty/Diversity + Friedman) và script-driven (`scripts/04_audit_spark.py`, giữ làm tham chiếu và nguồn số 2026-11-04). Cùng protocol, khác đường chọn tập user đánh giá → chênh NDCG ≤ 0,0053. Xem `Metrics.md` §4.5. Rerun 2026-11-20: 06/08/10/11/13 ghi `novelty10`/`diversity10`; 09 ghi `friedman`. Xem §4.12.
+
+---
+
+## 0b. Đường benchmark chi phí GPU (2026-11-25)
+
+`scripts/20_gpu_cost_benchmark.py` chạy ngoài luồng notebook-first: đọc trực tiếp 3 Parquet split → GPU `cuda:0` → ghi `reports/gpu_cost_benchmark.{json,csv}`. Cả 5 model đăng kí chạy trên cùng GPU, đo wall/CPU/RSS/disk I/O/VRAM/task count. **Không** ghi vào `runs/*/outputs`, **không** thay `comparison.json` hay `*_summary.json`; `ndcg10_probe` chỉ sanity check.
+
+Đường này tồn tại để trả lời phần chi phí của RQ3 khi pipeline Spark gốc không instrument memory/I/O. Không so runtime của đường này với runtime CPU ở §0/§7.
 
 ---
 

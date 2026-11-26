@@ -25,6 +25,9 @@ cells = [
     md("""## Lý thuyết — Vì sao kiểm tra môi trường trước?
 
 Notebook chạy bằng Python kernel đã chọn, không nhất thiết cùng Python với terminal. Spark local cần JVM. Kiểm tra trước giúp tách lỗi môi trường khỏi lỗi dữ liệu. `local[2]` ở đây chỉ là phép thử nhỏ; cấu hình production sẽ theo protocol đã chốt."""),
+    md("""## CUDA — kernel nào có GPU
+
+Notebook 13 cần PyTorch CUDA trong kernel để chạy SASRec. Dùng `.\\.venv\\Scripts\\python.exe` để cài kernel; `python` host trả `torch.cuda.is_available() = False`. Script `scripts/20_gpu_cost_benchmark.py` cũng bắt buộc CUDA và ghi chi phí riêng vào `reports/gpu_cost_benchmark.{json,csv}`; bốn baseline canonical vẫn chạy Spark CPU, không bị script này ghi đè."""),
     code("""from pathlib import Path
 import sys
 

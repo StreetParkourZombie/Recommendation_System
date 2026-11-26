@@ -2,7 +2,7 @@
 
 **Project:** `D:\Master Exers\Big Data\Recomendation_System`
 **Verify:** 2026-11-04 00:20 GMT+7
-**Cập nhật:** 2026-11-20 — xác nhận lại môi trường khi rerun 5 notebook: scipy 1.18.0, pandas 3.0.3, pyarrow 26.0.0, PyTorch 2.14.1+cu126. Novelty/Diversity chỉ dùng thêm `movies.csv` (62.423 dòng) — không thêm dependency. Cảnh báo `Missing Python executable ... .venv\Scripts\python.exe`, `netlib-blas: dlopen(libopenblas.dll) failed`, `The process "..." not found.` lành tính, run vẫn `COMPLETED`.
+**Cập nhật:** 2026-11-20 — xác nhận lại môi trường khi rerun 5 notebook: scipy 1.18.0, pandas 3.0.3, pyarrow 26.0.0, PyTorch 2.14.1+cu126. Novelty/Diversity chỉ dùng thêm `movies.csv` (62.423 dòng) — không thêm dependency. Cảnh báo `Missing Python executable ... .venv\Scripts\python.exe`, `netlib-blas: dlopen(libopenblas.dll) failed`, `The process "..." not found.` lành tính, run vẫn `COMPLETED`. **Cập nhật 2026-11-25:** thêm benchmark chi phí GPU riêng cho 5 model (`scripts/20_gpu_cost_benchmark.py`). Luôn chạy bằng `.venv\Scripts\python.exe`; host `python` không có CUDA. Báo cáo ghi riêng `reports/gpu_cost_benchmark.{json,csv}`, không ghi vào `runs/*/outputs`.
 
 ---
 
@@ -13,7 +13,7 @@
 | OS | Windows_NT 10.0.26200 (x64) |
 | RAM | 31.7 GB tổng (10.8 GB free tại lúc đo) — DDR5 |
 | CPU | Intel Core i7-13620H (10 core / 16 thread) — Spark chạy `local[4]` |
-| **GPU** | **NVIDIA GeForce RTX 4050 Laptop, 6 GB VRAM** (6.141 MiB), driver **610.78** (nvidia-smi OK) — dùng cho tầng SOTA SASRec+CE (notebook 13); 4 baseline vẫn chạy CPU |
+| **GPU** | **NVIDIA GeForce RTX 4050 Laptop, 6 GB VRAM** (6.141 MiB), driver **610.78** (nvidia-smi OK) — dùng cho tầng SOTA SASRec+CE (notebook 13) canonical; 4 baseline canonical vẫn chạy CPU. Benchmark chi phí GPU riêng 2026-11-25 chạy cả 5 model trên cùng GPU này |
 | Disk C | 265.4 GB used / **12.8 GB free** |
 | Disk D | 161.1 GB used / **15.5 GB free** |
 | Shell | PowerShell |
@@ -35,7 +35,7 @@
 | pandas | 3.0.3 | PySpark cảnh báo chưa hỗ trợ đầy đủ pandas ≥ 3.0.0 (vẫn hoạt động tốt cho profile) |
 | numpy | có | Dùng cho chunking và tính top-K |
 | scipy | 1.18 | `src/audit/itemknn.py` — co-occurrence cosine trên CSR sparse (driver) |
-| **PyTorch** | **2.14.1+cu126** (cài offline 2026-11-18 14:25 từ wheel local; `torch.version.cuda = 12.6`, `cuda.is_available() = True`) | Dùng cho `src/audit/sasrec.py` + notebook 13; smoke module + smoke notebook đều PASS, full 3 split đã chạy. Verify: `.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"`. Wheel: `D:\recsys_data\wheels\torch-2.14.1+cu126-cp314-cp314-win_amd64.whl`. **Không** cần `pytorch_lightning`. Chi tiết: `Implementation/06_Huong_Dan_Chay_SASRec_va_MRR.md` |
+| **PyTorch** | **2.14.1+cu126** (cài offline 2026-11-18 14:25 từ wheel local; `torch.version.cuda = 12.6`, `cuda.is_available() = True`) | Dùng cho `src/audit/sasrec.py` + notebook 13 + `scripts/20_gpu_cost_benchmark.py`; smoke module + smoke notebook đều PASS, full 3 split đã chạy. Verify: `.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"`. Host `python` trả `False` — không dùng cho benchmark. Wheel: `D:\recsys_data\wheels\torch-2.14.1+cu126-cp314-cp314-win_amd64.whl`. **Không** cần `pytorch_lightning`. Chi tiết: `Implementation/06_Huong_Dan_Chay_SASRec_va_MRR.md` |
 | pymongo | có | Kết nối lưu trữ kết quả MongoDB |
 | streamlit | có | Web UI demo |
 | Java | `jdk-24` tại `C:\Program Files\Java\jdk-24` (host) · **OpenJDK 1.8.0_232** trong container Hadoop | |
@@ -117,6 +117,7 @@
 | `_poc3_spark.py` | PoC audit framework 3 tầng × 3 split | ⏸️ PoC lịch sử (10/11) — đường chính thức hiện nay là `notebooks/jupyter/04→12` + `src/audit/` |
 | `_t_parquet_read.py` | test các cách đọc Parquet | ✅ đã chạy |
 | `_deploy_plan.ps1` | deploy 7 file plan → `D:\...\Plans` | ✅ đã chạy |
+| `scripts/20_gpu_cost_benchmark.py` | benchmark chi phí GPU cho 5 model; ghi `reports/gpu_cost_benchmark.{json,csv}` | ✅ smoke PASS 2026-11-25; full PASS 15/15 |
 
 ---
 

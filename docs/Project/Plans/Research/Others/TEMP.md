@@ -1,7 +1,8 @@
 # TEMP — Plan hoàn thiện slide PPNCKH (2026-11-18)
 
 > File tạm, được phép overwrite. Nguồn: `docs/Project/Main/Notes/04.md` (chuỗi Q_1–Q_5) + audit RQ + audit baseline.
-> **Đóng 2026-11-20:** plan trong file này đã xong. Bổ sung cuối: rerun 06/08/10/11/13 lấy Novelty/Diversity, 09 lấy Friedman (Nemenyi KHÔNG chạy), 15/15 fixture PASS. Không còn hành động nào từ TEMP; số cuối ở `../../../Main/Metrics.md` §4.12.
+> **Đóng 2026-11-20:** plan trong file này đã xong. Bổ sung cuối: rerun 06/08/10/11/13 lấy Novelty/Diversity, 09 lấy Friedman (Nemenyi KHÔNG chạy), 15/15 fixture PASS. Không còn hành động nào từ TEMP; số cuối ở `../../../Main/Metrics.md` §4.12.
+> **Mở lại 2026-11-25:** chỉ bổ sung benchmark chi phí GPU riêng (xem cuối file). Các quyết định cũ — 1 seed, không Nemenyi, không EASE/BPR, không trộn số A/B — giữ nguyên.
 
 ---
 
@@ -313,3 +314,13 @@ Khoảng 35 file modified + 14 untracked. File mới đáng chú ý: `src/audit/
 | Docs đồng bộ | `Implementation/06_...md` + `Environment.md`: bỏ claim "chưa cài torch / chưa từng chạy" → "đã cài, smoke PASS, full 3 split đã chạy" |
 
 Chặng còn lại giữ nguyên §8.4: full SASRec (user tự chạy) → MRR 4 baseline → nb09/nb12/slides/docs số thật.
+
+---
+
+## 9. Bổ sung 2026-11-25 — benchmark GPU riêng cho RQ3
+
+- Đã chạy `scripts/20_gpu_cost_benchmark.py`: `gpu_cost_20261125_224924`, 15/15 `COMPLETED`, `benchmark_wall_seconds = 1015,43` (session resume).
+- Chạy nối 2 session sau khi session đầu bị hủy: `created_at_utc = 2026-11-25T15:49:24+00:00`, `resumed_at_utc = 2026-11-25T16:36:50+00:00`. `benchmark_wall_seconds = 1015,43` là thời gian session resume, `resume_session_wall_seconds = 1015,43`; không phải tổng thời gian 2 session.
+- Kết quả: `reports/gpu_cost_benchmark.json` / `.csv`; bảng tóm tắt vào `Implementation/05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md` §8 và `Metrics.md` §4.12.7.
+- Không đổi quyết định cũ: 1 seed, không Nemenyi, không EASE/BPR, không trộn số A/B/C/D/E, không so runtime GPU benchmark với runtime CPU canonical.
+- Chất lượng canonical vẫn lấy `comparison.json` + `*_summary.json`; benchmark chỉ bổ sung bằng chứng chi phí.

@@ -25,6 +25,7 @@ cells = [
 **Output:** `runs/<run_id>/outputs/itemknn_{split}.json`, `peruser_ndcg_itemknn_{split}.npz`, `itemknn_summary.json`.
 
 **Gate L11:** seen exclusion PASS mọi split; NDCG ItemKNN > Random (sàn) — phải học được gì đó; bias ở giữa Random (≈1) và ALS.""" ),
+    md("""**Chi phí GPU riêng:** canonical ItemKNN dùng scipy sparse CPU. Benchmark GPU dùng implementation item-blocked sparse co-count (`block=2048`) chỉ để đo chi phí; số đó nằm ở `reports/gpu_cost_benchmark.{json,csv}`, không thay chất lượng canonical và không so với runtime CPU."""),
     md("""## Khái niệm — ItemKNN cosine
 
 ### Công thức

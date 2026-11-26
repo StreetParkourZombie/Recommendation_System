@@ -83,3 +83,31 @@ Format: `### [YYYY-MM-DD] [Category] Title` -> Vấn đề / Nguyên nhân / Gi�
 - **Giải pháp:**
   - Trích xuất ma trận hệ số tiềm ẩn (latent factors): `userFactors` ($162.541 \times 16$) và `itemFactors` ($59.047 \times 16$).
   - Sử dụng NumPy chunking: Nhân ma trận theo từng khối 2.000 user (`U[start:end] @ V.T`) và dùng `np.argpartition` để trích xuất Top-10 trong bộ nhớ RAM cực nhanh, tránh tạo DataFrame khổng lồ trong Spark.
+
+
+---
+
+## 4. CUDA / GPU benchmark (2026-11-25)
+
+### [2026-11-25] [CUDA] Host `python` có torch nhưng `cuda.is_available() = False`
+
+- **Vấn đề:** Chạy benchmark bằng `python` host → không thấy GPU.
+- **Nguyên nhân:** torch host là bản CPU; wheel CUDA nằm trong `.venv`.
+- **Giải pháp:** luôn dùng `.\.venv\Scripts\python.exe` (`2.14.1+cu126`, CUDA 12.6). Script có guard `if not torch.cuda.is_available(): raise SystemExit("CUDA required for this benchmark")`.
+
+### [2026-11-25] [CUDA] SASRec device-side assert: `scatter gather kernel index out of bounds`
+
+- **Vấn đề:** `ScatterGatherKernel.cu:204 Assertion idx_dim >= 0 && idx_dim < index_size failed` khi benchmark SASRec_CE.
+- **Nguyên nhân:** benchmark đưa raw `movieId` vào `sasrec.build_sequences`, nhưng `make_model` cấp embedding theo **vị trí vocab 0..n-1** (CE label cũng 0-based). Raw id vượt `n_items`.
+- **Giải pháp:** map `movieId -> vocab_pos` trước khi build sequence: `np.asarray([vocab_pos[int(i)] for i in item_np])`. Không patch `_mask_seen`; canonical `src/audit/sasrec.py` giữ nguyên.
+
+### [2026-11-25] [CUDA] `NotImplementedError: aten::as_strided ... SparseCsrCUDA`
+
+- **Vấn đề:** `torch.sparse.mm(r.T, r)` trên CUDA trả CSR; in/áp dụng phép toán sparse khác → lỗi backend.
+- **Giải pháp:** `.coalesce().to_sparse_coo()` trước khi đọc `indices()`/`values()`.
+
+### [2026-11-25] [CUDA OOM] ItemKNN co-count cấp phát ~44.6 GB cho ma trận item×item
+
+- **Vấn đề:** Full 3 split, `torch.sparse.mm` + chuyển dense toàn catalog trên RTX 4050 6 GB → `memory allocation failed ... 44642074624 bytes (free: 836763648, total: 6438780928)`.
+- **Nguyên nhân:** công thức cosine全catalog cần ma trận ~59k×59k; không vừa VRAM laptop.
+- **Giải pháp:** item-blocked co-count (`block=2048` item): mỗi block tính `R_itm @ R_usr` riêng, lấy top-100 rồi merge vào `nbr_idx/nbr_w`; không bao giờ cấp phát ma trận đầy. Smoke PASS 7,47 s. Đây là implementation đo chi phí, không thay `src/audit/itemknn.py` canonical (scipy sparse trên driver).

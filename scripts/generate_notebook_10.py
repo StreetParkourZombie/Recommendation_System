@@ -25,6 +25,7 @@ cells = [
 **Output:** `runs/<run_id>/outputs/random_{split}.json`, `peruser_ndcg_random_{split}.npz`, `random_summary.json`.
 
 **Gate L10:** seen exclusion PASS mọi split; NDCG Random thấp nhất trong các model (hợp lý); per-user NDCG lưu cho kiểm định cặp.""" ),
+    md("""**Chi phí GPU riêng:** đường canonical của Random dùng Spark CPU; chi phí GPU đo riêng ở `reports/gpu_cost_benchmark.{json,csv}`. Benchmark không thay `random_summary.json` và không dùng để so sánh với runtime CPU."""),
     md("""## Khái niệm — vì sao cần Random
 
 Random là **sàn tuyệt đối**: gợi ý không học gì từ dữ liệu. Ba vai trò:

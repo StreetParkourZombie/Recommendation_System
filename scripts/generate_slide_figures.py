@@ -27,7 +27,7 @@ os.makedirs(OUT, exist_ok=True)
 DEFAULT_RUN = "20261120_012944_09_compare_and_reversal_21d0811a"
 AUDIT_RUN = "20261115_233616_05_audit_split_leakage_3fa5a49e"
 SPLITS = ["random80_20", "temporal_global", "leave_one_out"]
-SPLITS_VI = ["Trộn ngẫu nhiên", "Theo mốc thời gian", "Giữ lượt cuối"]
+SPLITS_LABEL = ["Random 80/20", "Temporal", "Leave-one-out"]
 
 DARK = "#111827"
 BLUE, BLUE_BG = "#1a56db", "#e8f0fe"
@@ -134,7 +134,7 @@ def fig_io():
             fontsize=16, color="#1e3a8a", ha="center", va="center",
             linespacing=1.9)
     ax.text(0.147, 0.215,
-            "25.000.095 dòng · 162.541 người\n59.047 phim · 1995 → 2019",
+            "25.000.095 dòng\n162.541 người · 59.047 phim\n1995 → 2019",
             fontsize=16, color="#1e3a8a", ha="center", va="center",
             linespacing=1.5)
 
@@ -203,41 +203,37 @@ def fig_sli():
     sli_user = [audits[s]["temporal_violation_user_pct"] / 100.0
                 for s in SPLITS]
 
-    fig, ax = plt.subplots(figsize=(10.4, 4.8), dpi=170)
-    x = range(len(SPLITS))
-    w = 0.36
+    fig, ax = plt.subplots(figsize=(9.6, 4.4), dpi=170)
+    x = list(range(len(SPLITS)))
+    w = 0.34
     b1 = ax.bar([i - w / 2 for i in x], sli_global, w,
-                label="Tính gộp toàn bộ dòng test", color="#fca5a5",
+                label="Gộp toàn bộ dòng test", color="#fca5a5",
                 ec=RED, lw=1.3)
     b2 = ax.bar([i + w / 2 for i in x], sli_user, w,
-                label="Tính riêng từng người (đề tài đề xuất)",
+                label="Riêng từng người (đề xuất)",
                 color="#93c5fd", ec="#1e40af", lw=1.3)
-    for rect, v in zip(b1, sli_global):
-        ax.text(rect.get_x() + rect.get_width() / 2, v + 0.018,
+    for rect, v, col in ([(r, v, RED) for r, v in zip(b1, sli_global)] +
+                         [(r, v, "#1e40af") for r, v in zip(b2, sli_user)]):
+        ax.text(rect.get_x() + rect.get_width() / 2, v + 0.022,
                 vn(v * 100, 2) + "%", ha="center", fontsize=16,
-                fontweight="bold", color=RED)
-    for rect, v in zip(b2, sli_user):
-        ax.text(rect.get_x() + rect.get_width() / 2, v + 0.018,
-                vn(v * 100, 2) + "%", ha="center", fontsize=16,
-                fontweight="bold", color="#1e40af")
+                fontweight="bold", color=col)
 
-    ax.annotate("Hai cách tính cho\nkết luận ngược nhau",
-                xy=(2 + w / 2, sli_user[2] + 0.02), xytext=(1.35, 0.55),
-                fontsize=16, color="#7f1d1d", fontweight="bold",
-                arrowprops=dict(arrowstyle="->", color="#7f1d1d", lw=1.6))
-    ax.set_xticks(list(x))
-    ax.set_xticklabels(SPLITS_VI, fontsize=16)
-    ax.set_ylabel("Tỷ lệ dòng test bị lộ", fontsize=16)
-    ax.set_ylim(0, 1.14)
+    ax.set_xticks(x)
+    ax.set_xticklabels(SPLITS_LABEL, fontsize=16)
+    ax.set_ylabel("Tỷ lệ dòng test bị lộ (%)", fontsize=16)
+    ax.set_ylim(0, 1.10)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_yticklabels(["0%", "25%", "50%", "75%", "100%"], fontsize=16)
-    ax.legend(fontsize=16, loc="upper center", framealpha=0.96)
+    ax.tick_params(axis="both", length=4)
+    ax.legend(fontsize=16, loc="upper center",
+              bbox_to_anchor=(0.5, -0.10), ncol=2, frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.set_title("Mức rò rỉ (SLI) theo từng cách chia", fontsize=16,
-                 fontweight="bold", pad=12)
+    ax.spines[["left", "bottom"]].set_linewidth(1.1)
+    ax.set_title("Mức rò rỉ (SLI) theo cách chia", fontsize=16,
+                 fontweight="bold", pad=10)
     fig.tight_layout()
     path = os.path.join(OUT, "fig_sli.png")
-    fig.savefig(path, bbox_inches="tight", facecolor="white")
+    fig.savefig(path, bbox_inches="tight", facecolor="white", pad_inches=0.06)
     plt.close(fig)
     return path
 
@@ -249,7 +245,7 @@ def fig_interaction(run_id):
     rows = sorted(rows, key=lambda r: SPLITS.index(r["split"]))
 
     with plt.rc_context({"font.size": 16}):
-        fig, axes = plt.subplots(1, 2, figsize=(12.4, 4.8), dpi=170)
+        fig, axes = plt.subplots(1, 2, figsize=(12.6, 5.2), dpi=170)
         x = list(range(len(rows)))
 
         ax = axes[0]
@@ -262,46 +258,52 @@ def fig_interaction(run_id):
         ]
         for key, label, color, marker in series:
             ax.plot(x, [r.get(key) or 0 for r in rows], marker + "-",
-                    label=label, color=color, linewidth=2.5, markersize=9)
+                    label=label, color=color, linewidth=2.4, markersize=9)
         ax.set_xticks(x)
-        ax.set_xticklabels(SPLITS_VI, fontsize=16)
+        ax.set_xticklabels(SPLITS_LABEL, fontsize=16)
         ax.set_ylabel("Độ đúng top-10 (NDCG@10)", fontsize=16)
         ax.set_title("Điểm số tụt khi chia đúng thời gian", fontsize=16,
-                     fontweight="bold")
-        ax.legend(fontsize=16, framealpha=0.96)
+                     fontweight="bold", pad=10)
         ax.grid(alpha=0.3)
-        ax.set_ylim(0, 0.32)
+        ax.set_ylim(0, 0.34)
+        ax.spines[["top", "right"]].set_visible(False)
 
         ax = axes[1]
-        w = 0.38
+        w = 0.36
         d1 = [r["delta_ndcg"] for r in rows]
         d2 = [r.get("delta_knn_vs_als") or 0 for r in rows]
         ax.bar([i - w / 2 for i in x], d1, w, label="ALS − MostPopular",
-               color=["#93c5fd" if v > 0 else "#fca5a5" for v in d1],
-               ec="#1e40af", lw=1.0)
+               color="#93c5fd", ec="#1e40af", lw=1.0)
         ax.bar([i + w / 2 for i in x], d2, w, label="ItemKNN − ALS",
-               color=["#86efac" if v > 0 else "#fca5a5" for v in d2],
-               ec="#166534", lw=1.0)
+               color="#86efac", ec="#166534", lw=1.0)
         for xi, v in zip(x, d1):
             ax.annotate("%+.4f" % v, (xi - w / 2, v), textcoords="offset points",
-                        xytext=(0, 7), ha="center", fontsize=16)
+                        xytext=(0, 8), ha="center", fontsize=16)
         for xi, v in zip(x, d2):
             ax.annotate("%+.4f" % v, (xi + w / 2, v), textcoords="offset points",
-                        xytext=(0, 7 if v > 0 else -18), ha="center",
-                        fontsize=16)
+                        xytext=(0, -22), ha="center", fontsize=16)
         ax.axhline(0, color="black", linewidth=1.0)
         ax.set_xticks(x)
-        ax.set_xticklabels(SPLITS_VI, fontsize=16)
+        ax.set_xticklabels(SPLITS_LABEL, fontsize=16)
         ax.set_ylabel("Chênh lệch NDCG@10", fontsize=16)
-        ax.set_ylim(-0.025, 0.22)
+        ax.set_ylim(-0.08, 0.235)
         ax.set_title("Khoảng cách giữa các mô hình co lại", fontsize=16,
-                     fontweight="bold")
-        ax.legend(fontsize=16, framealpha=0.96, loc="upper right")
+                     fontweight="bold", pad=10)
         ax.grid(alpha=0.3, axis="y")
+        ax.spines[["top", "right"]].set_visible(False)
 
-        plt.tight_layout()
+        handles, labels = [], []
+        for a in axes:
+            h, l = a.get_legend_handles_labels()
+            handles.extend(h)
+            labels.extend(l)
+        fig.legend(handles, labels, loc="lower center",
+                   bbox_to_anchor=(0.5, 0.005), ncol=4, frameon=False,
+                   fontsize=16, handlelength=1.8, columnspacing=1.4)
+        plt.tight_layout(rect=[0, 0.16, 1, 1])
         path = os.path.join(OUT, "fig_interaction.png")
-        fig.savefig(path, bbox_inches="tight", facecolor="white")
+        fig.savefig(path, bbox_inches="tight", facecolor="white",
+                    pad_inches=0.06)
         plt.close(fig)
     return path
 

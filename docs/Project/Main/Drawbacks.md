@@ -1,7 +1,7 @@
 # Hạn Chế & Thách Thức Dự Án (Project Drawbacks & Limitations)
 
 **Dự án:** Phân tích rò rỉ, thiên lệch phổ biến trong hệ thống gợi ý bằng kiểm toán chiến lược chia tập trên Spark.
-**Cập nhật:** 2026-11-20 (bổ sung giới hạn Novelty/Diversity/Friedman từ Bài 04)
+**Cập nhật:** 2026-11-20 (bổ sung giới hạn Novelty/Diversity/Friedman từ Bài 04); 2026-11-25 (bổ sung benchmark chi phí GPU riêng)
 
 ---
 
@@ -101,6 +101,13 @@
 - **Giới hạn phương pháp (mới, từ kiểm định cặp §4.9 Metrics):** đảo chiều ngôi đầu ALS↔ItemKNN **có ý nghĩa thống kê** ở 2/3 split nhưng **effect size gần không** (|r| = 0,005–0,030). Nói "ItemKNN tốt hơn ALS" mà không kèm r là phóng đại kết quả.
 - **Hạn chế còn lại:** nếu chỉ so với sàn, kết luận sẽ là "không đảo chiều". Đảo chiều chỉ lộ ra khi so hai model ngang tầm — đề tài có cả hai tầng baseline nên thấy được, nhưng điều này cũng cho thấy **thiết kế thực nghiệm phải chọn cặp so sánh trước**, không phải chỉ chọn nhiều model.
 
+### 3.6. Benchmark chi phí GPU riêng (2026-11-25)
+
+- `scripts/20_gpu_cost_benchmark.py` chạy cả 5 model đăng kí trên **cùng RTX 4050 Laptop 6 GB**, ghi riêng `reports/gpu_cost_benchmark.{json,csv}`. Đây là bằng chứng chi phí, **không phải rerun chất lượng** và không ghi đè `runs/*/outputs`.
+- Trường `ndcg10_probe` chỉ là sanity check trên tensor do benchmark chuẩn bị; NDCG/MRR/chất lượng canonical vẫn lấy từ `comparison.json` + `*_summary.json`.
+- RAM là RSS lấy tại ranh giới phase, không phải trace liên tục; VRAM là peak allocated/reserved của PyTorch; I/O là counters của `psutil`; task counts do script định nghĩa (không phải Spark stage metrics). Không diễn giải là peak RSS toàn phiên hay `numTasks` Spark.
+- Không so sánh runtime benchmark GPU này với runtime CPU cũ ở §4.7 / `Metrics.md` §4.12.4. Muốn so GPU-vs-CPU phải thiết kế lại protocol riêng; đề tài không làm.
+
 ---
 
 ## 4. Hạn Chế Truy Vết Số Liệu
@@ -142,4 +149,5 @@
 | "Mô hình cá nhân hoá thì đa dạng hơn" | Số đo ngược lại: Diversity@10 của ALS (0,735–0,747) **thấp hơn** MostPopular (0,765–0,788) ở cả 3 split. Cá nhân hoá không tự động kéo theo đa dạng genre — xem `Metrics.md` §4.12.3 |
 | "Mô hình mới lạ hơn là tốt hơn" | Random có Novelty@10 cao nhất (20,2–21,1) nhưng NDCG ≈ 0. Novelty phải đọc kèm NDCG — xem `Metrics.md` §4.12.2 |
 | "Friedman chỉ ra cặp nào khác nhau" | Friedman (Demšar, JMLR 2006) chỉ bác bỏ "mọi model ngang nhau"; chỉ ra cặp cụ thể là việc của Wilcoxon (notebook 12) hoặc Nemenyi post-hoc — chưa chạy Nemenyi |
-| "SASRec đắt hơn baseline 5×" | SASRec chạy GPU RTX 4050, 4 baseline chạy CPU. Khác phần cứng, không so runtime — xem `Metrics.md` §4.12.4 |
+| "SASRec đắt hơn baseline 5×" | canonical khác phần cứng (SASRec GPU, 4 baseline CPU). Benchmark GPU riêng §3.6 chạy cùng thiết bị nhưng là chi phí riêng, không thay số canonical — xem `Metrics.md` §4.12.4/§4.12.7 |
+| "GPU benchmark cho thấy model X nhanh hơn Y" (so với runtime CPU cũ) | hai protocol khác nhau, không so chéo — xem §3.6 |

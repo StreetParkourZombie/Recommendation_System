@@ -121,12 +121,12 @@ Nội dung của phần này. Hình~\ref{fig:mendeley} minh họa thư viện t�
 \centering
 \begin{tikzpicture}
 \draw[dashed, thick, gray, rounded corners] (0,0) rectangle (13.5,5.5);
-\node[align=center, gray, font=\small] at (6.75,2.75)
+\node[align=center, gray, font=\small, text width=12.4cm] at (6.75,2.75)
   {[Chèn ảnh chụp màn hình thư viện Mendeley/Zotero\\
-   hiển thị tối thiểu 5 bài báo với metadata đầy đủ và gắn thẻ xếp hạng (Q1/Q2/CORE)]\\[0.5em]
+   hiển thị tối thiểu 10 bài báo với metadata đầy đủ và gắn thẻ xếp hạng (Q1/Q2/CORE)]\\[0.5em]
    (Cần đủ 4 hình: thư viện, gắn thẻ phân loại chủ đề \& xếp hạng, chi tiết bài báo, xuất trích dẫn IEEE)};
 \end{tikzpicture}
-\caption{Thư viện Mendeley/Zotero với 5 bài báo liên quan đến đề tài}
+\caption{Thư viện Mendeley/Zotero với 10 bài báo liên quan đến đề tài}
 \label{fig:mendeley}
 \end{figure}
 
@@ -140,28 +140,42 @@ Nội dung của phần này. Hình~\ref{fig:mendeley} minh họa thư viện t�
 Chọn năm bài báo xuất bản trong năm năm gần nhất, từ nguồn học thuật uy tín và cơ sở dữ liệu hàng đầu (IEEE Xplore, ACM Digital Library, SpringerLink, Elsevier ScienceDirect, Scopus, Web of Science). Trình bày rõ các tiêu chí lựa chọn và loại trừ (Inclusion/Exclusion Criteria) bao gồm: tính thời sự (trong vòng 5 năm gần nhất), độ liên quan trực tiếp đến bài toán nghiên cứu, phương pháp luận chặt chẽ, và đặc biệt là độ tin cậy của ấn phẩm (quy chuẩn Think-Check-Submit, loại trừ tuyệt đối tạp chí săn mồi/kém chất lượng) cùng chuẩn xếp hạng học thuật bắt buộc (tạp chí đạt phân vị SCImago SJR Q1/Q2; hội nghị đạt chuẩn CORE Ranking A*/A/B). Mô tả chiến lược tìm kiếm: từ khóa sử dụng (kết hợp toán tử Boolean AND/OR), cơ sở dữ liệu tra cứu, số lượng kết quả thu được ở từng bước và lý do tinh lọc ra năm bài báo này.
 \end{huongdan}
 
-Nội dung của phần này. Chiến lược tìm kiếm và tiêu chí chọn lọc bài báo được xây dựng nhằm bảo đảm tính cập nhật, độ tin cậy học thuật và chất lượng nghiên cứu cao nhất. Các tài liệu được sàng lọc qua cơ sở dữ liệu Scopus, Web of Science và IEEE Xplore, tuân thủ nghiêm ngặt bộ tiêu chí an toàn xuất bản Think-Check-Submit và đối chiếu hệ thống xếp hạng SCImago Journal Rank (SJR) cùng CORE Conference Ranking. Kết quả đánh giá độ tin cậy và xếp hạng của 5 bài báo tiêu biểu được tổng hợp tại Bảng~\ref{tab:danh_gia_xep_hang}. Minh chứng tra cứu xếp hạng trực tuyến từ cổng SCImago và CORE Portal được thể hiện tại Hình~\ref{fig:minh_chung_xep_hang}.
+Nội dung của phần này. Chiến lược tìm kiếm và tiêu chí chọn lọc bài báo được xây dựng nhằm bảo đảm tính cập nhật, độ tin cậy học thuật và chất lượng nghiên cứu cao nhất. Các tài liệu được sàng lọc qua ACM Digital Library và SpringerLink, tuân thủ bộ tiêu chí an toàn xuất bản Think--Check--Submit và đối chiếu hệ thống xếp hạng SCImago Journal Rank (SJR) cùng CORE Conference Ranking.
+
+Kế hoạch tài liệu của đề tài giữ 10 bài. Con số này gồm 5 bài hội thảo thuộc hệ thống gợi ý có xếp hạng CORE A hiện hành và 5 bài tạp chí không có xếp hạng CORE. Bài giảng yêu cầu tối thiểu 3 đến 5 bài tiêu biểu và không đặt giới hạn trên, nên 10 bài vẫn hợp lệ. Bảng~\ref{tab:danh_gia_xep_hang} gồm 11 dòng: 10 bài ở trên và một tài liệu mô tả bộ dữ liệu \cite{harper2015movielens} ở dòng [5]. Dòng [5] được thêm vào để trích dẫn nguồn MovieLens theo giấy phép GroupLens; nó không tính vào 10 bài nghiên cứu liên quan. Minh chứng tra cứu xếp hạng trực tuyến từ cổng SCImago và CORE Portal được thể hiện tại Hình~\ref{fig:minh_chung_xep_hang}.
 
 % BẢNG ĐÁNH GIÁ ĐỘ TIN CẬY VÀ XẾP HẠNG TÀI LIỆU
 \begin{table}[htpb]
 \centering
-\caption{Đánh giá độ tin cậy và xếp hạng của các tài liệu nghiên cứu}
+\caption{Đánh giá độ tin cậy và xếp hạng của 10 bài báo và tài liệu mô tả bộ dữ liệu}
 \label{tab:danh_gia_xep_hang}
 \renewcommand{\arraystretch}{1.3}
 {\fontsize{10}{12}\selectfont
-\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|}
 \hline
-\textbf{Bài báo} & \textbf{Tên ấn phẩm \& NXB} & \textbf{CSDL chỉ mục} & \textbf{Xếp hạng (SJR / CORE)} & \textbf{Thẩm định độ tin cậy (Think-Check-Submit)} \\
+\textbf{Bài báo} & \textbf{Tên ấn phẩm \& NXB} & \textbf{CSDL chỉ mục} & \textbf{Xếp hạng (SJR / CORE)} & \textbf{Thẩm định độ tin cậy (Think--Check--Submit)} \\
 \hline
-\cite{vidu_tapchi} & IEEE Transactions on Software Engineering (IEEE) & Scopus, WoS (SCIE) & SJR Q1 (IF: 6.5, CiteScore: 12.8) & Tạp chí đầu ngành, quy trình bình duyệt ngang hàng nghiêm ngặt; không nằm trong danh mục cảnh báo/săn mồi. \\
+\cite{ji2023leakage} & ACM Transactions on Information Systems 41(3), Art.~75 & Scopus, WoS & SJR Q1; không có CORE & Tạp chí ACM bình duyệt kín hai chiều; DOI hợp lệ; PDF là bản nhà xuất bản, không phải preprint. \\
 \hline
-\cite{vidu_hoinghi} & International Conference on Software Engineering (ACM/IEEE) & Scopus, WoS, DBLP & CORE Rank A* (Flagship) & Hội thảo khoa học máy tính hàng đầu; tỷ lệ chấp nhận bài $\sim$18\%; ban chương trình quốc tế uy tín. \\
+\cite{daniil2024bias} & ACM Transactions on Recommender Systems 2(1), Art.~5 & Scopus, WoS & SJR Q1; không có CORE & Tạp chí ACM mới lập, cùng nhà xuất bản với bài [1]; DOI hợp lệ; PDF là bản nhà xuất bản. \\
 \hline
-[Bài báo 3] & [Điền tên Tạp chí/Hội thảo, NXB] & [Scopus / WoS] & [SJR Q1/Q2 / CORE A*/A/B] & [Điền kết quả kiểm tra Think-Check-Submit: phản biện minh bạch, NXB uy tín, chỉ mục chuẩn] \\
+\cite{gusak2025split} & RecSys '25, Vienna, Austria, tr.~874--883 & DBLP, Scopus & CORE A & Hội thảo đầu ngành hệ thống gợi ý; bình duyệt kín; DOI hợp lệ. \\
 \hline
-[Bài báo 4] & [Điền tên Tạp chí/Hội thảo, NXB] & [Scopus / WoS] & [SJR Q1/Q2 / CORE A*/A/B] & [Điền kết quả kiểm tra Think-Check-Submit: phản biện minh bạch, NXB uy tín, chỉ mục chuẩn] \\
+\cite{parajuli2026validity} & RecSys '26, tr.~410--418 & DBLP, Scopus & CORE A & Cùng hội thảo với bài [3]; bản 2026 nên chỉ dùng để mở rộng phạm vi, không làm bằng chứng định lượng chính. \\
 \hline
-[Bài báo 5] & [Điền tên Tạp chí/Hội thảo, NXB] & [Scopus / WoS] & [SJR Q1/Q2 / CORE A*/A/B] & [Điền kết quả kiểm tra Think-Check-Submit: phản biện minh bạch, NXB uy tín, chỉ mục chuẩn] \\
+\cite{harper2015movielens} & ACM Transactions on Interactive Intelligent Systems 5(4), Art.~19 & Scopus, WoS & SJR Q1; không có CORE & Bộ dữ liệu bắt buộc trích dẫn theo license GroupLens; tạp chí ACM bình duyệt; DOI hợp lệ. \\
+\hline
+\cite{chen2023bias} & ACM Transactions on Information Systems 41(3), Art.~67 & Scopus, WoS & SJR Q1; không có CORE & Bài tổng quan có bình duyệt; DOI hợp lệ. \\
+\hline
+\cite{klimashevskaia2024survey} & User Modeling and User-Adapted Interaction 34(5), tr.~1777--1834 & Scopus, WoS & SJR Q1; không có CORE & Tạp chí Springer, giấy phép CC-BY, bản nhà xuất bản. \\
+\hline
+\cite{meehan2025coldstart} & RecSys '25, Vienna, Austria, 6 tr. & DBLP, Scopus & CORE A & Cùng hội thảo với bài [3]; bài ngắn 6 trang, có bình duyệt. \\
+\hline
+\cite{shi2023relieving} & ACM Transactions on Information Systems 42(2), Art.~52 & Scopus, WoS & SJR Q1; không có CORE & Tạp chí ACM; DOI hợp lệ; PDF là bản nhà xuất bản. \\
+\hline
+\cite{tamm2021quality} & RecSys '21, tr.~708--713 & DBLP, Scopus & CORE A & Hội thảo đầu ngành; bình duyệt kín; DOI hợp lệ. \\
+\hline
+\cite{meng2020splitting} & RecSys '20, tr.~681--686 & DBLP, Scopus & CORE2020 B; CORE2023 xếp A & Hội thảo đầu ngành; là bài tiền thân trực tiếp của [3]; DOI hợp lệ. \\
 \hline
 \end{tabularx}
 }
@@ -172,7 +186,7 @@ Nội dung của phần này. Chiến lược tìm kiếm và tiêu chí chọn 
 \centering
 \begin{tikzpicture}
 \draw[dashed, thick, gray, rounded corners] (0,0) rectangle (13.5,6.0);
-\node[align=center, gray, font=\small] at (6.75,3.0)
+\node[align=center, gray, font=\small, text width=12.4cm] at (6.75,3.0)
   {\textbf{[Chèn ảnh chụp màn hình minh chứng tra cứu xếp hạng và độ tin cậy của tài liệu]}\\[0.6em]
    \textit{(Cần tối thiểu 2--3 ảnh màn hình tra cứu từ các nguồn cơ sở dữ liệu chính thống):}\\[0.5em]
    \textbf{1. Minh chứng SCImago Journal Rank (SJR):} Tra cứu tại \texttt{scimagojr.com},\\
@@ -186,34 +200,46 @@ Nội dung của phần này. Chiến lược tìm kiếm và tiêu chí chọn 
 \label{fig:minh_chung_xep_hang}
 \end{figure}
 
-\subsection{Ma trận tổng hợp 5 bài báo}
+\subsection{Ma trận tổng hợp 10 bài báo}
 \label{subsec:ma_tran}
 
 \begin{huongdan}
-So sánh năm bài báo theo các tiêu chí: trích dẫn IEEE đầy đủ kèm phân hạng học thuật (SJR Q1/Q2 hoặc CORE A*/A), vấn đề nghiên cứu chính, phương pháp, dữ liệu và quy mô, chỉ số đánh giá, kết quả nổi bật, điểm mạnh, hạn chế (GAP), bối cảnh địa lý và mức độ liên quan.
+So sánh 10 bài báo theo các tiêu chí: trích dẫn IEEE đầy đủ kèm phân hạng học thuật (SJR Q1/Q2 hoặc CORE A*/A), vấn đề nghiên cứu chính, phương pháp, dữ liệu và quy mô, chỉ số đánh giá, kết quả nổi bật, điểm mạnh, hạn chế (GAP), bối cảnh địa lý và mức độ liên quan.
 \end{huongdan}
 
-Nội dung của phần này. Kết quả tổng hợp và so sánh các nghiên cứu liên quan được trình bày tại Bảng~\ref{tab:synthesis_matrix}. Hai dòng đầu minh họa cách trích dẫn thực tế bằng lệnh \texttt{\textbackslash cite} kết hợp thông tin phân hạng học thuật, giúp số thứ tự bài báo và Tài liệu tham khảo tự động khớp nhau; ba dòng còn lại là chỗ trống để học viên điền bài báo của đề tài mình.
+Nội dung của phần này. Bảng~\ref{tab:synthesis_matrix} gồm 11 dòng: 10 nghiên cứu liên quan và một tài liệu mô tả bộ dữ liệu MovieLens ở dòng [5]. Dòng [5] giữ nguyên để số trích dẫn không bị hẩy, nhưng không tính vào nhóm 10 bài. Cột đầu ghi số thứ tự trích dẫn do lệnh \texttt{\textbackslash cite} sinh ra, kèm xếp hạng học thuật của ấn phẩm. Nhờ vậy số thứ tự trong bảng và trong mục Tài liệu tham khảo luôn khớp nhau, kể cả khi thêm hoặc bớt bài.
 
 \begin{table}[htpb]
 \centering
-\caption{Ma trận tổng hợp các nghiên cứu liên quan}
+\caption{Ma trận tổng hợp 10 bài báo và tài liệu mô tả bộ dữ liệu}
 \label{tab:synthesis_matrix}
-\renewcommand{\arraystretch}{1.3}
-{\fontsize{10}{12}\selectfont
-\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.8cm}|X|X|X|X|X|}
+\renewcommand{\arraystretch}{1.25}
+{\fontsize{9}{11}\selectfont
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 \hline
 \textbf{Bài báo \& Xếp hạng} & \textbf{Vấn đề nghiên cứu} & \textbf{Phương pháp} & \textbf{Dữ liệu} & \textbf{Kết quả nổi bật} & \textbf{Hạn chế (GAP)} \\
 \hline
-\cite{vidu_tapchi}\newline \textbf{(SJR Q1)} & [Điền] & [Điền] & [Điền] & [Điền] & [Điền] \\
+\cite{ji2023leakage}\newline \textbf{(SJR Q1)} & Rò rỉ dữ liệu trong đánh giá offline & Phân loại bốn kiểu rò rỉ, chạy BPR, NeuMF, SASRec, LightGCN & MovieLens 25M, Yelp, Amazon & Đổi mốc thời gian trong chia để-lại-một làm NDCG@20 đổi từ $-5{,}4\%$ đến $+16{,}8\%$ & Thiếu bảng kiểm theo lịch sử từng người \\
 \hline
-\cite{vidu_hoinghi}\newline \textbf{(CORE A*)} & [Điền] & [Điền] & [Điền] & [Điền] & [Điền] \\
+\cite{daniil2024bias}\newline \textbf{(SJR Q1)} & Thiên lệch phổ biến phụ thuộc cách đánh giá & Chạy 11 thuật toán lọc cộng tác, chia nhóm người dùng & MovieLens 1M, LastFM, Book-Crossing & NeuMF đẩy phim ít phổ biến lên gấp khoảng 4 lần & Chưa báo chi phí chạy và mức đổi thứ hạng \\
 \hline
-[Bài báo 3]\newline \textbf{([Q1/Q2/A])} & [Điền] & [Điền] & [Điền] & [Điền] & [Điền] \\
+\cite{gusak2025split}\newline \textbf{(CORE A)} & Chọn chiến lược chia tập cho mô hình chuỗi & So 6 chiến lược chia trên 8 tập dữ liệu, 9 mục tiêu & 8 tập dữ liệu chuỗi & 77,3\% trường hợp dùng cách giữ phần cuối; Beauty tăng từ 0,022 lên 0,040 & Chỉ xét mô hình chuỗi; chưa đo thiên lệch và chi phí \\
 \hline
-[Bài báo 4]\newline \textbf{([Q1/Q2/A])} & [Điền] & [Điền] & [Điền] & [Điền] & [Điền] \\
+\cite{parajuli2026validity}\newline \textbf{(CORE A)} & Độ hiệu lực hội tụ giữa các thiết kế đánh giá & So đánh giá trên dữ liệu thưa với chuẩn tham chiếu dày & MovieLens 32M, KuaiRec & NMF tăng từ 0,0879 lên 0,1811, tức 2,06 lần & Chưa gắn nền tảng dữ liệu lớn; thiếu thiên lệch ở quy mô lớn \\
 \hline
-[Bài báo 5]\newline \textbf{([Q1/Q2/A])} & [Điền] & [Điền] & [Điền] & [Điền] & [Điền] \\
+\cite{harper2015movielens}\newline \textbf{(SJR Q1)} & Nguồn gốc và cách xây dựng bộ MovieLens & Mô tả lịch sử thu thập, cấu trúc trường và các phiên bản & MovieLens 100K đến 20M & Bộ dữ liệu ẩn danh, có giấy phép dùng cho nghiên cứu & Chỉ mô tả dữ liệu, không đánh giá cách chia tập \\
+\hline
+\cite{chen2023bias}\newline \textbf{(SJR Q1)} & Hệ thống hóa các loại thiên lệch và cách khử & Tổng quan tài liệu, phân loại theo nguồn gốc thiên lệch & Không có bộ dữ liệu riêng & Phân thành bốn nhóm: chọn mẫu, vị trí, phơi bày và phổ biến & Không có thực nghiệm trên các cách chia tập \\
+\hline
+\cite{klimashevskaia2024survey}\newline \textbf{(SJR Q1)} & Đo và giảm thiên lệch phổ biến & Tổng quan 54 bài, hệ thống hóa thước đo & Không có bộ dữ liệu riêng & Chuẩn hóa định nghĩa độ phủ danh mục, hệ số Gini, chênh lệch phơi bày & Chỉ tổng quan, không chạy thực nghiệm \\
+\hline
+\cite{meehan2025coldstart}\newline \textbf{(CORE A)} & Thiên lệch phổ biến lan sang mô hình phim mới & Cho mô hình phim mới học theo mô hình lọc cộng tác đã huấn luyện & Amazon Clothing, Amazon Electronics, Microlens & Mô hình phim mới kế thừa và làm nặng thêm thiên lệch phổ biến & Chưa xét ảnh hưởng của cách chia tập \\
+\hline
+\cite{shi2023relieving}\newline \textbf{(SJR Q1)} & Giảm thiên lệch phổ biến trong gợi ý tương tác & Học tăng cường có thưởng theo độ đa dạng và độ mới & MovieLens 20M, Netflix, KuaiRec; mô phỏng VirtualTaobao & Tăng tỷ lệ phơi bày phim đuôi dài có chất lượng & Cần môi trường mô phỏng, không dùng được cho đánh giá offline tĩnh \\
+\hline
+\cite{tamm2021quality}\newline \textbf{(CORE A)} & Cùng tên chỉ số nhưng cách tính khác nhau & So định nghĩa trong bài báo khoa học với cài đặt trong thư viện & MovieLens 20M & Chỉ độ chính xác được hiểu thống nhất; 47\% trường hợp không rõ định nghĩa & Chưa xét chỉ số thay đổi thế nào theo cách chia tập \\
+\hline
+\cite{meng2020splitting}\newline \textbf{(CORE A)} & Cách chia tập ảnh hưởng thứ hạng mô hình & So 3 chiến lược chia trên 7 mô hình hiện đại & Tafeng, Dunnhumby & Cách chia là biến gây nhiễu, làm đảo thứ hạng mô hình & Chưa đo chi phí chạy; dữ liệu chưa ở quy mô lớn \\
 \hline
 \end{tabularx}
 }
@@ -226,7 +252,13 @@ Nội dung của phần này. Kết quả tổng hợp và so sánh các nghiên
 Đây là mục quan trọng nhất của chương. Viết đoạn phân tích tổng hợp tối thiểu 200 từ, gồm: xu hướng chung mà các nghiên cứu đã đồng thuận (hai đến ba điểm); hạn chế còn tồn tại mà chưa nghiên cứu nào giải quyết; Research Gap cụ thể, đặc biệt trong bối cảnh Việt Nam hoặc đặc thù đề tài; và phần kết nối giải thích tại sao khoảng trống này đặt ra sự cần thiết cho nghiên cứu của bạn.
 \end{huongdan}
 
-Nội dung của phần này.
+Nội dung của phần này. Ba điểm dưới đây là những gì các nghiên cứu đã đồng thuận.
+
+Thứ nhất, cách chia tập nằm trong kết quả đo, không phải chi tiết ngoài lề [1, 3, 10]. Thứ hai, thiên lệch phổ biến là vấn đề đã được công nhận, có thước đo riêng như độ phủ danh mục và hệ số Gini [5, 6]. Thứ ba, cùng một tên chỉ số nhưng cài đặt khác nhau thì cho kết quả khác nhau, nên phải ghi rõ định nghĩa [9].
+
+Phần chưa ai làm cùng lúc gồm ba việc. Một là đo mức đảo thứ hạng mô hình khi chỉ đổi cách chia tập. Hai là đo mức thiên lệch phổ biến còn lại sau mỗi cách chia. Ba là đo chi phí chạy của từng cách chia. Bài [1] và [10] đo việc thứ nhất nhưng ở quy mô vừa. Bài [2] và [6] đo việc thứ hai nhưng không gắn với cách chia tập. Bài [3] so nhiều chiến lược chia nhưng chỉ trên mô hình chuỗi và không đo chi phí. Bài [4] kiểm tra độ hiệu lực hội tụ nhưng chưa gắn nền tảng dữ liệu lớn. Không bài nào trong 10 bài đo đồng thời cả ba việc trên cùng một quy trình xử lý dữ liệu lớn.
+
+Đề tài đặt khoảng trống ở đúng chỗ đó. Đề tài chạy ba cách chia tập, gồm chia ngẫu nhiên 80/20, chia theo thời gian toàn cục và để lại tương tác mới nhất của mỗi người, trên cùng bộ MovieLens 25M gồm 25.000.095 lượt chấm điểm của 162.541 người dùng. Mỗi cách chia đo một bộ chỉ số thống nhất, gồm NDCG@10, độ phủ danh mục, độ phủ đuôi dài và hệ số Gini, cho cả mô hình baseline phổ biến và mô hình ALS. Chi phí chạy ghi riêng theo từng lần chạy. Cách làm này không tạo thuật toán gợi ý mới mà tạo quy trình kiểm tra trước khi đọc điểm, nên phần đóng góp nằm ở khâu đo lường.
 
 \section{Tổng kết chương 2}
 \label{sec:tong_ket_c2}

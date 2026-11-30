@@ -1,0 +1,299 @@
+
+===== docs/Project/Main/Architecture.md =====
+470: | 02 | `02_TOIS2023_Reproducing_PopularityBias_EvaluationStrategies.pdf` | `10.1145/3637066`            | ACM TORS 2(1) Art.5                              |
+
+===== docs/Project/Main/Notes/02.md =====
+221: **Citation:** Daniil et al., ACM TORS 2(1), Article 5, 2024. DOI `10.1145/3637066`.
+
+===== docs/Project/Main/Notes/03.md =====
+694: - S5–S6: **C2** — W5H2 + ma trận 5 bài Q1/CORE A* (đúng format Tài liệu/Phương pháp/Kết quả/Hạn chế) + gap 3 phần
+747:    - Phải: **bảng độ uy tín** — SCImago (Q1) + CORE (A*/A/B) từng bài. Kết quả: 14/14 ≥ Q1 hoặc CORE B, **9 bài CORE A*/A**.
+
+===== docs/Project/Main/Notes/04.md =====
+30: 1. **Chụp ảnh Zotero** (≥5 bài, thẻ Q1/CORE) — thao tác UI, rẻ nhất
+73: 1. **Chụp ảnh Zotero** (≥5 bài, thẻ Q1/CORE) — thao tác UI, rẻ nhất
+
+===== docs/Project/Main/Presentation/Plans/00_Slide_Plan.md =====
+9: - 10 paper Q1/CORE A*/A dung trong de cuong (14 PDF trong docs/References/Papers/, 4 bai archived)
+116: > **Yêu cầu Think–Check–Submit** (ghi dưới bảng): mọi bài đều là **bản nhà xuất bản** (không arXiv — đã loại `10.48550/arxiv.2011.07931`), DOI resolve được, có footer bản quyền ACM/Springer trên PDF. Đóng góp: **10/10 bài ≥ Q1**, trong đó **9 bài CORE A*/A**, 1 bài Q1 chưa xếp CORE (UMAI 2024).
+125: | Abdollahpouri et al. — **TOIS 2023 (Q1)** `10.1145/3637066` | Tách 4 yếu tố: data/algorithm/user-group/eval-strategy | Eval strategy giải thích phần lớn mâu thuẫn bias | Chưa gắn với quy mô Big Data |
+126: | Gusak, …, Frolov — **RecSys '25 (CORE A*)** `10.1145/3705328.3748164` | SASRec+/BERT4Rec/GRU4Rec × 8 dataset, RePlay | Split strategy thay đổi thứ hạng sequential | Chỉ sequential RS; H100 GPU |
+127: | Parajuli et al. — RecSys '26 (CORE A*) `10.1145/3773078.3831818` | Convergent validity của các thiết kế offline | Sparse ranking ≠ dense judgment | Chưa đo coverage/bias kèm rank |
+128: | Meng et al. — RecSys '20 (CORE A*) `10.1145/3383313.3418479` | So sánh split strategies | Split là lựa chọn thiết kế | Tiền thân, quy mô vừa |
+157: > Ghi dưới sơ đồ: *đã chạy thật — MapReduce SUCCESS, G3 PASS 100%, 10/10 notebook gate PASS (04–12)*.
+199: 5 bài IEEE format, đúng `_manifest.json` (đã verify DOI + venue): [1] Wang TOIS 2022 · [2] Abdollahpouri TOIS 2023 · [3] Chen RecSys'25 · [4] RecSys'26 · [5] Harper & Konstan TIST 2015.
+224: | ≥ 5 bài báo, IEEE, Q1/Q2 hoặc CORE A*/A/B + ảnh chụp + SCImago/CORE | 6, 15 | ✅ |
+469: | 8 | Tài liệu — Nhóm A | 3 số lớn: 10 bài · 9 CORE A*/A · 0 arXiv + bảng 3 dòng theo venue | 20 |
+500: | **Daniil, TORS 2(1)** | ItemKNN, MostPopular, BPR, HPF, NeuMF, VAECF, SVD++ (11 thuật toán, Cornac) | 3 chiến lược chia × 4 cách chia nhóm user, đo %ΔGAP | NeuMF đẩy item cho nhóm Niche phổ biến gấp ~4 lần: **%ΔGAP = 399,1 và 399,6**. ItemKNN/MF cho **%ΔGAP âm** ở nhiều nhóm | L302, L518–522, L1223–1231 |
+
+===== docs/Project/Main/Presentation/Plans/Plan.md =====
+9: - 10 paper Q1/CORE A*/A dung trong de cuong (14 PDF trong docs/References/Papers/, 4 bai archived)
+116: > **Yêu cầu Think–Check–Submit** (ghi dưới bảng): mọi bài đều là **bản nhà xuất bản** (không arXiv — đã loại `10.48550/arxiv.2011.07931`), DOI resolve được, có footer bản quyền ACM/Springer trên PDF. Đóng góp: **10/10 bài ≥ Q1**, trong đó **9 bài CORE A*/A**, 1 bài Q1 chưa xếp CORE (UMAI 2024).
+125: | Abdollahpouri et al. — **TOIS 2023 (Q1)** `10.1145/3637066` | Tách 4 yếu tố: data/algorithm/user-group/eval-strategy | Eval strategy giải thích phần lớn mâu thuẫn bias | Chưa gắn với quy mô Big Data |
+126: | Gusak, …, Frolov — **RecSys '25 (CORE A*)** `10.1145/3705328.3748164` | SASRec+/BERT4Rec/GRU4Rec × 8 dataset, RePlay | Split strategy thay đổi thứ hạng sequential | Chỉ sequential RS; H100 GPU |
+127: | Parajuli et al. — RecSys '26 (CORE A*) `10.1145/3773078.3831818` | Convergent validity của các thiết kế offline | Sparse ranking ≠ dense judgment | Chưa đo coverage/bias kèm rank |
+128: | Meng et al. — RecSys '20 (CORE A*) `10.1145/3383313.3418479` | So sánh split strategies | Split là lựa chọn thiết kế | Tiền thân, quy mô vừa |
+157: > Ghi dưới sơ đồ: *đã chạy thật — MapReduce SUCCESS, G3 PASS 100%, 10/10 notebook gate PASS (04–12)*.
+199: 5 bài IEEE format, đúng `_manifest.json` (đã verify DOI + venue): [1] Wang TOIS 2022 · [2] Abdollahpouri TOIS 2023 · [3] Chen RecSys'25 · [4] RecSys'26 · [5] Harper & Konstan TIST 2015.
+224: | ≥ 5 bài báo, IEEE, Q1/Q2 hoặc CORE A*/A/B + ảnh chụp + SCImago/CORE | 6, 15 | ✅ |
+469: | 8 | Tài liệu — Nhóm A | 3 số lớn: 10 bài · 9 CORE A*/A · 0 arXiv + bảng 3 dòng theo venue | 20 |
+500: | **Daniil, TORS 2(1)** | ItemKNN, MostPopular, BPR, HPF, NeuMF, VAECF, SVD++ (11 thuật toán, Cornac) | 3 chiến lược chia × 4 cách chia nhóm user, đo %ΔGAP | NeuMF đẩy item cho nhóm Niche phổ biến gấp ~4 lần: **%ΔGAP = 399,1 và 399,6**. ItemKNN/MF cho **%ΔGAP âm** ở nhiều nhóm | L302, L518–522, L1223–1231 |
+
+===== docs/Project/Main/Presentation/Scripts/Script_ThuyetTrinh_15Slides.md =====
+59: **Nói:** "Tải 14 bài, giữ 10 bài Nhóm A để làm phần gap: 9 bài CORE A/A*, 1 bài Q1. Không có bài arXiv làm trích dẫn chính. Thêm 3 bài Nhóm B là bài gốc của mô hình, đã verify DOI ngày 24/11/2026 trên Crossref: Sarwar WWW 2001, Hu ICDM 2008, Kang–McAuley ICDM 2018. Tổng 13 bài. Random và MostPopular không có bài gốc riêng, em khai báo là sàn tầm thường."
+71: **Nói:** "Ji TOIS 41(3) cho SASRec NDCG@20 dao động −5,4% đến +16,8% khi đưa thêm dữ liệu tương lai; trên Yelp là −29,0% đến −0,6%. Daniil TORS 2(1) đo NeuMF đẩy item niche gấp khoảng 4 lần, %ΔGAP 399,1 và 399,6. Gusak RecSys '25 khảo sát 75 bài thì 77,3% dùng giữ lượt cuối; Beauty NDCG@10 đi từ 0,022 lên 0,040, tức +81,8%. Meng RecSys '20 đo NMF 0,0879 → 0,1811, gấp 2,06. Parajuli RecSys '26 cho Kendall τ chỉ 0,03–0,28, nhiều CI chứa 0. Đề tài đo được 5,5 lần trên ALS."
+95: **Nói:** "Bốn tầng. Tầng 1: CSV 25M sang Parquet, Spark đọc. Tầng 2: MapReduce Java đếm 323.737 khóa phổ biến; PySpark local[4] tạo 3 cách chia. Tầng 3: MongoDB lưu 42 trường cho mỗi lần audit. Tầng 4: R và Streamlit, Wilcoxon từng người. Bên trái sơ đồ là INPUT, bên phải là OUTPUT. MapReduce chạy SUCCESS, G3 đối chiếu đúng 100%, 10/10 gate PASS."
+
+===== docs/Project/Main/Presentation/Slides/figures/limitation/index.json =====
+37:     "doi": "10.1145/3637066",
+38:     "label": "[2] Daniil et al., TORS 2(1) — tr.8",
+
+===== docs/Project/Main/Presentation/Slides/PPNCKH_DeCuong_15slides.extracted.txt =====
+166: bài CORE A*/A
+170: ACM TOIS / TORS | Q1 · CORE A | 4
+171: ACM RecSys ('25, '26, '21, '20) | Q1 · CORE A* | 5
+175: 10/10 là bản nhà xuất bản.
+184: Quy trình tìm: DOI từ OpenAlex/Unpaywall → chỉ lấy bản nhà xuất bản → kiểm tra /Creator → tra SCImago/CORE → ghi manifest sha256. 10 bài, 9 bài CORE A*/A. Mã nguồn bài đối chuẩn: github.com/putatu/dataLeakageRec.
+198: [2] Daniil et al., TORS 2(1): chưa đo đổi thứ hạng/chi phí
+203: Bảng 5 bài lấy từ synthesis matrix 10 bài cuối; S13/S14 chỉ đối chiếu bảo vệ. 4 ảnh là câu hạn chế cắt từ bản nhà xuất bản, có trang nguồn trong phụ lục. Cột hạn chế là nền trực tiếp của Critical Gap: (i) đổi thứ hạng, (ii) popularity bias định lượng, (iii) chi phí trên pipeline Big Data. Ngoài ra đề tài bổ sung SLI theo lịch sử từng người: Ji có định nghĩa rò rỉ toàn cục nhưng chưa có SLI tương đối. Chi phí ở đây là runtime đã đo; bộ nhớ và so sánh CPU/GPU chưa đo, nên không overclaim. 07_Gap có bảng trích dẫn cũ (Wang/Abdollahpouri, TOIS 41(2), TIST 6(4)); slide dùng final list từ 03_Tai_lieu_tham_khao. Đóng góp theo 4 loại của bài giảng: bài toán một phần, phương pháp SLI/giao thức, miền ứng dụng không, lý giải một phần.
+285: MapReduce chạy xong 2026-11-04 (container đã gỡ, dựng lại được) · đối chiếu G3 đúng 100% · 10/10 bước kiểm tra đạt (04–12); 4 mô hình CPU, SASRec GPU riêng.
+402: [2] | S. Daniil et al., TORS 2(1), 2024 — Popularity Bias. DOI: 10.1145/3637066
+
+===== docs/Project/Main/Presentation/Slides/PPNCKH_DeCuong_15slides_Self-Adjustion.extracted.txt =====
+89: • 14/14 PDF là bản nhà xuất bản (verify /Creator: acmart · Springer · Elsevier)
+90: • 10/14 có DOI ACM DL; 9 bài CORE A*/A
+97: Quy trình: (1) thu thập qua DOI từ OpenAlex/Unpaywall; (2) chỉ lấy bản nhà xuất bản, không preprint arXiv; (3) verify /Creator bằng pypdf để chắc bản thật; (4) tra SCImago + CORE; (5) ghi manifest với sha256. Kết quả: 14 bài, tất cả ≥ Q1 hoặc CORE B, 9 bài A*/A. Hội đồng có thể yêu cầu xem ảnh chụp — đã chuẩn bị 14 thumbnail trang đầu trong phụ lục.
+103: Abdollahpouri et al. TOIS 2023 (Q1) | Tách 4 yếu tố: data/algorithm/group/eval | Eval strategy giải thích mâu thuẫn bias | Chưa gắn quy mô Big Data
+204: [2] | H. Abdollahpouri et al., "Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies," ACM Trans. Recomm. Syst., 2(1), Art. 5, 2023. DOI: 10.1145/3637066
+
+===== docs/Project/Main/Presentation/Slides/PPNCKH_DeCuong_20slides.extracted.txt =====
+161: CORE A*/A
+165: ACM TOIS / TORS | Q1 · CORE A | 4
+166: ACM RecSys ('20, '21, '25, '26) | Q1 · CORE A* | 5
+181: MostPopular | Sàn | Không có bài gốc riêng | [2] Daniil, TORS 2(1)
+193: Daniil, TORS 2(1) | Thử 11 thuật toán, chia nhóm người | NeuMF đẩy item niche gấp ~4 lần: %ΔGAP 399,1 / 399,6 | Chưa báo chi phí
+276: MapReduce xong 2026-11-04; container đã gỡ nhưng dựng lại được. 10/10 bước kiểm tra đạt; SASRec chạy GPU riêng.
+386: [A2] | Daniil, TORS 2(1), 2024 · 10.1145/3637066
+468: A2 | Daniil — Popularity Bias | ACM TORS 2(1), 2024 | 10.1145/3637066
+
+===== docs/Project/Main/Rules/Research Methods/consolidated_research_rules.md =====
+1142: hội thảo do Springer xuất bản Pattern Recognition | • Đặc thù CS: Nhiều hội thảo • Wiley Online Library: NXB | CORE A/B chọn LNCS làm kênh danh tiếng với nhiều chuyên san
+1334: • Thiếu kiểm chứng: Chỉ nêu ý | • Hạng nguồn công bố: Xuất bản tưởng sơ khai, thiếu số liệu thực | tại kỷ yếu CORE A*/A/B hoặc nghiệm
+1841: Scopus, CORE A* | • Phản biện: Bị nhận • Liêm chính: Báo | xét là né công trình cáo cả kết quả • Khắc phục: Dùng
+2372: • Đầu ra: Tensor đặc trưng dùng | • Chia tập: Train/Val/Test để huấn luyện | 70/15/15 hoặc 80/10/10
+
+===== docs/Project/Main/Rules/Research Methods/raw_02_Tong Quan Tai Lieu.txt =====
+221: CORE A/B chọn LNCS làm kênh danh tiếng với nhiều chuyên san
+426: tại kỷ yếu CORE A*/A/B hoặc nghiệm
+604: CORE A*/A/B hoặc hoặc dữ liệu doanh trước đó
+
+===== docs/Project/Main/Rules/Research Methods/raw_03_Phuong Phap Luan Thiet Ke NC.txt =====
+65: Scopus, CORE A*
+672: 70/15/15 hoặc 80/10/10
+
+===== docs/Project/Main/Rules/Research Methods/raw_04_Du_Lieu_Thuc_Nghiem_va_Danh_Gia.txt =====
+295:   * Là yêu cầu phổ biến ở các hội nghị CORE A*
+
+===== docs/Project/Main/Rules/Research Methods/research_rules_for_project.md =====
+68: 1. **Tổng quan tài liệu**: 14 bài báo Q1/CORE A, ma trận 5 cột, loại arXiv
+95: - [x] Tổng quan 14 tài liệu Q1/CORE A (loại arXiv)
+
+===== docs/Project/Main/Rules/Research Methods/rules_02_Tong Quan Tai Lieu.txt =====
+127: 63. hội thảo do Springer xuất bản Pattern Recognition | • Đặc thù CS: Nhiều hội thảo • Wiley Online Library: NXB | CORE A/B chọn LNCS làm kênh danh tiếng với nhiều chuyên san
+255: 127. • Thiếu kiểm chứng: Chỉ nêu ý | • Hạng nguồn công bố: Xuất bản tưởng sơ khai, thiếu số liệu thực | tại kỷ yếu CORE A*/A/B hoặc nghiệm
+
+===== docs/Project/Main/Rules/Research Methods/rules_03_Phuong Phap Luan Thiet Ke NC.txt =====
+59: 29. Scopus, CORE A* | • Phản biện: Bị nhận • Liêm chính: Báo | xét là né công trình cáo cả kết quả • Khắc phục: Dùng
+413: 206. • Đầu ra: Tensor đặc trưng dùng | • Chia tập: Train/Val/Test để huấn luyện | 70/15/15 hoặc 80/10/10
+
+===== docs/Project/Plans/Normal/Others/TEMP.md =====
+18: | 14 notebook `00`–`13` | `notebooks/jupyter/*.executed.ipynb`, 10/10 gate PASS, 15/15 metric fixture PASS | OK |
+304: | CLO3 — áp dụng kỹ thuật hiệu quả | Ch3+Ch4: 5 model × 3 split, 10/10 gate PASS, Wilcoxon, leakage audit, chi phí vận hành | `runs/*/outputs`, `comparison.json` |
+
+===== docs/Project/Plans/Research/00_README.md =====
+6: **Trạng thái (2026-11-26):** Dataset chốt (MovieLens ml-25m) · pipeline notebook 01→12 chạy xong, **10/10 gate PASS** · 5 model đã chạy FULL 162.541 user × 3 split · novelty có bằng chứng định lượng (RQ1 `best_model_reversals_found = 2`, RQ2 bias_ratio, RQ3 bảng chi phí) · tầng SOTA (SASRec+CE) đã reproduce 3 split trên GPU local (không tuning) — notebook 13 đã chạy 3 split trên GPU local RTX 4050 6 GB. **Bổ sung 2026-11-26:** SASRec+CE chạy lại sau sửa lỗi lệch mục tiêu 1 bước (`SeqData.batch`), run `20261126_122314_13_sasrec_ce_9ff61016`; compare `20261126_134605_09_compare_and_reversal_6b0b99be`; paired `20261126_134612_12_paired_stats_54c01e2b`. Bổ sung 2026-11-20: 06/08/10/11/13 rerun lấy `novelty10`/`diversity10`, 09 rerun lấy `friedman`; 15/15 fixture metrics PASS; Serendipity KHÔNG đo. Xem `../../Main/Metrics.md` §4.10b + §4.11 + §4.12. **Slide hiện hành:** `../../Main/Presentation/Slides/PPNCKH_DeCuong_20slides.pptx` — 20 trang chính + 4 phụ lục, số chất lượng trên slide lấy từ canonical `comparison.json` (đường E-fix), không phải `audit_report.json`. **TLTK:** 13 bài (10 Nhóm A + 3 Nhóm B ở §0C của `03_Tai_lieu_tham_khao.md`).
+114: | 10 | **Tài liệu tham khảo** | ✅ **14/14 PDF nhà xuất bản** | `docs/References/Papers/` + `_manifest.json` (doi, bytes, sha256, provenance) |
+129: | 13 | **Q/CORE của 14 bài** | ✅ | SCImago SJR 2025 — 12 bài Q1, 1 bài Q2, RecSys CORE A, SIGIR CORE A* (`03_Tai_lieu_tham_khao.md` §4) |
+
+===== docs/Project/Plans/Research/01_De_tai_va_Ke_hoach.md =====
+39: | **B2** | Thiên lệch phổ biến **không lộ ra** dưới split ngẫu nhiên; kết quả khác nhau giữa các miền khác nhau              | *Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies*, ACM TOIS 2023 — DOI `10.1145/3637066`                                                                        | Cùng 1 thuật toán, 2 chiến lược split → **kết luận đảo chiều** về popularity bias                                          |
+62: **Tổng: 200–250 từ.** Bằng chứng định lượng **đã có** từ pipeline notebook (10/10 gate PASS, 4 baseline × 3 split, run id trong `docs/Project/Main/Document_Indexing.md`), nguồn trích dẫn `[1]` = TOIS 2022, `[2]` = TOIS 2023, `[3]` = RecSys 2025.
+
+===== docs/Project/Plans/Research/03_Tai_lieu_tham_khao.md =====
+9: ## 0. Trạng thái file PDF — 14/14 có bản nhà xuất bản
+18: | 02 | `02_TOIS2023_Reproducing_PopularityBias_EvaluationStrategies.pdf` | ACM TORS 2(1), Art. 5, 39 pp               | ACM DL                                               |
+46: | [2] | 02 | Reproducing Popularity Bias: The Effect of Evaluation Strategies — Daniil et al. | TORS 2(1) | A | Thiên lệch |
+58: **Đếm lại:** 10 bài → **9 bài CORE A/A\*** ( [1][2][3][4][5][7][8][9][10] ), 1 bài Q1 không xếp CORE ([6]). Khớp với card "9 bài CORE A*/A" trên slide 6.
+67: | 14 | ESWA 2023 — Evaluation framework for RS in big data | Nhánh "Big Data" — ngoài trọng tâm PPNCKH. CORE B, và PDF chưa tải được. |
+89: > DOI: **`10.1145/3637066`** · Savvina Daniil và cộng sự
+166: [2] TORS 2024 (3637066) ──┼─→ Known: split ảnh hưởng kết quả; bias bị giấu dưới split ngẫu nhiên
+194: | **Loại bài** | **chỉ bài đã publish bởi ACM / IEEE / Springer / Elsevier** (tạp chí hoặc proceedings có DOI). **Loại toàn bộ preprint arXiv chưa qua bình duyệt** | 10/10 đạt          |
+196: | Truy cập            | open access hoặc qua thư viện                                                                                                                                              | ✅ 10/10 có PDF |
+
+===== docs/Project/Plans/Research/04_Ma_tran_tong_quan_5_cot.md =====
+18: | **S4** | *Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies* (ACM TORS 2(1) Art.5, 2024, `10.1145/3637066`) | Popularity bias tái tạo được hay không phụ thuộc chiến lược đánh giá | Thực nghiệm nhiều chiến lược split × nhiều dataset | Cùng thuật toán cho **kết luận đảo chiều** về popularity bias | **Không đo ảnh hưởng tới thứ hạng mô hình.** Không đo chi phí Big Data |
+70: | **Loại bài** | **chỉ bài đã publish bởi ACM / IEEE / Springer / Elsevier** — loại preprint arXiv chưa bình duyệt | 14/14 đạt |
+
+===== docs/Project/Plans/Research/05B_Ma_tran_tieu_chi_thiet_ke.md =====
+13: | 02 | TORS 2024 Reproducing Pop. Bias | ACM TORS 2(1) Art.5 | Có | Có fix seed khi split; **giá trị cần lấy từ code** | MovieLens-1M, LastFM, Book-Crossing | Không nêu |
+
+===== docs/Project/Plans/Research/05C_Baseline_3_tang_DSRM.md =====
+18: ## 2. Bằng chứng tái lập — trích từ chính các bài Q1/CORE A
+20: ### [3] RecSys'25 Time to Split (CORE A) — nguồn SOTA chuẩn nhất
+53: ### [12] RecSys'20 Data Splitting (CORE A) — nguồn kinh điển chuẩn nhất
+
+===== docs/Project/Plans/Research/07_Gap_3_phan_Known_CriticalGap_Proposed.md =====
+31: | `[2]` | Abdollahpouri, H. et al. (2023). Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies. *ACM TOIS* 42(1). | `10.1145/3637066` |
+
+===== docs/Project/Plans/Research/Implementation/00_README.md =====
+62: - Đã qua: hồ sơ 01-04 + full matrix 5 model × 3 split (10/10 gate PASS); SASRec+CE đã đo 3 split, run `20261126_122314_13_sasrec_ce_9ff61016` (sau sửa target; run cũ `20261118_144646_13_sasrec_ce_8225755a` giữ truy vết).
+
+===== docs/Project/Plans/Research/Implementation/01_Phase_Plan.md =====
+76: **Gate 3:** đã đạt — bảng chính 3 split × 5 model × 1 seed (42), 10/10 gate PASS. Không mở rộng seed; ma trận nhiều seed mâu thuẫn với giới hạn đã khai báo.
+
+===== docs/Project/Plans/Research/Others/TEMP.md =====
+47:    - [2] Abdollahpouri, TOIS 2023 — 10.1145/3637066
+80: > - Bước 5 ✅ — `scripts/generate_slides.py`: slide 7 (4 ảnh crop + caption trang/DOI + notes dẫn chứng), slide 10 (footer 10/10 gate PASS), slide 11 (baseline 4/5 ✓ + mục KIỂM ĐỊNH Wilcoxon), **slide 12 viết lại layout** (2 ảnh trên `fig_sli.png` + `fig_interaction.png`, table 8 dòng, footer chi phí RQ3 — sửa bug ảnh đè table có sẵn từ trước), slide 13 (bỏ EASE; G1 = SASRec+CE trên Colab), slide 14 (giới hạn + hướng mở rộng), slide 15 (notes thêm câu 6 về đảo chiều ngôi đầu + effect size). PPTX 15 slides; readback **cả text_frame lẫn table cells**: đủ 0,2679 / 0,1409 / 0,0461 / 893,0× / 156,6× / 461,0× / 2,8e-60 / 3,0e-03 / 0,153 / 499,7 / 286,7; EASE chỉ xuất hiện ở dạng phủ định; geometry slide 7 & 12 không chồng lấn.
+
+===== docs/References/Papers/02_TOIS2023_Reproducing_PopularityBias_EvaluationStrategies.txt =====
+26: https://doi.org/10.1145/3637066
+42: https://doi.org/10.1145/3637066
+56: 2019, Abdollahpouri et al. [3] published a paper called "The Unfairness of Popularity Bias in Rec-
+66: bias, and a new metric for popularity bias is proposed by Abdollahpouri et al. [3]. The effect of pop-
+78: — Abdollahpouri et al. [3] and Naghiaei et al. [27] found that only for certain algorithms
+90: — Abdollahpouri et al. [3] and Naghiaei et al. [27] found that popularity bias is larger for users
+93: groups, which was not the case for Abdollahpouri et al. [3].
+100: pers (Abdollahpouri et al. [3], Kowald et al. [26], Naghiaei et al. [27]). We are motivated by the
+110: Abdollahpouri et al. [3]. We recognize the challenges that stem from either lack of clarity around
+216: the results reported by Abdollahpouri et al. [3] and Naghiaei et al. [27]. This observation implies
+227: repository for the code developed by Abdollahpouri et al. [3]. Therefore, we describe the charac-
+250: literature. Abdollahpouri et al. [3] used MovieLens1M [19], Kowald et al. [26] used LastFM-1b
+289: Abdollahpouri et al. [3] do not explicitly mention whether they used the dataset intact or pro-
+303: Random. Other than these, the studies tested mostly different algorithms. Abdollahpouri et al.
+310: Abdollahpouri et al. [3]
+351: collaborative filtering algorithms, but partly deviated from the choices of Abdollahpouri et al. [3].
+364: recommendation). Abdollahpouri et al. [3] deem an item popular in profile if it is one of the 20%
+365: most frequently rated items in the entire dataset. This choice is important since Abdollahpouri
+369: Specifically, the user division in Abdollahpouri et al. [3] happens as follows:
+388: Abdollahpouri et al. [3]
+397: Note that, unlike Kowald et al. [26] and Naghiaei et al. [27], our description of the strategy used by Abdollahpouri et al.
+433: In our correspondence with Abdollahpouri et al. [3], they stated that they recommend items to
+450: multimodal recommender systems [30]. Abdollahpouri et al. [3] stated through our private
+453: — In their paper, Abdollahpouri et al. [3] state that they tuned all collaborative filtering algo-
+524: Abdollahpouri et al. [3]).
+559: have the label “popular” with a 20%-60%-20% scheme, in the same way as Abdollahpouri
+582: (3) TrainItems (Abdollahpouri et al. [3]):
+1861: on UserKNN differ significantly from Abdollahpouri et al. [3] and Naghiaei et al. [27], even when
+1863: tation; Abdollahpouri et al. [3] state that they tuned all the algorithms to reach similar precision
+3139: [1] Himan Abdollahpouri. 2019. Popularity bias in ranking and recommendation. In Proceedings of the 2019 AAAI/ACM
+3141: [2] Himan Abdollahpouri. 2020. Popularity Bias in Recommendation: A Multi-stakeholder Perspective. Ph.D. Dissertation.
+3147: [3] Himan Abdollahpouri, Masoud Mansoury, Robin Burke, and Bamshad Mobasher. 2019. The unfairness of popularity
+
+===== docs/References/Papers/03_RecSys2025_TimeToSplit.txt =====
+132: split (GTS) from classical top-K recommendation task (e.g. 80/10/10
+
+===== docs/References/Papers/05_TOIS2022_Bias_Debias_Survey.txt =====
+524: by Abdollahpouri et al. [3, 4]. They find most of recommended items are with high popularity.
+1516: lists. Abdollahpouri et al. [2] introduced LapDQ regularizer [181] tr (QT LDQ), whereQ denotes the
+1593: formation to reduce popularity bias [18]. Abdollahpouri gives a different strategy [1], which relies
+1716: example, Abdollahpouri et al. [2] focused on controlling popularity bias in learning-to-rank rec-
+2005: [1] Himan Abdollahpouri. 2019. Popularity bias in ranking and recommendation. In AIES. 529–530.
+2006: [2] Himan Abdollahpouri, Robin Burke, and Bamshad Mobasher. 2017. Controlling popularity bias in learning-to-rank
+2008: [3] Himan Abdollahpouri and Masoud Mansoury. 2020. Multi-sided exposure bias in recommendation. arXiv preprint
+2010: [4] Himan Abdollahpouri, Masoud Mansoury, Robin Burke, and Bamshad Mobasher. 2019. The unfairness of popularity
+2012: [5] Himan Abdollahpouri, Masoud Mansoury, Robin Burke, and Bamshad Mobasher. 2020. The connection between
+2258: [115] Masoud Mansoury, Himan Abdollahpouri, Mykola Pechenizkiy, Bamshad Mobasher, and Robin Burke. 2020. Feed-
+
+===== docs/References/Papers/06_UMAI2024_Survey_PopularityBias.txt =====
+135: In Abdollahpouri and Mansoury (2020), for example, popularity bias is described
+142: Abdollahpouri et al. (2017a), “collaborative ﬁltering recommenders typically empha-
+346: as described in Abdollahpouri and Mansoury (2020) or Chen et al. (2020). Moreover,
+495: issues in recommender systems (Abdollahpouri et al. 2020a). While our work overlaps
+623: (Abdollahpouri et al. 2020a), different forms of fairness are considered in the examined
+694: tail into a middle part and distant tail, see Abdollahpouri et al. (2019b), Borges and
+702: Yalcin (2021), Zhu et al. (2021a), Abdollahpouri et al. (2019b), Abdollahpouri
+703: et al. (2020b), Abdollahpouri et al. (2021), Neophytou et al. (2022), Zhu et al.
+717: Boratto et al. (2021), He et al. (2022), Abdollahpouri et al. (2017a), Zhu et al.
+729: Abdollahpouri et al. (2021), Cremonesi et al. (2014), Abdollahpouri and Burke
+730: (2019), Zhu et al. (2021b), Abdollahpouri et al. (2019a), Mansoury et al.
+787: Oh et al. (2011), Steck (2018), Abdollahpouri et al. (2020b). One important question
+791: fairness in recommender systems and its relationship to popularity bias (Abdollahpouri
+897: Abdollahpouri et al. (2017a), Zhu
+935: Abdollahpouri et al. (2021), Cre-
+936: monesi et al. (2014), Abdollahpouri
+938: Abdollahpouri et al. (2019a), Man-
+983: the inﬂuence of popularity (Abdollahpouri et al. 2017a; Kiswanto et al. 2018; Boratto
+1003: Abdollahpouri et al. (2017a) proposed to balance popularity and accuracy through a
+1291: example, the approach described by Abdollahpouri et al. (2021) is targeted towards
+1298: signiﬁcant way. In an earlier work, Abdollahpouri et al. (2019a) proposed an adapta-
+1301: longitudinal perspective in Abdollahpouri and Burke (2019).
+1438: be performed either randomly (Abdollahpouri et al. 2021; Elahi et al. 2021b; Yin et al.
+1510: as a suitable choice for the threshold (Adomavicius and Kwon 2011; Abdollahpouri
+1631: rithm (Abdollahpouri et al. 2021). The algorithm was deployed for several months
+1647: (Abdollahpouri et al. 2017b).
+1770: Abdollahpouri and Burke (2019)
+1776: Abdollahpouri et al. (2019a)
+1778: Abdollahpouri et al. (2020b)
+1855: Abdollahpouri et al. (2019a)
+1864: Abdollahpouri et al. (2020b)
+2049: Abdollahpouri, H., Burke, R.: Reducing popularity bias in recommendation over time. In: CoRR (2019).
+2051: Abdollahpouri, H., Mansoury, M.: Multi-sided exposure bias in recommendation. In: Proceedings of the
+2054: Abdollahpouri,H.,Burke,R.,Mobasher,B.:Controllingpopularitybiasinlearningtorankrecommendation.
+2056: Abdollahpouri, H., Burke, R., Mobasher, B.: Recommender systems as multistakeholder environments. In:
+2059: Abdollahpouri, H., Burke, R., Mobasher, B.: Managing popularity bias in recommender systems with
+2062: Abdollahpouri, H., Mansoury, M., Burke, R., Mobasher, B.: The unfairness of popularity bias in recommen-
+2064: Abdollahpouri, H., Adomavicius, G., Burke, R., Guy, I., Jannach, D., Kamishima, T., Krasnodebski, J.,
+2067: Abdollahpouri,H.,Mansoury,M.,Burke,R.,Mobasher,B.:Theconnectionbetweenpopularitybias,calibra-
+2070: Abdollahpouri, H., Mansoury, M., Burke, R., Mobasher, B., Malthouse, E.: User-centered evaluation of
+2362: Mansoury, M., Abdollahpouri, H., Pechenizkiy, M., Mobasher, B., Burke, R.: Fairmatch: a graph-based
+2365: Mansoury, M., Abdollahpouri, H., Pechenizkiy, M., Mobasher, B., Burke, R.: Feedback loop and bias
+2445: Seymen, S., Abdollahpouri, H., Malthouse, E.C.: A uniﬁed optimization toolbox for solving popularity
+
+===== docs/References/Papers/09_RecSys2025_InheritedPopularityBias_ColdStart.txt =====
+868: [1] Himan Abdollahpouri, Gediminas Adomavicius, Robin Burke, Ido Guy, Dietmar
+872: [2] Himan Abdollahpouri, Robin Burke, and Bamshad Mobasher. 2017. Controlling
+875: [3] Himan Abdollahpouri, Robin Burke, and Bamshad Mobasher. 2019. Managing
+877: [4] Himan Abdollahpouri, Masoud Mansoury, Robin Burke, and Bamshad Mobasher.
+880: [5] Himan Abdollahpouri, Masoud Mansoury, Robin Burke, Bamshad Mobasher,
+958: [27] Masoud Mansoury, Himan Abdollahpouri, Mykola Pechenizkiy, Bamshad
+963: [28] Masoud Mansoury, Himan Abdollahpouri, Mykola Pechenizkiy, Bamshad
+
+===== docs/References/Papers/10_TOIS2023_Relieving_PopularityBias_Interactive.txt =====
+140: Popularity bias is a common yet intrinsic phenomenon in RS. Abdollahpouri et al. [19] have empiri-
+211: suppliers. Abdollahpouri et al. [28] explore the impact of long-tail rating data on the over-
+2098: [6] Himan Abdollahpouri, Robin Burke, and Bamshad Mobasher. 2017. Controlling popularity bias in learning-to-rank
+2136: [19] Himan Abdollahpouri, Masoud Mansoury, Robin Burke, and Bamshad Mobasher. 2020. The connection between pop-
+2139: [20] Masoud Mansoury, Himan Abdollahpouri, Mykola Pechenizkiy, Bamshad Mobasher, and Robin Burke. 2020. Feedback
+2156: [27] Masoud Mansoury, Himan Abdollahpouri, Mykola Pechenizkiy, Bamshad Mobasher, and Robin Burke. 2021. A graph-
+2159: [28] Himan Abdollahpouri, Robin Burke, and Bamshad Mobasher. 2019. Managing popularity bias in recommender sys-
+
+===== docs/References/Papers/_manifest.json =====
+12:     "doi": "10.1145/3637066",
+18:     "provenance": "ACM DL, TORS 2(1) Art.5, 39 pp"
+
+===== docs/References/Papers/Code/UnfairnessOfPopularityBias/README.md =====
+5: Welcome to Unfairness of Popularity Bias! In this repository, we are working on reproducing three studies on the topic of unfairness of popularity bias, namely Abdollahpouri et al., [2019](https://arxiv.org/abs/1907.13286), Kowald et al., [2019](https://link.springer.com/chapter/10.1007/978-3-030-45442-5_5), and Naghiaei et al., [2022](https://arxiv.org/abs/2202.13446). At the same time, we are experimenting with various aspects of the recommendation and evaluation process that vary across the three studies, specifically:
+
+===== docs/References/Papers/Exploration/02_Popularity_Bias.md =====
+3: **Citation:** Daniil et al., ACM TORS 2(1), Article 5, 2024. DOI `10.1145/3637066`.
+
+===== scripts/10_fetch_papers.py =====
+27:     ("10.1145/3637066", "02_TOIS2023_Reproducing_PopularityBias_EvaluationStrategies.pdf",
+48:     "10.1145/3637066": "https://ir.cwi.nl/pub/33989/33989.pdf",
+
+===== scripts/16_fetch_publisher_versions.py =====
+28:     ("10.1145/3637066", "02_TOIS2023_Reproducing_PopularityBias_EvaluationStrategies.pdf"),
+
+===== scripts/generate_limitation_crops.py =====
+47:         "doi": "10.1145/3637066",
+48:         "label": "[2] Daniil et al., TORS 2(1) — tr.8",
+
+===== scripts/generate_slides.py =====
+772: add_stat_card(s, 4.70, 1.42, 3.90, 0.92, "9", "CORE A*/A", TEAL, TEAL_PALE,
+778:     ["ACM TOIS / TORS", "Q1 · CORE A", "4"],
+779:     ["ACM RecSys ('20, '21, '25, '26)", "Q1 · CORE A*", "5"],
+805:     ["MostPopular", "Sàn", "Không có bài gốc riêng", "[2] Daniil, TORS 2(1)"],
+834:     ["Daniil, TORS 2(1)", "Thử 11 thuật toán, chia nhóm người",
+968:            "10/10 bước kiểm tra đạt; SASRec chạy GPU riêng.",
+1147:     ("[A2]", "Daniil, TORS 2(1), 2024 · 10.1145/3637066"),
+1288:     ["A2", "Daniil — Popularity Bias", "ACM TORS 2(1), 2024", "10.1145/3637066"],

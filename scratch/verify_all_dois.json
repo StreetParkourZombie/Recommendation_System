@@ -1,0 +1,801 @@
+[
+  {
+    "num": "01",
+    "doi": "10.1145/3569930",
+    "crossref": {
+      "title": "A Critical Study on Data Leakage in Recommender System Offline Evaluation",
+      "authors": [
+        "Yitong Ji",
+        "Aixin Sun",
+        "Jie Zhang",
+        "Chenliang Li"
+      ],
+      "container": "ACM Transactions on Information Systems",
+      "volume": "41",
+      "issue": "3",
+      "page": "1-27",
+      "article": null,
+      "published": 2023,
+      "publisher": "Association for Computing Machinery (ACM)"
+    },
+    "openalex": {
+      "title": "A Critical Study on Data Leakage in Recommender System Offline Evaluation",
+      "year": 2023,
+      "date": "2023-02-07",
+      "type": "article",
+      "source": "ACM Transactions on Information Systems",
+      "issn_l": "1046-8188",
+      "is_core": true,
+      "listed_in": [
+        "abdc-c",
+        "anvur-class-a",
+        "anvur-scientific",
+        "ccf-a",
+        "cwts-core",
+        "dongbi-a",
+        "jufo-3",
+        "norway-2",
+        "poland-140",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host": "Association for Computing Machinery",
+      "biblio": {
+        "volume": "41",
+        "issue": "3",
+        "first_page": "1",
+        "last_page": "27"
+      }
+    },
+    "s2": {
+      "paperId": "9e2bec61fc5110ae08c158c0c55f61aafd143068",
+      "externalIds": {
+        "DBLP": "journals/tois/JiS0L23",
+        "ArXiv": "2010.11060",
+        "DOI": "10.1145/3569930",
+        "CorpusId": 245769956
+      },
+      "url": "https://www.semanticscholar.org/paper/9e2bec61fc5110ae08c158c0c55f61aafd143068",
+      "title": "A Critical Study on Data Leakage in Recommender System Offline Evaluation",
+      "venue": "ACM Trans. Inf. Syst.",
+      "year": 2020,
+      "publicationTypes": [
+        "JournalArticle"
+      ],
+      "journal": {
+        "name": "ACM Transactions on Information Systems",
+        "pages": "1 - 27",
+        "volume": "41"
+      },
+      "authors": [
+        {
+          "authorId": "1720868912",
+          "name": "Yi-Tong Ji"
+        },
+        {
+          "authorId": "1735962",
+          "name": "Aixin Sun"
+        },
+        {
+          "authorId": "36611093",
+          "name": "Jie Zhang"
+        },
+        {
+          "authorId": "2829009",
+          "name": "Chenliang Li"
+        }
+      ]
+    }
+  },
+  {
+    "num": "02",
+    "doi": "10.1145/3637066",
+    "crossref": {
+      "title": "Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies",
+      "authors": [
+        "Savvina Daniil",
+        "Mirjam Cuper",
+        "Cynthia C. S. Liem",
+        "Jacco van Ossenbruggen",
+        "Laura Hollink"
+      ],
+      "container": "ACM Transactions on Recommender Systems",
+      "volume": "2",
+      "issue": "1",
+      "page": "1-39",
+      "article": null,
+      "published": 2024,
+      "publisher": "Association for Computing Machinery (ACM)"
+    },
+    "openalex": {
+      "title": "Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies",
+      "year": 2024,
+      "date": "2024-03-07",
+      "type": "article",
+      "source": "ACM Transactions on Recommender Systems",
+      "issn_l": "2770-6699",
+      "is_core": true,
+      "listed_in": [
+        "ccf-c",
+        "cwts-core",
+        "jufo-1",
+        "norway-1"
+      ],
+      "host": "Association for Computing Machinery",
+      "biblio": {
+        "volume": "2",
+        "issue": "1",
+        "first_page": "1",
+        "last_page": "39"
+      }
+    },
+    "s2": {
+      "paperId": "4ed50bbef28e5b7391573f8bec43d430dd6baa92",
+      "externalIds": {
+        "DBLP": "journals/tors/DaniilCLOH24",
+        "DOI": "10.1145/3637066",
+        "CorpusId": 266177672
+      },
+      "url": "https://www.semanticscholar.org/paper/4ed50bbef28e5b7391573f8bec43d430dd6baa92",
+      "title": "Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies",
+      "venue": "Trans. Recomm. Syst.",
+      "year": 2023,
+      "publicationTypes": [
+        "JournalArticle"
+      ],
+      "journal": {
+        "name": "ACM Transactions on Recommender Systems",
+        "pages": "1 - 39",
+        "volume": "2"
+      },
+      "authors": [
+        {
+          "authorId": "2179337706",
+          "name": "S. Daniil"
+        },
+        {
+          "authorId": "2126081069",
+          "name": "Mirjam Cuper"
+        },
+        {
+          "authorId": "1968667",
+          "name": "Cynthia C. S. Liem"
+        },
+        {
+          "authorId": "2483814905",
+          "name": "J. van Ossenbruggen"
+        },
+        {
+          "authorId": "1749071",
+          "name": "L. Hollink"
+        }
+      ]
+    }
+  },
+  {
+    "num": "03",
+    "doi": "10.1145/3705328.3748164",
+    "crossref": {
+      "title": "Time to Split: Exploring Data Splitting Strategies for Offline Evaluation of Sequential Recommenders",
+      "authors": [
+        "Danil Gusak",
+        "Anna Volodkevich",
+        "Anton Klenitskiy",
+        "Alexey Vasilev",
+        "Evgeny Frolov"
+      ],
+      "container": "Proceedings of the Nineteenth ACM Conference on Recommender Systems",
+      "volume": null,
+      "issue": null,
+      "page": "874-883",
+      "article": null,
+      "published": 2025,
+      "publisher": "ACM"
+    },
+    "openalex": {
+      "title": "Time to Split: Exploring Data Splitting Strategies for Offline Evaluation of Sequential Recommenders",
+      "year": 2025,
+      "date": "2025-09-07",
+      "type": "conference-paper",
+      "source": "ACM Conference on Recommender Systems (RecSys)",
+      "issn_l": null,
+      "is_core": false,
+      "listed_in": [],
+      "host": "Association for Computing Machinery",
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": "874",
+        "last_page": "883"
+      }
+    },
+    "s2": {
+      "paperId": "6d5c24297d7421053e665e55ea600183ff8faff4",
+      "externalIds": {
+        "DBLP": "conf/recsys/GusakVKVF25",
+        "ArXiv": "2507.16289",
+        "DOI": "10.1145/3705328.3748164",
+        "CorpusId": 280165946
+      },
+      "url": "https://www.semanticscholar.org/paper/6d5c24297d7421053e665e55ea600183ff8faff4",
+      "title": "Time to Split: Exploring Data Splitting Strategies for Offline Evaluation of Sequential Recommenders",
+      "venue": "ACM Conference on Recommender Systems",
+      "year": 2025,
+      "publicationTypes": [
+        "JournalArticle",
+        "Book"
+      ],
+      "journal": {
+        "name": "Proceedings of the Nineteenth ACM Conference on Recommender Systems"
+      },
+      "authors": [
+        {
+          "authorId": "2142924651",
+          "name": "D. Gusak"
+        },
+        {
+          "authorId": "2284217822",
+          "name": "A. Volodkevich"
+        },
+        {
+          "authorId": "2240533116",
+          "name": "Anton Klenitskiy"
+        },
+        {
+          "authorId": "2372231586",
+          "name": "A. Vasilev"
+        },
+        {
+          "authorId": "2325144850",
+          "name": "Evgeny Frolov"
+        }
+      ]
+    }
+  },
+  {
+    "num": "04",
+    "doi": "10.1145/3773078.3831818",
+    "crossref": {
+      "title": "On the Convergent Validity of Offline Evaluation Designs for Recommender Systems",
+      "authors": [
+        "Sushobhan Parajuli",
+        "Samira Vaez Barenji",
+        "Michael D. Ekstrand"
+      ],
+      "container": "Proceedings of the 20th ACM Conference on Recommender Systems",
+      "volume": null,
+      "issue": null,
+      "page": "410-418",
+      "article": null,
+      "published": 2026,
+      "publisher": "ACM"
+    },
+    "openalex": {
+      "title": "On the Convergent Validity of Offline Evaluation Designs for Recommender Systems",
+      "year": 2026,
+      "date": "2026-09-27",
+      "type": "conference-paper",
+      "source": "ACM Conference on Recommender Systems (RecSys)",
+      "issn_l": null,
+      "is_core": false,
+      "listed_in": [],
+      "host": "Association for Computing Machinery",
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": "410",
+        "last_page": "418"
+      }
+    },
+    "s2": {
+      "paperId": "a2d15aff802debf244bb1b1e622c578927f00d37",
+      "externalIds": {
+        "DBLP": "journals/corr/abs-2607-25097",
+        "ArXiv": "2607.25097",
+        "DOI": "10.1145/3773078.3831818",
+        "CorpusId": 290635108
+      },
+      "url": "https://www.semanticscholar.org/paper/a2d15aff802debf244bb1b1e622c578927f00d37",
+      "title": "On the Convergent Validity of Offline Evaluation Designs for Recommender Systems",
+      "venue": "Proceedings of the 20th ACM Conference on Recommender Systems",
+      "year": 2026,
+      "publicationTypes": [
+        "Book",
+        "JournalArticle",
+        "Conference"
+      ],
+      "journal": {
+        "name": "Proceedings of the 20th ACM Conference on Recommender Systems"
+      },
+      "authors": [
+        {
+          "authorId": "2377375741",
+          "name": "S. Parajuli"
+        },
+        {
+          "authorId": "2208974251",
+          "name": "Samira Vaez Barenji"
+        },
+        {
+          "authorId": "2386667",
+          "name": "Michael D. Ekstrand"
+        }
+      ]
+    }
+  },
+  {
+    "num": "05",
+    "doi": "10.1145/3564284",
+    "crossref": {
+      "title": "Bias and Debias in Recommender System: A Survey and Future Directions",
+      "authors": [
+        "Jiawei Chen",
+        "Hande Dong",
+        "Xiang Wang",
+        "Fuli Feng",
+        "Meng Wang",
+        "Xiangnan He"
+      ],
+      "container": "ACM Transactions on Information Systems",
+      "volume": "41",
+      "issue": "3",
+      "page": "1-39",
+      "article": null,
+      "published": 2023,
+      "publisher": "Association for Computing Machinery (ACM)"
+    },
+    "openalex": {
+      "title": "Bias and Debias in Recommender System: A Survey and Future Directions",
+      "year": 2023,
+      "date": "2023-02-07",
+      "type": "article",
+      "source": "ACM Transactions on Information Systems",
+      "issn_l": "1046-8188",
+      "is_core": true,
+      "listed_in": [
+        "abdc-c",
+        "anvur-class-a",
+        "anvur-scientific",
+        "ccf-a",
+        "cwts-core",
+        "dongbi-a",
+        "jufo-3",
+        "norway-2",
+        "poland-140",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host": "Association for Computing Machinery",
+      "biblio": {
+        "volume": "41",
+        "issue": "3",
+        "first_page": "1",
+        "last_page": "39"
+      }
+    },
+    "s2": {
+      "paperId": "9779f919685adee936835eff46914d3d69d9ccb9",
+      "externalIds": {
+        "MAG": "3092103025",
+        "DBLP": "journals/corr/abs-2010-03240",
+        "ArXiv": "2010.03240",
+        "DOI": "10.1145/3564284",
+        "CorpusId": 222177417
+      },
+      "url": "https://www.semanticscholar.org/paper/9779f919685adee936835eff46914d3d69d9ccb9",
+      "title": "Bias and Debias in Recommender System: A Survey and Future Directions",
+      "venue": "ACM Trans. Inf. Syst.",
+      "year": 2020,
+      "publicationTypes": [
+        "JournalArticle",
+        "Review"
+      ],
+      "journal": {
+        "name": "ACM Transactions on Information Systems",
+        "pages": "1 - 39",
+        "volume": "41"
+      },
+      "authors": [
+        {
+          "authorId": "1452347263",
+          "name": "Jiawei Chen"
+        },
+        {
+          "authorId": "1753659544",
+          "name": "Hande Dong"
+        },
+        {
+          "authorId": "2144796537",
+          "name": "Xiang Wang"
+        },
+        {
+          "authorId": "2163400298",
+          "name": "Fu-Li Feng"
+        },
+        {
+          "authorId": "2146059323",
+          "name": "Meng Wang"
+        },
+        {
+          "authorId": "7792071",
+          "name": "Xiang-Nan He"
+        }
+      ]
+    }
+  },
+  {
+    "num": "06",
+    "doi": "10.1007/s11257-024-09406-0",
+    "crossref": {
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    "openalex": {
+      "title": "A survey on popularity bias in recommender systems",
+      "year": 2024,
+      "date": "2024-07-01",
+      "type": "article",
+      "source": "User Modeling and User-Adapted Interaction",
+      "issn_l": "0924-1868",
+      "is_core": true,
+      "listed_in": [
+        "anvur-class-a",
+        "anvur-scientific",
+        "ccf-b",
+        "cwts-core",
+        "dongbi-b",
+        "jufo-3",
+        "norway-2",
+        "poland-200",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host": "Springer Science+Business Media",
+      "biblio": {
+        "volume": "34",
+        "issue": "5",
+        "first_page": "1777",
+        "last_page": "1834"
+      }
+    },
+    "s2": {
+      "paperId": "69b611011062ed729c6f375db86666220baa3390",
+      "externalIds": {
+        "DBLP": "journals/corr/abs-2308-01118",
+        "ArXiv": "2308.01118",
+        "DOI": "10.1007/s11257-024-09406-0",
+        "CorpusId": 260378994
+      },
+      "url": "https://www.semanticscholar.org/paper/69b611011062ed729c6f375db86666220baa3390",
+      "title": "A survey on popularity bias in recommender systems",
+      "venue": "User modeling and user-adapted interaction",
+      "year": 2023,
+      "publicationTypes": [
+        "JournalArticle",
+        "Review"
+      ],
+      "journal": {
+        "name": "User Modeling and User-Adapted Interaction",
+        "pages": "1777 - 1834",
+        "volume": "34"
+      },
+      "authors": [
+        {
+          "authorId": "2174073383",
+          "name": "Anastasiia Klimashevskaia"
+        },
+        {
+          "authorId": "1705282",
+          "name": "D. Jannach"
+        },
+        {
+          "authorId": "38515754",
+          "name": "M. Elahi"
+        },
+        {
+          "authorId": "1752070",
+          "name": "Christoph Trattner"
+        }
+      ]
+    }
+  },
+  {
+    "num": "07",
+    "doi": "10.1145/3705328.3748035",
+    "crossref": {
+      "title": "On Inherited Popularity Bias in Cold-Start Item Recommendation",
+      "authors": [
+        "Gregor Meehan",
+        "Johan Pauwels"
+      ],
+      "container": "Proceedings of the Nineteenth ACM Conference on Recommender Systems",
+      "volume": null,
+      "issue": null,
+      "page": "649-654",
+      "article": null,
+      "published": 2025,
+      "publisher": "ACM"
+    },
+    "openalex": {
+      "title": "On Inherited Popularity Bias in Cold-Start Item Recommendation",
+      "year": 2025,
+      "date": "2025-09-07",
+      "type": "conference-paper",
+      "source": "ACM Conference on Recommender Systems (RecSys)",
+      "issn_l": null,
+      "is_core": false,
+      "listed_in": [],
+      "host": "Association for Computing Machinery",
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": "649",
+        "last_page": "654"
+      }
+    },
+    "s2": {
+      "paperId": "ee274e6ccdfa15eb122a57c6fb4e8944b2c164da",
+      "externalIds": {
+        "ArXiv": "2510.11402",
+        "DBLP": "conf/recsys/MeehanP25",
+        "DOI": "10.1145/3705328.3748035",
+        "CorpusId": 281210243
+      },
+      "url": "https://www.semanticscholar.org/paper/ee274e6ccdfa15eb122a57c6fb4e8944b2c164da",
+      "title": "On Inherited Popularity Bias in Cold-Start Item Recommendation",
+      "venue": "ACM Conference on Recommender Systems",
+      "year": 2025,
+      "publicationTypes": [
+        "JournalArticle",
+        "Book"
+      ],
+      "journal": {
+        "name": "Proceedings of the Nineteenth ACM Conference on Recommender Systems"
+      },
+      "authors": [
+        {
+          "authorId": "2349881405",
+          "name": "Gregor Meehan"
+        },
+        {
+          "authorId": "2349843193",
+          "name": "Johan Pauwels"
+        }
+      ]
+    }
+  },
+  {
+    "num": "08",
+    "doi": "10.1145/3618107",
+    "crossref": {
+      "title": "Relieving Popularity Bias in Interactive Recommendation: A Diversity-Novelty-Aware Reinforcement Learning Approach",
+      "authors": [
+        "Xiaoyu Shi",
+        "Quanliang Liu",
+        "Hong Xie",
+        "Di Wu",
+        "Bo Peng",
+        "MingSheng Shang",
+        "Defu Lian"
+      ],
+      "container": "ACM Transactions on Information Systems",
+      "volume": "42",
+      "issue": "2",
+      "page": "1-30",
+      "article": null,
+      "published": 2023,
+      "publisher": "Association for Computing Machinery (ACM)"
+    },
+    "openalex": {
+      "title": "Relieving Popularity Bias in Interactive Recommendation: A Diversity-Novelty-Aware Reinforcement Learning Approach",
+      "year": 2023,
+      "date": "2023-11-08",
+      "type": "article",
+      "source": "ACM Transactions on Information Systems",
+      "issn_l": "1046-8188",
+      "is_core": true,
+      "listed_in": [
+        "abdc-c",
+        "anvur-class-a",
+        "anvur-scientific",
+        "ccf-a",
+        "cwts-core",
+        "dongbi-a",
+        "jufo-3",
+        "norway-2",
+        "poland-140",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host": "Association for Computing Machinery",
+      "biblio": {
+        "volume": "42",
+        "issue": "2",
+        "first_page": "1",
+        "last_page": "30"
+      }
+    },
+    "s2": {
+      "paperId": "7765d323a0b9a7f00707494c0130ee233d30f98a",
+      "externalIds": {
+        "DBLP": "journals/tois/ShiLXWPSL24",
+        "DOI": "10.1145/3618107",
+        "CorpusId": 261431452
+      },
+      "url": "https://www.semanticscholar.org/paper/7765d323a0b9a7f00707494c0130ee233d30f98a",
+      "title": "Relieving Popularity Bias in Interactive Recommendation: A Diversity-Novelty-Aware Reinforcement Learning Approach",
+      "venue": "ACM Trans. Inf. Syst.",
+      "year": 2023,
+      "publicationTypes": [
+        "JournalArticle"
+      ],
+      "journal": {
+        "name": "ACM Transactions on Information Systems",
+        "pages": "1 - 30",
+        "volume": "42"
+      },
+      "authors": [
+        {
+          "authorId": "2119202927",
+          "name": "Xiao-Yu Shi"
+        },
+        {
+          "authorId": "2145293411",
+          "name": "Quanliang Liu"
+        },
+        {
+          "authorId": "145497649",
+          "name": "Hong Xie"
+        },
+        {
+          "authorId": "2118290705",
+          "name": "Di Wu"
+        },
+        {
+          "authorId": "2164418554",
+          "name": "Boxin Peng"
+        },
+        {
+          "authorId": "2057174591",
+          "name": "Ming-Sheng Shang"
+        },
+        {
+          "authorId": "1862782",
+          "name": "De-Fu Lian"
+        }
+      ]
+    }
+  },
+  {
+    "num": "09",
+    "doi": "10.1145/3460231.3478848",
+    "crossref": {
+      "title": "Quality Metrics in Recommender Systems: Do We Calculate Metrics Consistently?",
+      "authors": [
+        "Yan-Martin Tamm",
+        "Rinchin Damdinov",
+        "Alexey Vasilev"
+      ],
+      "container": "Fifteenth ACM Conference on Recommender Systems",
+      "volume": null,
+      "issue": null,
+      "page": "708-713",
+      "article": null,
+      "published": 2021,
+      "publisher": "ACM"
+    },
+    "openalex": {
+      "title": "Quality Metrics in Recommender Systems: Do We Calculate Metrics Consistently?",
+      "year": 2021,
+      "date": "2021-09-13",
+      "type": "conference-paper",
+      "source": "ACM Conference on Recommender Systems (RecSys)",
+      "issn_l": null,
+      "is_core": false,
+      "listed_in": [],
+      "host": "Association for Computing Machinery",
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": "708",
+        "last_page": "713"
+      }
+    },
+    "s2": {
+      "paperId": "9018164c654e9147e36868d11da426124f3c6b7b",
+      "externalIds": {
+        "ArXiv": "2206.12858",
+        "DBLP": "conf/recsys/TammDV21",
+        "DOI": "10.1145/3460231.3478848",
+        "CorpusId": 237495036
+      },
+      "url": "https://www.semanticscholar.org/paper/9018164c654e9147e36868d11da426124f3c6b7b",
+      "title": "Quality Metrics in Recommender Systems: Do We Calculate Metrics Consistently?",
+      "venue": "ACM Conference on Recommender Systems",
+      "year": 2021,
+      "publicationTypes": [
+        "JournalArticle",
+        "Book"
+      ],
+      "journal": {
+        "name": "Proceedings of the 15th ACM Conference on Recommender Systems"
+      },
+      "authors": [
+        {
+          "authorId": "2126516985",
+          "name": "Yan-Martin Tamm"
+        },
+        {
+          "authorId": "2126516922",
+          "name": "Rinchin Damdinov"
+        },
+        {
+          "authorId": "2138953778",
+          "name": "Alexey Vasilev"
+        }
+      ]
+    }
+  },
+  {
+    "num": "10",
+    "doi": "10.1145/3383313.3418479",
+    "crossref": {
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    "openalex": {
+      "title": "Exploring Data Splitting Strategies for the Evaluation of Recommendation Models",
+      "year": 2020,
+      "date": "2020-09-22",
+      "type": "conference-paper",
+      "source": "ACM Conference on Recommender Systems (RecSys)",
+      "issn_l": null,
+      "is_core": false,
+      "listed_in": [],
+      "host": "Association for Computing Machinery",
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": "681",
+        "last_page": "686"
+      }
+    },
+    "s2": {
+      "paperId": "6a48062434a33f93c20a9e28f288de6c4c51908e",
+      "externalIds": {
+        "DBLP": "conf/recsys/MengMMO20",
+        "ArXiv": "2007.13237",
+        "MAG": "3088694469",
+        "DOI": "10.1145/3383313.3418479",
+        "CorpusId": 220793548
+      },
+      "url": "https://www.semanticscholar.org/paper/6a48062434a33f93c20a9e28f288de6c4c51908e",
+      "title": "Exploring Data Splitting Strategies for the Evaluation of Recommendation Models",
+      "venue": "ACM Conference on Recommender Systems",
+      "year": 2020,
+      "publicationTypes": [
+        "JournalArticle",
+        "Book"
+      ],
+      "journal": {
+        "name": "Proceedings of the 14th ACM Conference on Recommender Systems"
+      },
+      "authors": [
+        {
+          "authorId": "3451645",
+          "name": "Zai-Qiao Meng"
+        },
+        {
+          "authorId": "1740893",
+          "name": "Richard Mccreadie"
+        },
+        {
+          "authorId": "145434248",
+          "name": "C. Macdonald"
+        },
+        {
+          "authorId": "1698205",
+          "name": "I. Ounis"
+        }
+      ]
+    }
+  }
+]

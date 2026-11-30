@@ -1,0 +1,176 @@
+﻿SLIDES 12
+
+===== SLIDE 1 =====
+[S1.2] HUFLIT • MÔN PHƯƠNG PHÁP NGHIÊN CỨU KHOA HỌC • LỚP IT252STRM_10_2026
+[S1.3] Personalizing Corporate Training Pathways using Adaptive RAG and LLMs
+[S1.4] Cá nhân hóa lộ trình đào tạo doanh nghiệp dựa trên RAG thích ứng và Mô hình ngôn ngữ lớn
+[S1.5] HV: Nguyễn Mai Duy Phát (MIT26207)  •  GVHD: TS. Trần Minh Thái  •  TP.HCM, 12/2026
+[NOTES S1] "Kính chào TS. Trần Minh Thái và các bạn học viên lớp IT252STRM_10_2026. Em là Nguyễn Mai Duy Phát, mã số học viên MIT26207. Hôm nay em xin phép trình bày báo cáo tiểu luận cuối kỳ môn Phương pháp Nghiên cứu Khoa học với đề tài: 'Cá nhân hóa lộ trình đào tạo doanh nghiệp dựa trên RAG thích ứng và Mô hình ngôn ngữ lớn'."
+
+===== SLIDE 2 =====
+[S2.5] TỔNG QUAN BÁO CÁO TIỂU LUẬN
+[S2.6] Bố cục trọng tâm và tỷ trọng đánh giá
+[S2.7] CHƯƠNG 1
+[S2.8] 20%
+[S2.9] Cơ sở lý thuyết
+[S2.10] DIKW, tư duy diễn dịch & vòng lặp.
+[S2.11] CHƯƠNG 2
+[S2.12] 30%
+[S2.13] Bài toán & Tài liệu
+[S2.14] Khung W5H2 & 5 bài báo Q1.
+[S2.15] CHƯƠNG 3
+[S2.16] 45%
+[S2.17] Đề cương chi tiết
+[S2.18] FINER, Adaptive RAG & kế hoạch 4 tuần.
+[S2.19] KẾT LUẬN
+[S2.20] 5%
+[S2.21] Tự đánh giá
+[S2.22] Khả thi, hạn chế & hướng mở rộng.
+[NOTES S2] "Bài báo cáo của em được tổ chức bám sát cấu trúc chuẩn gồm 4 phần chính: Chương 1 chiếm 20% tập trung vào nền tảng lý thuyết DIKW và phương pháp luận; Chương 2 chiếm 30% đi sâu phân tích bài toán doanh nghiệp theo W5H2 và tổng hợp 5 bài báo Q1; Chương 3 chiếm tỷ trọng lớn nhất 45% xây dựng đề cương nghiên cứu chi tiết; và phần Kết luận 5% để tự đánh giá tính khả thi cũng như giới hạn của đề tài."
+
+===== SLIDE 3 =====
+[S3.4] CHƯƠNG 1 • QUY TRÌNH & ĐẠO ĐỨC NGHIÊN CỨU
+[S3.5] Định hướng phương pháp luận nghiên cứu
+[S3.6] 01
+[S3.7] Quy trình 7 bước
+[S3.8] Ánh xạ chặt chẽ vào kế hoạch 4 tuần.
+[S3.9] 02
+[S3.10] Mô hình vòng lặp
+[S3.11] Tinh chỉnh liên tục chunking & prompt RAG.
+[S3.12] 03
+[S3.13] Đạo đức & Liêm chính
+[S3.14] Suy luận cục bộ, ẩn danh hóa, chuẩn IEEE.
+[NOTES S3] "Về mặt phương pháp luận ở Chương 1, em vận dụng quy trình nghiên cứu khoa học 7 bước ánh xạ trực tiếp vào khung thời gian 4 tuần thực hiện. Do đặc thù của hệ thống RAG đòi hỏi phải tinh chỉnh liên tục tham số chia đoạn (chunking), trọng số tìm kiếm và câu lệnh (prompt), em lựa chọn Mô hình vòng lặp (Iterative) thay vì mô hình tuần tự. Đồng thời, toàn bộ quá trình tuân thủ nghiêm ngặt đạo đức khoa học: mã nguồn và nhật ký sự cố được ẩn danh hóa hoàn toàn, chạy suy luận cục bộ để bảo mật, và trích dẫn thống nhất theo chuẩn IEEE."
+
+===== SLIDE 4 =====
+[S4.6] CHƯƠNG 1 • HỆ THỐNG TRI THỨC KHOA HỌC
+[S4.7] Vận dụng mô hình DIKW vào đề tài
+[S4.8] Phương pháp tư duy áp dụng
+[S4.9] Dữ liệu (Data)
+[S4.10] Mã nguồn thô, PDF quy trình & log sự cố.
+[S4.11] Thông tin (Information)
+[S4.12] Nút cú pháp AST & đoạn mục quy trình.
+[S4.13] Tri thức (Knowledge)
+[S4.14] Giải đáp dẫn nguồn nối nghiệp vụ với mã.
+[S4.15] Lý thuyết (Wisdom / Theory)
+[S4.16] Nguyên tắc truy xuất thích ứng đa nguồn.
+[S4.17] Diễn dịch (Chủ đạo): Suy giả thuyết từ lý thuyết RAG.
+[S4.18] Quy nạp: Tổng hợp quy luật qua nhiều lượt thử.
+[S4.19] Suy đoán: Truy vết nguyên nhân lỗi từ log rời rạc.
+[NOTES S4] "Đề tài của em đóng vai trò chuyển hóa tri thức theo mô hình DIKW: từ Dữ liệu thô gồm mã nguồn 5 ngôn ngữ, file PDF quy trình và log sự cố; hệ thống bóc tách thành Thông tin có cấu trúc qua cây cú pháp AST; từ đó sinh ra Tri thức là các câu trả lời có dẫn nguồn nối trực tiếp quy tắc nghiệp vụ với hàm mã nguồn cụ thể; và hướng tới mức Lý thuyết là nguyên tắc truy xuất thích ứng. Về tư duy khoa học, em lấy Diễn dịch làm chủ đạo để kiểm chứng giả thuyết từ lý thuyết RAG, kết hợp Quy nạp khi đo lường thực nghiệm và Suy đoán khi truy vết nguyên nhân lỗi."
+
+===== SLIDE 5 =====
+[S5.5] CHƯƠNG 2 • THỰC TRẠNG VĂN PHÒNG KHOA CNTT
+[S5.6] Phân tích bài toán thực tiễn theo W5H2
+[S5.7] Phát biểu vấn đề: Tiếp nhận mất 120–160h, sự cố mất 4–6h; LLM phổ thông thiếu ngữ cảnh & ngại rò rỉ → Cần RAG đa nguồn cục bộ.
+[S5.8] WHAT & WHO
+[S5.9] 30 nhân sự tự đọc PDF & lần mã thủ công.
+[S5.10] WHERE & WHEN
+[S5.11] Kho mã 5 ngôn ngữ; 10–15 lượt chuyển giao/năm.
+[S5.12] WHY & HOW MUCH
+[S5.13] Lệch đồng bộ PDF–Code; tốn 2.400 USD/lượt.
+[NOTES S5] "Đi vào thực tiễn tại một Văn phòng khoa CNTT quy mô khoảng 30 nhân sự phát triển phần mềm đa nền tảng (Swift, JavaScript, Python, Kotlin, C++). Qua khung phân tích W5H2, mỗi năm đơn vị có khoảng 10–15 lượt luân chuyển nhân sự hoặc tiếp nhận dự án kế thừa. Do tài liệu quy trình PDF tĩnh bị lệch pha với mã nguồn thực tế, mỗi nhân sự mới mất từ 120 đến 160 giờ để làm quen dự án và 4 đến 6 giờ để truy vết một sự cố, gây tốn kém khoảng 2.400 USD mỗi lượt chuyển giao. Các chatbot LLM phổ thông hiện nay vừa thiếu ngữ cảnh kho mã nội bộ, vừa tiềm ẩn rủi ro rò rỉ dữ liệu — đây chính là động lực để em đề xuất hệ thống Adaptive Corporate Learning RAG chạy cục bộ."
+
+===== SLIDE 6 =====
+[S6.7] CHƯƠNG 2 • CÔNG CỤ & QUY TRÌNH SÀNG LỌC
+[S6.8] Quản lý tài liệu và đánh giá độ tin cậy
+[S6.9] Mendeley Reference
+[S6.10] Lưu 5 bài báo (2025–2026), xuất trích dẫn IEEE.
+[S6.11] Chuẩn Q1 SCImago
+[S6.12] 100% bài báo từ IEEE & Springer xếp hạng Q1.
+[S6.13] Think–Check–Submit
+[S6.14] Sàng lọc Scopus/WoS, loại tạp chí săn mồi.
+[NOTES S6] "Để xây dựng nền tảng học thuật vững chắc, em sử dụng Mendeley Reference Manager để lưu trữ, gắn thẻ phân loại và xuất trích dẫn IEEE tự động. Em đã sàng lọc 5 công trình tiêu biểu giai đoạn 2025–2026 từ các cơ sở dữ liệu uy tín như IEEE Xplore và SpringerLink. Tất cả 5 bài báo đều được kiểm chứng qua công cụ SCImago và đạt xếp hạng Q1, đồng thời vượt qua bộ tiêu chí an toàn xuất bản Think–Check–Submit."
+
+===== SLIDE 7 =====
+[TABLE S7.4]
+Nghiên cứu | Phương pháp | Kết quả | Hạn chế
+Neumann (2025) | MoodleBot RAG | Chính xác 88% | Dùng LLM thương mại
+Wahidur (2025) | LQ-RAG đệ quy | Hit Rate +13% | Chỉ lĩnh vực pháp lý
+Pursnani (2026) | HydroSuite-AI | Đạt 95% (23,1s) | Chưa cá nhân hóa
+Gargioni & Kassenkhan | Hybrid & PRISMA | An toàn & xu hướng | Thiếu bối cảnh DN nhỏ
+[S7.5] CHƯƠNG 2 • TỔNG QUAN TÀI LIỆU LIÊN QUAN
+[S7.6] Ma trận tổng hợp và khoảng trống nghiên cứu
+[S7.7] Từ thực tiễn doanh nghiệp
+[S7.8] Chưa liên kết AST mã nguồn với PDF quy trình.
+[S7.9] Từ khảo sát tài liệu
+[S7.10] Thiếu RAG thích ứng chạy cục bộ chi phí thấp.
+[NOTES S7] "Tổng hợp 5 bài báo liên quan như MoodleBot, LQ-RAG hay HydroSuite-AI cho thấy RAG giúp giảm ảo giác rõ rệt, nhưng vẫn tồn tại sự đánh đổi giữa độ chính xác và độ trễ, đồng thời phụ thuộc vào các mô hình thương mại đắt đỏ như GPT-4 hay o3-mini. Kết hợp giữa thực tiễn doanh nghiệp và tổng quan tài liệu, em xác định Khoảng trống nghiên cứu (Research Gap): hiện chưa có cơ chế RAG thích ứng đa nguồn, kết hợp bóc tách cây cú pháp AST của mã nguồn với tài liệu quy trình PDF, vận hành cục bộ trong giới hạn chi phí thấp cho các đội CNTT quy mô nhỏ tại Việt Nam."
+
+===== SLIDE 8 =====
+[S8.5] CHƯƠNG 3 • XÁC LẬP ĐỀ CƯƠNG NGHIÊN CỨU
+[S8.6] Mục tiêu nghiên cứu và kiểm tra FINER
+[S8.7] Mục tiêu & Câu hỏi (GO / SO / RQ)
+[S8.8] GO: Giảm ≥ 60% thời gian tiếp nhận dự án.
+[S8.9] SO1: Pipeline bóc tách AST mã & quy trình PDF.
+[S8.10] SO2: Truy xuất lai & phân loại độ phức tạp câu hỏi.
+[S8.11] SO3: Faithfulness +15%, độ trễ −25% vs Self-RAG.
+[S8.12] F — Feasible (Khả thi)
+[S8.13] Ollama ≤ 100 USD/tháng, Cloud 90 USD/năm, 4 tuần.
+[S8.14] I · N — Interesting & Novel (Thú vị & Mới)
+[S8.15] Lấp khoảng trống AST + PDF cục bộ cho đội IT nhỏ.
+[S8.16] E · R — Ethical & Relevant (Đạo đức & Thiết thực)
+[S8.17] Ẩn danh dữ liệu nội bộ; giải quyết bài toán 120–160h.
+[NOTES S8] "Từ khoảng trống đó, mục tiêu tổng quát (GO) của đề tài là giảm ít nhất 60% thời gian tiếp nhận dự án, cụ thể hóa qua 3 mục tiêu SO: xây dựng pipeline AST + PDF, phát triển bộ phân loại độ phức tạp câu hỏi để chọn chiến lược truy xuất lai, và đạt Faithfulness tăng ≥ 15% trong khi độ trễ giảm ≥ 25% so với Self-RAG. Kiểm tra theo khung FINER, đề tài hoàn toàn khả thi về ngân sách (khoảng 100 USD/tháng cho máy chủ cục bộ và 90 USD/năm lưu trữ Cloud), có tính mới rõ nét và đảm bảo an toàn dữ liệu nội bộ."
+
+===== SLIDE 9 =====
+[S9.8] CHƯƠNG 3 • PHƯƠNG PHÁP NGHIÊN CỨU & CÔNG NGHỆ
+[S9.9] Quy trình thực hiện và chỉ số đánh giá
+[S9.10] 1
+[S9.11] Thu thập
+[S9.12] Code 5 ngôn ngữ & PDF
+[S9.13] 2
+[S9.14] Tiền xử lý
+[S9.15] Tree-sitter AST & Embed
+[S9.16] 3
+[S9.17] Xây dựng
+[S9.18] BM25 + Qwen 2.5 Coder
+[S9.19] 4
+[S9.20] Đánh giá
+[S9.21] So sánh 3 Baseline
+[S9.22] 5
+[S9.23] Triển khai
+[S9.24] Thử nghiệm thực tế IT
+[S9.25] Chỉ số định lượng
+[S9.26] Hit Rate@K, MRR, Faithfulness, Hallucination & Độ trễ.
+[S9.27] Đối chiếu 3 Baseline
+[S9.28] Naive RAG, Self-RAG và Adaptive-RAG / CRAG.
+[NOTES S9] "Thiết kế thực nghiệm của em gồm 5 bước khép kín: từ thu thập kho mã 5 ngôn ngữ và PDF; tiền xử lý bằng Tree-sitter để tách hàm/lớp theo nút AST và tạo vector nhúng với nomic-embed-text; xây dựng giải pháp truy xuất lai (BM25 + Semantic) kết hợp suy luận cục bộ qua Ollama (Qwen 2.5 Coder); cho đến đánh giá định lượng qua các độ đo Hit Rate@K, MRR, Faithfulness, Hallucination Rate và độ trễ. Hệ thống sẽ được đối chiếu trực tiếp với 3 baseline trên cùng bộ dữ liệu là Naive RAG, Self-RAG và Adaptive-RAG/CRAG."
+
+===== SLIDE 10 =====
+[S10.8] CHƯƠNG 3 • KẾ HOẠCH 4 TUẦN & TÁC ĐỘNG KINH DOANH
+[S10.9] Hiệu quả dự kiến và quản lý rủi ro
+[S10.10] Giá trị ứng dụng & ROI
+[S10.11] Tiếp nhận còn 40–60h, sự cố <1,5h; ROI 1.016–1.574%.
+[S10.12] Quản trị 5 rủi ro chính
+[S10.13] Dùng bản 7B nếu thiếu VRAM; bắt buộc trích dẫn nguồn.
+[S10.14] GĐ 1 (T1: N1–2)
+[S10.15] Khảo sát & NDA
+[S10.16] GĐ 2 (T1: N3–7)
+[S10.17] Bóc tách AST/PDF
+[S10.18] GĐ 3 (Tuần 2)
+[S10.19] Dựng RAG & Baseline
+[S10.20] GĐ 4 (Tuần 3–4)
+[S10.21] Thử nghiệm & Đo
+[S10.22] GĐ 5 (Tuần 4)
+[S10.23] Báo cáo & Bảo vệ
+[NOTES S10] "Về tác động kỳ vọng, hệ thống giúp rút ngắn thời gian tiếp nhận từ 120–160 giờ xuống còn 40–60 giờ, thời gian xử lý sự cố xuống dưới 1,5 giờ, tiết kiệm 14.400–21.600 USD/năm với mức ROI ước tính từ 1.016% đến 1.574%. Kế hoạch thực hiện được chia làm 5 giai đoạn gói gọn trong 4 tuần. Em cũng đã chuẩn bị sẵn phương án ứng phó cho 5 rủi ro chính, điển hình như chuyển sang mô hình 7B lượng tử hóa nếu phần cứng hạn chế VRAM, hoặc bắt buộc trích dẫn nguồn gốc để kiểm soát ảo giác."
+
+===== SLIDE 11 =====
+[S11.9] KẾT LUẬN • TỰ ĐÁNH GIÁ & ĐỊNH HƯỚNG
+[S11.10] Tự đánh giá tính khả thi và giới hạn đề tài
+[S11.11] Dữ liệu nghiên cứu
+[S11.12] Sẵn sàng cao; cấp phép & ẩn danh hóa nội bộ.
+[S11.13] Nguồn lực & Thời gian
+[S11.14] Ngân sách 1.290 USD/năm; 4 tuần bám sát mốc.
+[S11.15] Năng lực kỹ thuật
+[S11.16] Làm chủ Tree-sitter AST, Ollama & bộ đo RAG.
+[S11.17] Giới hạn & Mở rộng
+[S11.18] Quy mô 30 nhân sự; mở rộng Wiki & đánh giá dài hạn.
+[NOTES S11] "Tự đánh giá khách quan trước khi triển khai: nguồn dữ liệu nội bộ đã sẵn sàng ở mức trung bình – cao nhưng cần làm kỹ khâu ẩn danh hóa; quỹ thời gian 4 tuần khá chặt nên cần bám sát từng mốc nghiệm thu. Đề cương hiện tại có 3 giới hạn chính: phạm vi khảo sát mới dừng ở một văn phòng 30 nhân sự, các chỉ số kỳ vọng cần được kiểm chứng qua thực nghiệm sắp tới, và thời gian đo lường còn ngắn hạn. Trong tương lai, hệ thống có thể mở rộng sang dữ liệu Wiki, Ticket và đánh giá dài hạn trên nhiều đội nhóm."
+
+===== SLIDE 12 =====
+[S12.2] TRAO ĐỔI VÀ THẢO LUẬN
+[S12.3] Q & A
+[S12.4] Xin cảm ơn TS. Trần Minh Thái và các bạn đã lắng nghe phần trình bày đề cương!
+[NOTES S12] "Trên đây là toàn bộ nội dung báo cáo đề cương tiểu luận của em. Em xin chân thành cảm ơn TS. Trần Minh Thái và các bạn đã chú ý lắng nghe. Em rất mong nhận được những ý kiến đóng góp quý báu từ thầy để hoàn thiện đề tài hơn nữa ạ!"

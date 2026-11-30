@@ -1,0 +1,1384 @@
+TITLE: Kiểm tra độ uy tín bài báo
+CURRENT_NODE: ab6b8e6e-c53d-4703-8c95-5ee3ddaa498e
+MESSAGES: 14
+
+
+===== 1 | user | text | recipient=all | ts=1795670640.734 =====
+hãy kiểm tra độ uy tín của các bài báo giúp tôi qua CORE portal/SCImago/Scopus/Think-Check-Submit/..., với mỗi bài ghi rõ CORE/RANK và URL tra cứu:
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+10.1145/3569930
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+10.1145/3637066
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+10.1145/3705328.3748164
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+10.1145/3773078.3831818
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+10.1145/3564284
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+10.1007/s11257-024-09406-0
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+10.1145/3705328.3748035
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+10.1145/3618107
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+10.1145/3460231.3478848
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+10.1145/3383313.3418479
+
+===== 2 | assistant | code | recipient=api_tool.read_resource | ts=1795670644.513798 =====
+{"uri":"skills://plugins/plugin-management/plugin-management/skill.md","start_line":1}
+
+===== 3 | assistant | text | recipient=all | ts=1795670665.084395 =====
+# Đánh giá độ uy tín của 10 bài báo khoa học
+
+Tôi sẽ đánh giá theo các tiêu chí:
+
+1. **CORE/ICORE Portal:** Xếp hạng hội nghị A*, A, B, C. Đây là tiêu chí quan trọng đối với các bài thuộc lĩnh vực Computer Science.
+2. **SCImago (SJR):** Xếp hạng tạp chí Q1, Q2, Q3, Q4.
+3. **Scopus:** Kiểm tra tạp chí hoặc kỷ yếu có được lập chỉ mục hay không.
+4. **Think. Check. Submit.:** Đánh giá tính minh bạch của nhà xuất bản, quy trình phản biện và thông tin xuất bản.
+5. **DOI/ACM/Springer:** Xác minh tên bài, nơi xuất bản và thông tin thư mục.
+
+**Lưu ý quan trọng:** CORE rank thuộc về *hội nghị*, không phải từng bài báo. Tương tự, Q1/Q2 là xếp hạng của *tạp chí*, không phải thứ hạng riêng của bài báo.
+
+## 1. Bảng tổng hợp kết quả
+
+<text color="secondary" size="xs">Kết quả đối chiếu các hồ sơ xuất bản và bảng xếp hạng có thể xác minh. Q1/Q2 bên dưới là SJR, không phải JCR.</text>
+
+| DOI | Nơi xuất bản | CORE / RANK |
+|---|---|---|
+| 10.1145/3569930 | ACM TOIS (2023) | Không áp dụng / Q1 |
+| 10.1145/3637066 | ACM TORS (2024) | Không áp dụng / Chưa xác minh Q |
+| 10.1145/3705328.3748164 | ACM RecSys 2025 | A |
+| 10.1145/3773078.3831818 | ACM RecSys 2026 | A |
+| 10.1145/3564284 | ACM TOIS (2023) | Không áp dụng / Q1 |
+| 10.1007/s11257-024-09406-0 | User Modeling and User-Adapted Interaction (2024) | Không áp dụng / Q1 |
+| 10.1145/3705328.3748035 | ACM RecSys 2025 | A |
+| 10.1145/3618107 | ACM TOIS (2024) | Không áp dụng / Q1 |
+| 10.1145/3460231.3478848 | ACM RecSys 2021 | A |
+| 10.1145/3383313.3418479 | ACM RecSys 2020 | B (CORE2020) |
+
+Nguồn xếp hạng RecSys: <Link ref="turn568489search4" title="CORE Portal – RecSys"/>. Portal hiện ghi nhận RecSys đạt A trong CORE2023 và ICORE2026; CORE2020 ghi nhận B. <Cite refs={["turn568489search4","turn877387search1"]}/>
+
+---
+
+
+
+===== 4 | assistant | text | recipient=all | ts=1795670665.126346 =====
+# Đánh giá độ uy tín của 10 bài báo khoa học
+
+Tôi sẽ đánh giá theo các tiêu chí:
+
+1. **CORE/ICORE Portal:** Xếp hạng hội nghị A*, A, B, C. Đây là tiêu chí quan trọng đối với các bài thuộc lĩnh vực Computer Science.
+2. **SCImago (SJR):** Xếp hạng tạp chí Q1, Q2, Q3, Q4.
+3. **Scopus:** Kiểm tra tạp chí hoặc kỷ yếu có được lập chỉ mục hay không.
+4. **Think. Check. Submit.:** Đánh giá tính minh bạch của nhà xuất bản, quy trình phản biện và thông tin xuất bản.
+5. **DOI/ACM/Springer:** Xác minh tên bài, nơi xuất bản và thông tin thư mục.
+
+**Lưu ý quan trọng:** CORE rank thuộc về *hội nghị*, không phải từng bài báo. Tương tự, Q1/Q2 là xếp hạng của *tạp chí*, không phải thứ hạng riêng của bài báo.
+
+## 1. Bảng tổng hợp kết quả
+
+<text color="secondary" size="xs">Kết quả đối chiếu các hồ sơ xuất bản và bảng xếp hạng có thể xác minh. Q1/Q2 bên dưới là SJR, không phải JCR.</text>
+
+| DOI | Nơi xuất bản | CORE / RANK |
+|---|---|---|
+| 10.1145/3569930 | ACM TOIS (2023) | Không áp dụng / Q1 |
+| 10.1145/3637066 | ACM TORS (2024) | Không áp dụng / Chưa xác minh Q |
+| 10.1145/3705328.3748164 | ACM RecSys 2025 | A |
+| 10.1145/3773078.3831818 | ACM RecSys 2026 | A |
+| 10.1145/3564284 | ACM TOIS (2023) | Không áp dụng / Q1 |
+| 10.1007/s11257-024-09406-0 | User Modeling and User-Adapted Interaction (2024) | Không áp dụng / Q1 |
+| 10.1145/3705328.3748035 | ACM RecSys 2025 | A |
+| 10.1145/3618107 | ACM TOIS (2024) | Không áp dụng / Q1 |
+| 10.1145/3460231.3478848 | ACM RecSys 2021 | A |
+| 10.1145/3383313.3418479 | ACM RecSys 2020 | B (CORE2020) |
+
+Nguồn xếp hạng RecSys: <Link ref="turn568489search4" title="CORE Portal – RecSys"/>. Portal hiện ghi nhận RecSys đạt A trong CORE2023 và ICORE2026; CORE2020 ghi nhận B. <Cite refs={["turn568489search4","turn877387search1"]}/>
+
+---
+
+## 2. Phân tích từng bài báo
+
+### Bài 1 — DOI: 10.1145/3569930
+
+<badge color="success">Uy tín cao</badge> <badge color="info">SCImago Q1</badge>
+
+- **Tên:** A Critical Study on Data Leakage in Recommender System Offline Evaluation.
+- **Tác giả:** Yitong Ji, Aixin Sun, Jie Zhang, Chenliang Li.
+- **Năm:** 2023.
+- **Tạp chí:** <Entity value="ACM Transactions on Information Systems (TOIS)" category="other" disambig="Academic journal in information systems and computer science"/>.
+- **Nhà xuất bản:** ACM.
+- **CORE:** Không áp dụng (bài tạp chí).
+- **SCImago:** Q1.
+- **Scopus:** Tạp chí thuộc hệ thống lập chỉ mục Scopus.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3569930)
+- [SCImago – ACM TOIS](https://www.scimagojr.com/journalsearch.php?q=1046-8188&tip=iss)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3569930)
+
+Đây là một bài báo rất đáng chú ý đối với đề tài nghiên cứu của bạn. Bài phân tích hiện tượng data leakage trong offline evaluation, đặc biệt là việc sử dụng leave-one-out split khiến dữ liệu tương lai có thể xuất hiện trong tập huấn luyện.
+
+Bài được xuất bản trên TOIS, một tạp chí uy tín của ACM. Hồ sơ xếp hạng SJR của TOIS xác nhận Q1 trong năm 2024. <Cite refs={["turn568489search0","turn568489search5"]}/>
+
+### Bài 2 — DOI: 10.1145/3637066
+
+<badge color="success">Uy tín nhà xuất bản cao</badge> <badge color="warning">Chưa xác minh được Q</badge>
+
+- **Tên:** Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies.
+- **Tác giả:** Savvina Daniil và cộng sự.
+- **Năm:** 2024.
+- **Tạp chí:** <Entity value="ACM Transactions on Recommender Systems" category="other" disambig="Academic journal on recommender systems"/>.
+- **Nhà xuất bản:** ACM.
+- **CORE:** Không áp dụng (bài tạp chí).
+- **SCImago:** Chưa xác minh được quartile chính thức.
+- **Scopus:** Cần kiểm tra trạng thái nguồn tạp chí theo ISSN và năm lập chỉ mục.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3637066)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3637066)
+- [Scopus Sources](https://www.scopus.com/sources)
+
+Bài nghiên cứu tái hiện các thí nghiệm về popularity bias trong hệ thống gợi ý, đồng thời phân tích ảnh hưởng của chiến lược chia dữ liệu và phương pháp đánh giá.
+
+Đây là một bài có liên quan trực tiếp đến đề tài của bạn. Tuy nhiên, không nên tự gán Q1 hoặc Q2 cho ACM Transactions on Recommender Systems khi chưa xác minh được hồ sơ SJR tương ứng. <Cite refs={["turn568489search1"]}/>
+
+### Bài 3 — DOI: 10.1145/3705328.3748164
+
+<badge color="success">Uy tín cao</badge> <badge color="info">CORE A</badge>
+
+- **Tên:** Time to Split: Exploring Data Splitting Strategies for Offline Evaluation of Sequential Recommenders.
+- **Tác giả:** Danil Gusak, Anna Volodkevich, Anton Klenitskiy, Alexey Vasilev, Evgeny Frolov.
+- **Năm:** 2025.
+- **Hội nghị:** 19th ACM Conference on Recommender Systems (RecSys 2025).
+- **Nhà xuất bản:** ACM.
+- **CORE2023:** A.
+- **ICORE2026:** A (xếp hạng hiện tại của hội nghị).
+- **SCImago:** Không áp dụng cho bài conference paper.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3705328.3748164)
+- [CORE Portal – RecSys](https://portal.core.edu.au/conf-ranks/28/)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3705328.3748164)
+
+Đây là một trong những bài đáng đọc nhất trong danh sách của bạn.
+
+Nội dung nghiên cứu:
+- So sánh Leave-One-Out (LOO) và Global Temporal Split (GTS).
+- Phân tích ảnh hưởng của chiến lược chia dữ liệu đến kết quả đánh giá.
+- Đánh giá sự thay đổi thứ hạng giữa các mô hình.
+- Phân tích temporal leakage trong sequential recommendation.
+
+Bài được xuất bản trong kỷ yếu RecSys 2025. RecSys được CORE xếp hạng A trong CORE2023 và ICORE2026. <Cite refs={["turn686444search0","turn877387search1"]}/>
+
+### Bài 4 — DOI: 10.1145/3773078.3831818
+
+<badge color="success">Uy tín cao</badge> <badge color="info">CORE A</badge>
+
+- **Tên:** On the Convergent Validity of Offline Evaluation Designs for Recommender Systems.
+- **Tác giả:** Sushobhan Parajuli, Samira Vaez Barenji, Michael D. Ekstrand.
+- **Năm:** 2026.
+- **Hội nghị:** 20th ACM Conference on Recommender Systems (RecSys 2026).
+- **Nhà xuất bản:** ACM.
+- **ICORE2026:** A (theo xếp hạng hội nghị).
+- **SCImago:** Không áp dụng.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3773078.3831818)
+- [CORE Portal – RecSys](https://portal.core.edu.au/conf-ranks/28/)
+- [Trang nghiên cứu của tác giả](https://mdw.ekstrandom.net/pubs/recsys26-eval)
+- [arXiv – phiên bản preprint](https://arxiv.org/abs/2607.25097)
+
+Bài này nghiên cứu tính hợp lệ của các thiết kế offline evaluation bằng cách so sánh thứ hạng mô hình trên dữ liệu tương tác thưa với thứ hạng dựa trên dữ liệu ground-truth dày hơn.
+
+Đặc biệt, bài nghiên cứu:
+- Các chiến lược train-test split.
+- Candidate set construction.
+- Filtering thresholds.
+- Feedback binarization và graded relevance.
+- Sự tương quan giữa thứ hạng mô hình và ground-truth performance.
+
+Đây là nghiên cứu rất gần với hướng kiểm toán chiến lược chia tập dữ liệu của bạn.
+
+Lưu ý: bài được chấp nhận tại RecSys 2026 Main Track, không chỉ là preprint. <Cite refs={["turn329051search3","turn329051search5","turn329051search6","turn877387search1"]}/>
+
+### Bài 5 — DOI: 10.1145/3564284
+
+<badge color="success">Uy tín cao</badge> <badge color="info">SCImago Q1</badge>
+
+- **Tên:** Bias and Debias in Recommender System: A Survey and Future Directions.
+- **Tác giả:** Jiawei Chen, Hande Dong, Xiang Wang, Fuli Feng, Meng Wang, Xiangnan He.
+- **Năm:** 2023.
+- **Tạp chí:** ACM Transactions on Information Systems (TOIS).
+- **Nhà xuất bản:** ACM.
+- **CORE:** Không áp dụng.
+- **SCImago:** Q1.
+- **Scopus:** Được lập chỉ mục.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3564284)
+- [SCImago – ACM TOIS](https://www.scimagojr.com/journalsearch.php?q=1046-8188&tip=iss)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3564284)
+
+Đây là bài survey tổng hợp các dạng bias trong recommender systems, bao gồm:
+- Popularity bias.
+- Selection bias.
+- Exposure bias.
+- Position bias.
+- Các phương pháp debiasing.
+
+Đây là tài liệu nền tảng tốt để xây dựng phần literature review cho nghiên cứu của bạn. <Cite refs={["turn686444search4","turn686444search5","turn568489search5"]}/>
+
+### Bài 6 — DOI: 10.1007/s11257-024-09406-0
+
+<badge color="success">Uy tín cao</badge> <badge color="info">SCImago Q1</badge>
+
+- **Tên:** A Survey on Popularity Bias in Recommender Systems.
+- **Tác giả:** Anastasiia Klimashevskaia, Dietmar Jannach, Mehdi Elahi, Christoph Trattner.
+- **Năm:** 2024.
+- **Tạp chí:** <Entity value="User Modeling and User-Adapted Interaction" category="other" disambig="Springer academic journal on user modeling"/>.
+- **Nhà xuất bản:** Springer Nature.
+- **CORE:** Không áp dụng.
+- **SCImago:** Q1.
+- **Scopus:** Được lập chỉ mục.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1007/s11257-024-09406-0)
+- [SCImago – User Modeling and User-Adapted Interaction](https://www.scimagojr.com/journalsearch.php?q=18947&tip=sid)
+- [Springer Link](https://link.springer.com/article/10.1007/s11257-024-09406-0)
+- [Scopus Sources](https://www.scopus.com/sources)
+
+Thông tin SJR:
+- 2024: Q1, SJR 0.759.
+- 2025: Q1, SJR 0.855.
+
+Lưu ý: JCR và SJR là hai hệ thống khác nhau. Tạp chí này có JCR Q2 năm 2024, nhưng SJR Q1 năm 2024. Vì vậy, khi ghi Q1 phải nói rõ là **SCImago Q1**.
+
+Đây là một bài survey rất tốt để nghiên cứu popularity bias, đặc biệt khi bạn cần xây dựng các thước đo và phân tích ảnh hưởng của popularity bias. <Cite refs={["turn568489search3","turn329051search7","turn329051search4"]}/>
+
+### Bài 7 — DOI: 10.1145/3705328.3748035
+
+<badge color="success">Uy tín cao</badge> <badge color="info">CORE A</badge>
+
+- **Tên:** On Inherited Popularity Bias in Cold-Start Item Recommendation.
+- **Tác giả:** Gregor Meehan, Johan Pauwels.
+- **Năm:** 2025.
+- **Hội nghị:** 19th ACM Conference on Recommender Systems (RecSys 2025).
+- **Nhà xuất bản:** ACM.
+- **CORE2023:** A.
+- **ICORE2026:** A.
+- **SCImago:** Không áp dụng.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3705328.3748035)
+- [CORE Portal – RecSys](https://portal.core.edu.au/conf-ranks/28/)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3705328.3748035)
+
+Bài nghiên cứu về inherited popularity bias trong cold-start item recommendation, tức là hiện tượng mô hình có thể kế thừa thiên lệch phổ biến từ dữ liệu hoặc biểu diễn được sử dụng.
+
+Đây là một bài phù hợp nếu bạn muốn mở rộng nghiên cứu từ popularity bias thông thường sang cold-start recommendation. <Cite refs={["turn329051search11","turn329051search15","turn877387search1"]}/>
+
+### Bài 8 — DOI: 10.1145/3618107
+
+<badge color="success">Uy tín cao</badge> <badge color="info">SCImago Q1</badge>
+
+- **Tên:** Relieving Popularity Bias in Interactive Recommendation: A Diversity-Novelty-Aware Reinforcement Learning Approach.
+- **Tác giả:** Xiaoyu Shi, Quanliang Liu, Hong Xie, Di Wu, Bo Peng, Mingsheng Shang, Defu Lian.
+- **Năm:** 2024.
+- **Tạp chí:** ACM Transactions on Information Systems (TOIS).
+- **Nhà xuất bản:** ACM.
+- **CORE:** Không áp dụng.
+- **SCImago:** Q1.
+- **Scopus:** Được lập chỉ mục thông qua tạp chí.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3618107)
+- [SCImago – ACM TOIS](https://www.scimagojr.com/journalsearch.php?q=1046-8188&tip=iss)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3618107)
+
+Bài này đề xuất hướng giảm popularity bias bằng Reinforcement Learning, có xét đến diversity và novelty.
+
+Có thể tham khảo khi bạn muốn tìm hiểu mối quan hệ giữa popularity bias, diversity và novelty trong hệ thống gợi ý. <Cite refs={["turn568489search2","turn568489search5"]}/>
+
+### Bài 9 — DOI: 10.1145/3460231.3478848
+
+<badge color="success">Uy tín cao</badge> <badge color="info">CORE A</badge>
+
+- **Tên:** Quality Metrics in Recommender Systems: Do We Calculate Metrics Consistently?
+- **Tác giả:** Yan-Martin Tamm, Rinchin Damdinov, Alexey Vasilev.
+- **Năm:** 2021.
+- **Hội nghị:** 15th ACM Conference on Recommender Systems (RecSys 2021).
+- **Nhà xuất bản:** ACM.
+- **CORE2021:** A.
+- **SCImago:** Không áp dụng.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3460231.3478848)
+- [CORE Portal – RecSys](https://portal.core.edu.au/conf-ranks/28/)
+- [DBLP](https://dblp.org/rec/conf/recsys/TammDV21.html)
+
+Bài tập trung vào tính nhất quán trong việc tính toán các quality metrics của recommender systems.
+
+Đặc biệt đáng đọc khi bạn đang sử dụng các metrics như MRR, NDCG và HR để đánh giá mô hình.
+
+Hồ sơ xuất bản xác nhận bài nằm trong kỷ yếu RecSys 2021, trang 708–713. <Cite refs={["turn877387search10","turn686444search7","turn877387search1"]}/>
+
+### Bài 10 — DOI: 10.1145/3383313.3418479
+
+<badge color="success">Hội nghị uy tín</badge> <badge color="info">CORE B (2020)</badge>
+
+- **Tên:** Exploring Data Splitting Strategies for the Evaluation of Recommendation Models.
+- **Tác giả:** Zaiqiao Meng, Richard McCreadie, Craig Macdonald, Iadh Ounis.
+- **Năm:** 2020.
+- **Hội nghị:** ACM RecSys 2020.
+- **Nhà xuất bản:** ACM.
+- **CORE2020:** B.
+- **CORE2023:** A (xếp hạng hội nghị trong kỳ CORE2023).
+- **SCImago:** Không áp dụng.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3383313.3418479)
+- [CORE Portal – RecSys](https://portal.core.edu.au/conf-ranks/28/)
+- [DBLP](https://dblp.org/rec/conf/recsys/MengMMO20.html)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3383313.3418479)
+
+Đây là một bài rất quan trọng đối với đề tài của bạn.
+
+Nội dung tập trung vào việc so sánh các chiến lược chia dữ liệu để đánh giá recommendation models.
+
+Bài được xuất bản tại RecSys 2020, và hồ sơ DBLP xác nhận đầy đủ tác giả, DOI và kỷ yếu. <Cite refs={["turn877387search9","turn877387search1"]}/>
+
+---
+
+## 3. Kiểm tra theo Think. Check. Submit.
+
+Website: <Link url="https://thinkchecksubmit.org/" title="Think. Check. Submit."/>
+
+Đây là bộ công cụ giúp đánh giá độ đáng tin cậy của tạp chí và nhà xuất bản trước khi gửi bài nghiên cứu.
+
+Áp dụng cho danh sách của bạn:
+
+| Tiêu chí | ACM | Springer |
+|---|---|---|
+| Nhà xuất bản có danh tính rõ ràng | Đạt | Đạt |
+| Có thông tin xuất bản chính thức | Đạt | Đạt |
+| Có DOI và hồ sơ bài báo | Đạt | Đạt |
+| Có thông tin về quy trình phản biện | Có | Có |
+| Có thể xác minh qua cơ sở dữ liệu học thuật | Có | Có |
+
+**Nhận xét:** ACM và Springer đều là những nhà xuất bản học thuật lớn, có uy tín. Tuy nhiên, việc một nhà xuất bản uy tín không đồng nghĩa mọi bài báo của họ đều có chất lượng nghiên cứu xuất sắc.
+
+Bạn vẫn cần xem xét phương pháp nghiên cứu, dữ liệu, khả năng tái lập và đóng góp khoa học của từng bài.
+
+## 4. Những bài nên ưu tiên đọc cho đề tài của bạn
+
+Với đề tài:
+
+*Đo rò rỉ và thiên lệch phổ biến trong hệ thống gợi ý bằng kiểm toán chiến lược chia tập trên Spark.*
+
+Tôi đề xuất thứ tự đọc sau:
+
+<box border radius="lg" gap={3} padding={3}>
+  <box gap={1}>
+    <row align="center" justify="between">
+      **1. A Critical Study on Data Leakage**
+      <badge color="success">Ưu tiên cao nhất</badge>
+    </row>
+    <text color="secondary" size="xs">DOI: 10.1145/3569930 · TOIS Q1</text>
+    Nền tảng để hiểu temporal leakage và tác động của nó đến offline evaluation.
+  </box>
+  <divider color="subtle"/>
+  <box gap={1}>
+    <row align="center" justify="between">
+      **2. Time to Split**
+      <badge color="success">Ưu tiên cao nhất</badge>
+    </row>
+    <text color="secondary" size="xs">DOI: 10.1145/3705328.3748164 · RecSys A</text>
+    Nghiên cứu trực tiếp LOO, GTS, validation và model ranking.
+  </box>
+  <divider color="subtle"/>
+  <box gap={1}>
+    **3. Exploring Data Splitting Strategies**
+    <text color="secondary" size="xs">DOI: 10.1145/3383313.3418479 · RecSys 2020</text>
+    Nghiên cứu nền tảng về ảnh hưởng của chiến lược chia dữ liệu đến đánh giá mô hình.
+  </box>
+  <divider color="subtle"/>
+  <box gap={1}>
+    **4. On the Convergent Validity of Offline Evaluation Designs**
+    <text color="secondary" size="xs">DOI: 10.1145/3773078.3831818 · RecSys 2026</text>
+    Mở rộng góc nhìn về tính hợp lệ của offline evaluation và độ ổn định thứ hạng mô hình.
+  </box>
+  <divider color="subtle"/>
+  <box gap={1}>
+    **5. Reproducing Popularity Bias in Recommendation**
+    <text color="secondary" size="xs">DOI: 10.1145/3637066 · ACM TORS</text>
+    Phân tích popularity bias và ảnh hưởng của evaluation strategies.
+  </box>
+  <divider color="subtle"/>
+  <box gap={1}>
+    **6. Bias and Debias in Recommender System**
+    <text color="secondary" size="xs">DOI: 10.1145/3564284 · TOIS Q1</text>
+    Tổng quan các dạng bias và phương pháp debiasing.
+  </box>
+</box>
+
+## 5. Kết luận đánh giá
+
+Từ kết quả đối chiếu, tôi chia danh sách thành ba nhóm:
+
+| Nhóm | Bài báo |
+|---|---|
+| Tạp chí Q1 | 1, 5, 6, 8 |
+| Hội nghị CORE A | 3, 4, 7, 9 |
+| Hội nghị CORE B (2020) | 10 |
+| Chưa xác minh được quartile | 2 |
+
+Bài số 2 không có nghĩa là kém uy tín. Chỉ là tôi chưa có đủ bằng chứng để xác nhận quartile Scopus/SCImago của ACM Transactions on Recommender Systems.
+
+**Một lưu ý khi đưa vào báo cáo khoa học:** Đừng ghi bài số 10 đơn giản là CORE B mà không ghi năm xếp hạng. Nên viết `CORE2020: B; CORE2023: A` để tránh nhầm lẫn giữa xếp hạng tại thời điểm hội nghị diễn ra và xếp hạng cập nhật sau này.
+
+Bạn có thể sử dụng các trang tra cứu chính thức sau để kiểm chứng độc lập:
+
+- <Link url="https://portal.core.edu.au/conf-ranks/" title="CORE / ICORE Conference Portal"/>
+- <Link url="https://www.scimagojr.com/" title="SCImago Journal & Country Rank"/>
+- <Link url="https://www.scopus.com/sources" title="Scopus Sources"/>
+- <Link url="https://thinkchecksubmit.org/" title="Think. Check. Submit."/>
+- <Link url="https://search.crossref.org/" title="Crossref DOI Search"/>
+
+Tôi khuyến nghị bạn lấy **bài 1, 3, 4 và 10 làm nhóm tài liệu trọng tâm** cho phần nghiên cứu về data leakage và evaluation splitting. Chúng tạo thành một chuỗi tài liệu khá tốt: từ phát hiện vấn đề, phương pháp đánh giá đến nghiên cứu các chiến lược chia dữ liệu mới.
+
+===== 5 | assistant | text | recipient=all | ts=1795670672.148525 =====
+## 2. Phân tích từng bài báo
+
+### Bài 1 — DOI: 10.1145/3569930
+
+<badge color="success">Uy tín cao</badge> <badge color="info">SCImago Q1</badge>
+
+- **Tên:** A Critical Study on Data Leakage in Recommender System Offline Evaluation.
+- **Tác giả:** Yitong Ji, Aixin Sun, Jie Zhang, Chenliang Li.
+- **Năm:** 2023.
+- **Tạp chí:** <Entity value="ACM Transactions on Information Systems (TOIS)" category="other" disambig="Academic journal in information systems and computer science"/>.
+- **Nhà xuất bản:** ACM.
+- **CORE:** Không áp dụng (bài tạp chí).
+- **SCImago:** Q1.
+- **Scopus:** Tạp chí thuộc hệ thống lập chỉ mục Scopus.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3569930)
+- [SCImago – ACM TOIS](https://www.scimagojr.com/journalsearch.php?q=1046-8188&tip=iss)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3569930)
+
+Đây là một bài báo rất đáng chú ý đối với đề tài nghiên cứu của bạn. Bài phân tích hiện tượng data leakage trong offline evaluation, đặc biệt là việc sử dụng leave-one-out split khiến dữ liệu tương lai có thể xuất hiện trong tập huấn luyện.
+
+Bài được xuất bản trên TOIS, một tạp chí uy tín của ACM. Hồ sơ xếp hạng SJR của TOIS xác nhận Q1 trong năm 2024. <Cite refs={["turn568489search0","turn568489search5"]}/>
+
+### Bài 2 — DOI: 10.1145/3637066
+
+<badge color="success">Uy tín nhà xuất bản cao</badge> <badge color="warning">Chưa xác minh được Q</badge>
+
+- **Tên:** Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies.
+- **Tác giả:** Savvina Daniil và cộng sự.
+- **Năm:** 2024.
+- **Tạp chí:** <Entity value="ACM Transactions on Recommender Systems" category="other" disambig="Academic journal on recommender systems"/>.
+- **Nhà xuất bản:** ACM.
+- **CORE:** Không áp dụng (bài tạp chí).
+- **SCImago:** Chưa xác minh được quartile chính thức.
+- **Scopus:** Cần kiểm tra trạng thái nguồn tạp chí theo ISSN và năm lập chỉ mục.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3637066)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3637066)
+- [Scopus Sources](https://www.scopus.com/sources)
+
+Bài nghiên cứu tái hiện các thí nghiệm về popularity bias trong hệ thống gợi ý, đồng thời phân tích ảnh hưởng của chiến lược chia dữ liệu và phương pháp đánh giá.
+
+Đây là một bài có liên quan trực tiếp đến đề tài của bạn. Tuy nhiên, không nên tự gán Q1 hoặc Q2 cho ACM Transactions on Recommender Systems khi chưa xác minh được hồ sơ SJR tương ứng. <Cite refs={["turn568489search1"]}/>
+
+### Bài 3 — DOI: 10.1145/3705328.3748164
+
+<badge color="success">Uy tín cao</badge> <badge color="info">CORE A</badge>
+
+- **Tên:** Time to Split: Exploring Data Splitting Strategies for Offline Evaluation of Sequential Recommenders.
+- **Tác giả:** Danil Gusak, Anna Volodkevich, Anton Klenitskiy, Alexey Vasilev, Evgeny Frolov.
+- **Năm:** 2025.
+- **Hội nghị:** 19th ACM Conference on Recommender Systems (RecSys 2025).
+- **Nhà xuất bản:** ACM.
+- **CORE2023:** A.
+- **ICORE2026:** A (xếp hạng hiện tại của hội nghị).
+- **SCImago:** Không áp dụng cho bài conference paper.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3705328.3748164)
+- [CORE Portal – RecSys](https://portal.core.edu.au/conf-ranks/28/)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3705328.3748164)
+
+Đây là một trong những bài đáng đọc nhất trong danh sách của bạn.
+
+Nội dung nghiên cứu:
+- So sánh Leave-One-Out (LOO) và Global Temporal Split (GTS).
+- Phân tích ảnh hưởng của chiến lược chia dữ liệu đến kết quả đánh giá.
+- Đánh giá sự thay đổi thứ hạng giữa các mô hình.
+- Phân tích temporal leakage trong sequential recommendation.
+
+Bài được xuất bản trong kỷ yếu RecSys 2025. RecSys được CORE xếp hạng A trong CORE2023 và ICORE2026. <Cite refs={["turn686444search0","turn877387search1"]}/>
+
+### Bài 4 — DOI: 10.1145/3773078.3831818
+
+<badge color="success">Uy tín cao</badge> <badge color="info">CORE A</badge>
+
+- **Tên:** On the Convergent Validity of Offline Evaluation Designs for Recommender Systems.
+- **Tác giả:** Sushobhan Parajuli, Samira Vaez Barenji, Michael D. Ekstrand.
+- **Năm:** 2026.
+- **Hội nghị:** 20th ACM Conference on Recommender Systems (RecSys 2026).
+- **Nhà xuất bản:** ACM.
+- **ICORE2026:** A (theo xếp hạng hội nghị).
+- **SCImago:** Không áp dụng.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3773078.3831818)
+- [CORE Portal – RecSys](https://portal.core.edu.au/conf-ranks/28/)
+- [Trang nghiên cứu của tác giả](https://mdw.ekstrandom.net/pubs/recsys26-eval)
+- [arXiv – phiên bản preprint](https://arxiv.org/abs/2607.25097)
+
+Bài này nghiên cứu tính hợp lệ của các thiết kế offline evaluation bằng cách so sánh thứ hạng mô hình trên dữ liệu tương tác thưa với thứ hạng dựa trên dữ liệu ground-truth dày hơn.
+
+Đặc biệt, bài nghiên cứu:
+- Các chiến lược train-test split.
+- Candidate set construction.
+- Filtering thresholds.
+- Feedback binarization và graded relevance.
+- Sự tương quan giữa thứ hạng mô hình và ground-truth performance.
+
+Đây là nghiên cứu rất gần với hướng kiểm toán chiến lược chia tập dữ liệu của bạn.
+
+Lưu ý: bài được chấp nhận tại RecSys 2026 Main Track, không chỉ là preprint. <Cite refs={["turn329051search3","turn329051search5","turn329051search6","turn877387search1"]}/>
+
+### Bài 5 — DOI: 10.1145/3564284
+
+<badge color="success">Uy tín cao</badge> <badge color="info">SCImago Q1</badge>
+
+- **Tên:** Bias and Debias in Recommender System: A Survey and Future Directions.
+- **Tác giả:** Jiawei Chen, Hande Dong, Xiang Wang, Fuli Feng, Meng Wang, Xiangnan He.
+- **Năm:** 2023.
+- **Tạp chí:** ACM Transactions on Information Systems (TOIS).
+- **Nhà xuất bản:** ACM.
+- **CORE:** Không áp dụng.
+- **SCImago:** Q1.
+- **Scopus:** Được lập chỉ mục.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3564284)
+- [SCImago – ACM TOIS](https://www.scimagojr.com/journalsearch.php?q=1046-8188&tip=iss)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3564284)
+
+Đây là bài survey tổng hợp các dạng bias trong recommender systems, bao gồm:
+- Popularity bias.
+- Selection bias.
+- Exposure bias.
+- Position bias.
+- Các phương pháp debiasing.
+
+Đây là tài liệu nền tảng tốt để xây dựng phần literature review cho nghiên cứu của bạn. <Cite refs={["turn686444search4","turn686444search5","turn568489search5"]}/>
+
+### Bài 6 — DOI: 10.1007/s11257-024-09406-0
+
+<badge color="success">Uy tín cao</badge> <badge color="info">SCImago Q1</badge>
+
+- **Tên:** A Survey on Popularity Bias in Recommender Systems.
+- **Tác giả:** Anastasiia Klimashevskaia, Dietmar Jannach, Mehdi Elahi, Christoph Trattner.
+- **Năm:** 2024.
+- **Tạp chí:** <Entity value="User Modeling and User-Adapted Interaction" category="other" disambig="Springer academic journal on user modeling"/>.
+- **Nhà xuất bản:** Springer Nature.
+- **CORE:** Không áp dụng.
+- **SCImago:** Q1.
+- **Scopus:** Được lập chỉ mục.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1007/s11257-024-09406-0)
+- [SCImago – User Modeling and User-Adapted Interaction](https://www.scimagojr.com/journalsearch.php?q=18947&tip=sid)
+- [Springer Link](https://link.springer.com/article/10.1007/s11257-024-09406-0)
+- [Scopus Sources](https://www.scopus.com/sources)
+
+Thông tin SJR:
+- 2024: Q1, SJR 0.759.
+- 2025: Q1, SJR 0.855.
+
+Lưu ý: JCR và SJR là hai hệ thống khác nhau. Tạp chí này có JCR Q2 năm 2024, nhưng SJR Q1 năm 2024. Vì vậy, khi ghi Q1 phải nói rõ là **SCImago Q1**.
+
+Đây là một bài survey rất tốt để nghiên cứu popularity bias, đặc biệt khi bạn cần xây dựng các thước đo và phân tích ảnh hưởng của popularity bias. <Cite refs={["turn568489search3","turn329051search7","turn329051search4"]}/>
+
+### Bài 7 — DOI: 10.1145/3705328.3748035
+
+<badge color="success">Uy tín cao</badge> <badge color="info">CORE A</badge>
+
+- **Tên:** On Inherited Popularity Bias in Cold-Start Item Recommendation.
+- **Tác giả:** Gregor Meehan, Johan Pauwels.
+- **Năm:** 2025.
+- **Hội nghị:** 19th ACM Conference on Recommender Systems (RecSys 2025).
+- **Nhà xuất bản:** ACM.
+- **CORE2023:** A.
+- **ICORE2026:** A.
+- **SCImago:** Không áp dụng.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3705328.3748035)
+- [CORE Portal – RecSys](https://portal.core.edu.au/conf-ranks/28/)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3705328.3748035)
+
+Bài nghiên cứu về inherited popularity bias trong cold-start item recommendation, tức là hiện tượng mô hình có thể kế thừa thiên lệch phổ biến từ dữ liệu hoặc biểu diễn được sử dụng.
+
+Đây là một bài phù hợp nếu bạn muốn mở rộng nghiên cứu từ popularity bias thông thường sang cold-start recommendation. <Cite refs={["turn329051search11","turn329051search15","turn877387search1"]}/>
+
+### Bài 8 — DOI: 10.1145/3618107
+
+<badge color="success">Uy tín cao</badge> <badge color="info">SCImago Q1</badge>
+
+- **Tên:** Relieving Popularity Bias in Interactive Recommendation: A Diversity-Novelty-Aware Reinforcement Learning Approach.
+- **Tác giả:** Xiaoyu Shi, Quanliang Liu, Hong Xie, Di Wu, Bo Peng, Mingsheng Shang, Defu Lian.
+- **Năm:** 2024.
+- **Tạp chí:** ACM Transactions on Information Systems (TOIS).
+- **Nhà xuất bản:** ACM.
+- **CORE:** Không áp dụng.
+- **SCImago:** Q1.
+- **Scopus:** Được lập chỉ mục thông qua tạp chí.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3618107)
+- [SCImago – ACM TOIS](https://www.scimagojr.com/journalsearch.php?q=1046-8188&tip=iss)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3618107)
+
+Bài này đề xuất hướng giảm popularity bias bằng Reinforcement Learning, có xét đến diversity và novelty.
+
+Có thể tham khảo khi bạn muốn tìm hiểu mối quan hệ giữa popularity bias, diversity và novelty trong hệ thống gợi ý. <Cite refs={["turn568489search2","turn568489search5"]}/>
+
+### Bài 9 — DOI: 10.1145/3460231.3478848
+
+<badge color="success">Uy tín cao</badge> <badge color="info">CORE A</badge>
+
+- **Tên:** Quality Metrics in Recommender Systems: Do We Calculate Metrics Consistently?
+- **Tác giả:** Yan-Martin Tamm, Rinchin Damdinov, Alexey Vasilev.
+- **Năm:** 2021.
+- **Hội nghị:** 15th ACM Conference on Recommender Systems (RecSys 2021).
+- **Nhà xuất bản:** ACM.
+- **CORE2021:** A.
+- **SCImago:** Không áp dụng.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3460231.3478848)
+- [CORE Portal – RecSys](https://portal.core.edu.au/conf-ranks/28/)
+- [DBLP](https://dblp.org/rec/conf/recsys/TammDV21.html)
+
+Bài tập trung vào tính nhất quán trong việc tính toán các quality metrics của recommender systems.
+
+Đặc biệt đáng đọc khi bạn đang sử dụng các metrics như MRR, NDCG và HR để đánh giá mô hình.
+
+Hồ sơ xuất bản xác nhận bài nằm trong kỷ yếu RecSys 2021, trang 708–713. <Cite refs={["turn877387search10","turn686444search7","turn877387search1"]}/>
+
+### Bài 10 — DOI: 10.1145/3383313.3418479
+
+<badge color="success">Hội nghị uy tín</badge> <badge color="info">CORE B (2020)</badge>
+
+- **Tên:** Exploring Data Splitting Strategies for the Evaluation of Recommendation Models.
+- **Tác giả:** Zaiqiao Meng, Richard McCreadie, Craig Macdonald, Iadh Ounis.
+- **Năm:** 2020.
+- **Hội nghị:** ACM RecSys 2020.
+- **Nhà xuất bản:** ACM.
+- **CORE2020:** B.
+- **CORE2023:** A (xếp hạng hội nghị trong kỳ CORE2023).
+- **SCImago:** Không áp dụng.
+
+**URL tra cứu:**
+- [DOI chính thức](https://doi.org/10.1145/3383313.3418479)
+- [CORE Portal – RecSys](https://portal.core.edu.au/conf-ranks/28/)
+- [DBLP](https://dblp.org/rec/conf/recsys/MengMMO20.html)
+- [ACM Digital Library](https://dl.acm.org/doi/10.1145/3383313.3418479)
+
+Đây là một bài rất quan trọng đối với đề tài của bạn.
+
+Nội dung tập trung vào việc so sánh các chiến lược chia dữ liệu để đánh giá recommendation models.
+
+Bài được xuất bản tại RecSys 2020, và hồ sơ DBLP xác nhận đầy đủ tác giả, DOI và kỷ yếu. <Cite refs={["turn877387search9","turn877387search1"]}/>
+
+---
+
+
+
+===== 6 | assistant | text | recipient=all | ts=1795670685.946084 =====
+## 3. Kiểm tra theo Think. Check. Submit.
+
+Website: <Link url="https://thinkchecksubmit.org/" title="Think. Check. Submit."/>
+
+Đây là bộ công cụ giúp đánh giá độ đáng tin cậy của tạp chí và nhà xuất bản trước khi gửi bài nghiên cứu.
+
+Áp dụng cho danh sách của bạn:
+
+| Tiêu chí | ACM | Springer |
+|---|---|---|
+| Nhà xuất bản có danh tính rõ ràng | Đạt | Đạt |
+| Có thông tin xuất bản chính thức | Đạt | Đạt |
+| Có DOI và hồ sơ bài báo | Đạt | Đạt |
+| Có thông tin về quy trình phản biện | Có | Có |
+| Có thể xác minh qua cơ sở dữ liệu học thuật | Có | Có |
+
+**Nhận xét:** ACM và Springer đều là những nhà xuất bản học thuật lớn, có uy tín. Tuy nhiên, việc một nhà xuất bản uy tín không đồng nghĩa mọi bài báo của họ đều có chất lượng nghiên cứu xuất sắc.
+
+Bạn vẫn cần xem xét phương pháp nghiên cứu, dữ liệu, khả năng tái lập và đóng góp khoa học của từng bài.
+
+## 4. Những bài nên ưu tiên đọc cho đề tài của bạn
+
+Với đề tài:
+
+*Đo rò rỉ và thiên lệch phổ biến trong hệ thống gợi ý bằng kiểm toán chiến lược chia tập trên Spark.*
+
+Tôi đề xuất thứ tự đọc sau:
+
+<box border radius="lg" gap={3} padding={3}>
+  <box gap={1}>
+    <row align="center" justify="between">
+      **1. A Critical Study on Data Leakage**
+      <badge color="success">Ưu tiên cao nhất</badge>
+    </row>
+    <text color="secondary" size="xs">DOI: 10.1145/3569930 · TOIS Q1</text>
+    Nền tảng để hiểu temporal leakage và tác động của nó đến offline evaluation.
+  </box>
+  <divider color="subtle"/>
+  <box gap={1}>
+    <row align="center" justify="between">
+      **2. Time to Split**
+      <badge color="success">Ưu tiên cao nhất</badge>
+    </row>
+    <text color="secondary" size="xs">DOI: 10.1145/3705328.3748164 · RecSys A</text>
+    Nghiên cứu trực tiếp LOO, GTS, validation và model ranking.
+  </box>
+  <divider color="subtle"/>
+  <box gap={1}>
+    **3. Exploring Data Splitting Strategies**
+    <text color="secondary" size="xs">DOI: 10.1145/3383313.3418479 · RecSys 2020</text>
+    Nghiên cứu nền tảng về ảnh hưởng của chiến lược chia dữ liệu đến đánh giá mô hình.
+  </box>
+  <divider color="subtle"/>
+  <box gap={1}>
+    **4. On the Convergent Validity of Offline Evaluation Designs**
+    <text color="secondary" size="xs">DOI: 10.1145/3773078.3831818 · RecSys 2026</text>
+    Mở rộng góc nhìn về tính hợp lệ của offline evaluation và độ ổn định thứ hạng mô hình.
+  </box>
+  <divider color="subtle"/>
+  <box gap={1}>
+    **5. Reproducing Popularity Bias in Recommendation**
+    <text color="secondary" size="xs">DOI: 10.1145/3637066 · ACM TORS</text>
+    Phân tích popularity bias và ảnh hưởng của evaluation strategies.
+  </box>
+  <divider color="subtle"/>
+  <box gap={1}>
+    **6. Bias and Debias in Recommender System**
+    <text color="secondary" size="xs">DOI: 10.1145/3564284 · TOIS Q1</text>
+    Tổng quan các dạng bias và phương pháp debiasing.
+  </box>
+</box>
+
+## 5. Kết luận đánh giá
+
+Từ kết quả đối chiếu, tôi chia danh sách thành ba nhóm:
+
+| Nhóm | Bài báo |
+|---|---|
+| Tạp chí Q1 | 1, 5, 6, 8 |
+| Hội nghị CORE A | 3, 4, 7, 9 |
+| Hội nghị CORE B (2020) | 10 |
+| Chưa xác minh được quartile | 2 |
+
+Bài số 2 không có nghĩa là kém uy tín. Chỉ là tôi chưa có đủ bằng chứng để xác nhận quartile Scopus/SCImago của ACM Transactions on Recommender Systems.
+
+**Một lưu ý khi đưa vào báo cáo khoa học:** Đừng ghi bài số 10 đơn giản là CORE B mà không ghi năm xếp hạng. Nên viết `CORE2020: B; CORE2023: A` để tránh nhầm lẫn giữa xếp hạng tại thời điểm hội nghị diễn ra và xếp hạng cập nhật sau này.
+
+Bạn có thể sử dụng các trang tra cứu chính thức sau để kiểm chứng độc lập:
+
+- <Link url="https://portal.core.edu.au/conf-ranks/" title="CORE / ICORE Conference Portal"/>
+- <Link url="https://www.scimagojr.com/" title="SCImago Journal & Country Rank"/>
+- <Link url="https://www.scopus.com/sources" title="Scopus Sources"/>
+- <Link url="https://thinkchecksubmit.org/" title="Think. Check. Submit."/>
+- <Link url="https://search.crossref.org/" title="Crossref DOI Search"/>
+
+Tôi khuyến nghị bạn lấy **bài 1, 3, 4 và 10 làm nhóm tài liệu trọng tâm** cho phần nghiên cứu về data leakage và evaluation splitting. Chúng tạo thành một chuỗi tài liệu khá tốt: từ phát hiện vấn đề, phương pháp đánh giá đến nghiên cứu các chiến lược chia dữ liệu mới.
+
+===== 7 | user | text | recipient=all | ts=1795671766.672 =====
+vậy có thể tìm giúp tôi 1 bài khác thay cho bài:
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Daniil, TORS 2(1)
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Cách làm: Thử 11 thuật toán, chia nhóm người
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Kết quả: NeuMF đẩy   item niche gấp \~4 lần: %ΔGAP 399,1 / 399,6
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Hạn chế: Chưa báo chi phí/thứ hạng
+
+có cùng các tiêu chí trên không? Tôi dùng Sàn: Random/MostPopular · Kinh điển: ALS/ItemKNN · SOTA: SASRec
+
+===== 8 | assistant | text | recipient=all | ts=1795671787.665563 =====
+Có. Tôi tìm được một bài mà tôi đánh giá là **ứng viên thay thế rất tốt cho bài Daniil et al. (2024)**, thậm chí phù hợp hơn nếu mục tiêu của bạn là nghiên cứu đồng thời **Popularity Bias, sự khác biệt giữa các nhóm người dùng và chất lượng recommendation**.
+
+<box border radius="lg" padding={3} gap={2}>
+  <badge color="success">Đề xuất thay thế</badge>
+  **Evaluating Unfairness of Popularity Bias in Recommender Systems: A Comprehensive User-Centric Analysis**
+
+  <text color="secondary" size="sm">Emre Yalcin, Alper Bilge · 2022 · Information Processing & Management, Volume 59, Issue 6</text>
+  <title size="2xl" color="success">Q1</title>
+  <text color="secondary" size="xs">SCImago / SJR · 2022</text>
+  **DOI:** 10.1016/j.ipm.2022.103100
+
+  [Đọc bài báo trên ScienceDirect](https://doi.org/10.1016/j.ipm.2022.103100)
+</box>
+
+Lý do tôi chọn bài này: tác giả thử nghiệm **10 thuật toán recommendation thuộc nhiều nhóm khác nhau trên 4 bộ dữ liệu thực tế**, phân nhóm người dùng dựa trên đặc trưng hành vi và đánh giá mức độ Popularity Bias cũng như tính công bằng giữa các nhóm. <Cite refs={["turn772295search0","turn772295search2"]}/>
+
+## 1. Kiểm tra độ uy tín theo các tiêu chí
+
+| Tiêu chí | Kết quả |
+|---|---|
+| Nhà xuất bản | Elsevier |
+| Tạp chí | Information Processing & Management |
+| CORE | Không áp dụng (Journal) |
+| SCImago 2022 | <badge color="success">Q1</badge> |
+| Scopus | <badge color="success">Indexed</badge> |
+| Think. Check. Submit. | Nhà xuất bản và thông tin xuất bản có thể xác minh |
+| DOI | Hợp lệ, có hồ sơ ScienceDirect |
+
+Các URL tra cứu:
+
+- [DOI chính thức](https://doi.org/10.1016/j.ipm.2022.103100)
+- [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S0306457322002011)
+- [SCImago – Information Processing & Management](https://www.scimagojr.com/journalsearch.php?q=1873-5371&tip=iss)
+- [Scopus Sources](https://www.scopus.com/sources)
+- [Think. Check. Submit.](https://thinkchecksubmit.org/)
+
+Thông tin bổ sung: Information Processing & Management có SJR Q1 năm 2022, với SJR 2.106. Tạp chí cũng được Scopus lập chỉ mục. <Cite refs={["turn668791search5","turn668791search6"]}/>
+
+**CORE/RANK:** Không có CORE rank vì đây là bài báo tạp chí, không phải conference paper.
+
+
+
+===== 9 | assistant | text | recipient=all | ts=1795671787.946602 =====
+Có. Tôi tìm được một bài mà tôi đánh giá là **ứng viên thay thế rất tốt cho bài Daniil et al. (2024)**, thậm chí phù hợp hơn nếu mục tiêu của bạn là nghiên cứu đồng thời **Popularity Bias, sự khác biệt giữa các nhóm người dùng và chất lượng recommendation**.
+
+<box border radius="lg" padding={3} gap={2}>
+  <badge color="success">Đề xuất thay thế</badge>
+  **Evaluating Unfairness of Popularity Bias in Recommender Systems: A Comprehensive User-Centric Analysis**
+
+  <text color="secondary" size="sm">Emre Yalcin, Alper Bilge · 2022 · Information Processing & Management, Volume 59, Issue 6</text>
+  <title size="2xl" color="success">Q1</title>
+  <text color="secondary" size="xs">SCImago / SJR · 2022</text>
+  **DOI:** 10.1016/j.ipm.2022.103100
+
+  [Đọc bài báo trên ScienceDirect](https://doi.org/10.1016/j.ipm.2022.103100)
+</box>
+
+Lý do tôi chọn bài này: tác giả thử nghiệm **10 thuật toán recommendation thuộc nhiều nhóm khác nhau trên 4 bộ dữ liệu thực tế**, phân nhóm người dùng dựa trên đặc trưng hành vi và đánh giá mức độ Popularity Bias cũng như tính công bằng giữa các nhóm. <Cite refs={["turn772295search0","turn772295search2"]}/>
+
+## 1. Kiểm tra độ uy tín theo các tiêu chí
+
+| Tiêu chí | Kết quả |
+|---|---|
+| Nhà xuất bản | Elsevier |
+| Tạp chí | Information Processing & Management |
+| CORE | Không áp dụng (Journal) |
+| SCImago 2022 | <badge color="success">Q1</badge> |
+| Scopus | <badge color="success">Indexed</badge> |
+| Think. Check. Submit. | Nhà xuất bản và thông tin xuất bản có thể xác minh |
+| DOI | Hợp lệ, có hồ sơ ScienceDirect |
+
+Các URL tra cứu:
+
+- [DOI chính thức](https://doi.org/10.1016/j.ipm.2022.103100)
+- [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S0306457322002011)
+- [SCImago – Information Processing & Management](https://www.scimagojr.com/journalsearch.php?q=1873-5371&tip=iss)
+- [Scopus Sources](https://www.scopus.com/sources)
+- [Think. Check. Submit.](https://thinkchecksubmit.org/)
+
+Thông tin bổ sung: Information Processing & Management có SJR Q1 năm 2022, với SJR 2.106. Tạp chí cũng được Scopus lập chỉ mục. <Cite refs={["turn668791search5","turn668791search6"]}/>
+
+**CORE/RANK:** Không có CORE rank vì đây là bài báo tạp chí, không phải conference paper.
+
+## 2. Phân tích phương pháp nghiên cứu
+
+Đây là phần khiến bài báo này đáng chú ý đối với đề tài của bạn.
+
+### Cách thực hiện
+
+**Bước 1 – Xây dựng đặc trưng người dùng**
+
+Tác giả xác định 5 đặc trưng từ lịch sử đánh giá:
+
+1. Interaction level: Mức độ tương tác của người dùng.
+2. Overall liking degree: Mức độ yêu thích tổng thể.
+3. Anomalous rating behavior: Mức độ bất thường trong hành vi đánh giá.
+4. Consistency: Tính nhất quán trong hành vi đánh giá.
+5. Informative level: Mức độ thông tin của hồ sơ người dùng.
+
+**Bước 2 – Phân nhóm người dùng**
+
+Thay vì chỉ phân nhóm dựa trên mức độ yêu thích item phổ biến, tác giả xây dựng các nhóm dựa trên những đặc trưng hành vi nói trên.
+
+**Bước 3 – Thử nghiệm thuật toán**
+
+- 10 thuật toán recommendation thuộc nhiều nhóm khác nhau.
+- 4 bộ dữ liệu thực tế thuộc các lĩnh vực khác nhau.
+- Đánh giá sự khác biệt về Popularity Bias giữa các nhóm người dùng.
+
+**Bước 4 – Đánh giá kết quả**
+
+Tác giả xem xét ba khía cạnh:
+
+- Fairness: Sự công bằng giữa các nhóm người dùng.
+- Accuracy: Độ chính xác của recommendation.
+- Beyond-accuracy: Các khía cạnh như diversity và chất lượng ngoài độ chính xác.
+
+<Cite refs={["turn772295search0","turn772295search2"]}/>
+
+## 3. Kết quả và hạn chế
+
+<box border radius="lg" padding={3} gap={3}>
+  **Kết quả nổi bật**
+
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <title size="2xl" color="success">10</title>
+      <text color="secondary" size="xs">Thuật toán</text>
+    </grid-item>
+    <grid-item>
+      <title size="2xl" color="success">4</title>
+      <text color="secondary" size="xs">Bộ dữ liệu thực tế</text>
+    </grid-item>
+    <grid-item>
+      <title size="2xl">5</title>
+      <text color="secondary" size="xs">Đặc trưng người dùng</text>
+    </grid-item>
+    <grid-item>
+      <title size="2xl">3</title>
+      <text color="secondary" size="xs">Khía cạnh đánh giá chính</text>
+    </grid-item>
+  </grid>
+  **Phát hiện quan trọng:**
+
+  - Các thuật toán recommendation có xu hướng thiên vị item phổ biến.
+  - Người dùng tương tác nhiều, có tính chọn lọc cao và khó dự đoán có thể nhận recommendation kém công bằng hơn.
+  - Các phương pháp debiasing cải thiện fairness và beyond-accuracy nhưng phần lớn không bảo toàn được ranking accuracy.
+  <Cite refs={["turn772295search0"]}/>
+  <divider color="subtle"/>
+  **Hạn chế cần lưu ý**
+
+  - Không phải nghiên cứu chuyên sâu về các chiến lược temporal split.
+  - Không có bằng chứng trong thông tin đối chiếu rằng tác giả đánh giá SASRec.
+  - Chưa xác minh được báo cáo chi phí tính toán/runtime giữa các thuật toán.
+  - Phân nhóm người dùng phức tạp hơn cách chia Niche/Diverse/Blockbuster-focused.
+</box>
+
+## 4. So sánh với bài Daniil et al. (2024)
+
+| Tiêu chí | Daniil (2024) | Yalcin & Bilge (2022) |
+|---|---|---|
+| Nhà xuất bản | ACM | Elsevier |
+| Xếp hạng | TORS, chưa xác minh Q | SCImago Q1 |
+| Số thuật toán | 11 | 10 |
+| Số dataset | 3 | 4 |
+| Phân nhóm người dùng | Có | Có |
+| Popularity Bias | Có | Có |
+| Accuracy | NDCG@10 | Có |
+| Beyond-accuracy | Có | Có |
+| Runtime/cost | Chưa thấy | Chưa xác minh |
+| Phân tích fairness | Có | Có |
+
+Hai bài có hướng nghiên cứu gần nhau nhưng không hoàn toàn tương đương. Daniil tập trung vào tác động của evaluation strategies; Yalcin và Bilge tập trung vào user-centric fairness và các đặc trưng người dùng.
+
+## 5. Mức độ phù hợp với các baseline của bạn
+
+Bạn đang sử dụng:
+
+| Nhóm | Thuật toán |
+|---|---|
+| Sàn | Random, MostPopular |
+| Kinh điển | ALS, ItemKNN |
+| SOTA | SASRec |
+
+Tôi đánh giá bài Yalcin & Bilge phù hợp để làm tài liệu tham khảo về **Popularity Bias và User Group Fairness**, nhưng chưa thể xem là tài liệu xác nhận trực tiếp hiệu quả của cả 5 baseline bạn lựa chọn.
+
+Đặc biệt:
+
+- **Random:** Có thể dùng làm baseline kiểm soát.
+- **MostPopular:** Rất quan trọng để đo mức thiên lệch phổ biến.
+- **ALS:** Đại diện Matrix Factorization.
+- **ItemKNN:** Đại diện neighborhood-based collaborative filtering.
+- **SASRec:** Đại diện sequential recommendation.
+
+Bài Yalcin & Bilge có phạm vi thuật toán đa dạng, nhưng bạn cần đọc phần Experimental Setup để đối chiếu chính xác danh sách thuật toán của họ trước khi tuyên bố có sự trùng khớp với baseline của mình.
+
+---
+
+## 6. Kết luận: Có nên thay thế Daniil bằng bài này?
+
+<badge color="success">Tôi khuyến nghị: Có</badge>
+
+Nếu mục tiêu của bạn là tìm một bài có chất lượng xuất bản cao, có thực nghiệm nhiều thuật toán, phân tích nhóm người dùng và Popularity Bias thì đây là lựa chọn rất tốt.
+
+Tuy nhiên, tôi muốn phân biệt hai vai trò trong phần Related Work:
+
+- **Yalcin & Bilge (2022):** Tài liệu về Popularity Bias, User Group Fairness và đánh giá đa thuật toán.
+- **Time to Split (2025):** Tài liệu về ảnh hưởng của chiến lược chia dữ liệu đến offline evaluation.
+
+Không nên dùng bài Yalcin & Bilge để thay thế toàn bộ vai trò của Daniil trong việc phân tích ảnh hưởng của evaluation strategies.
+
+**Nguồn đọc toàn văn:** [Aperta – bản lưu trữ nghiên cứu](https://aperta.ulakbim.gov.tr/records/260085).
+
+Nếu phải chọn một bài duy nhất để thay vào vị trí tài liệu nghiên cứu Popularity Bias theo nhóm người dùng, tôi chọn bài **Yalcin & Bilge (2022), DOI 10.1016/j.ipm.2022.103100**.
+
+===== 10 | assistant | text | recipient=all | ts=1795671794.276162 =====
+## 2. Phân tích phương pháp nghiên cứu
+
+Đây là phần khiến bài báo này đáng chú ý đối với đề tài của bạn.
+
+### Cách thực hiện
+
+**Bước 1 – Xây dựng đặc trưng người dùng**
+
+Tác giả xác định 5 đặc trưng từ lịch sử đánh giá:
+
+1. Interaction level: Mức độ tương tác của người dùng.
+2. Overall liking degree: Mức độ yêu thích tổng thể.
+3. Anomalous rating behavior: Mức độ bất thường trong hành vi đánh giá.
+4. Consistency: Tính nhất quán trong hành vi đánh giá.
+5. Informative level: Mức độ thông tin của hồ sơ người dùng.
+
+**Bước 2 – Phân nhóm người dùng**
+
+Thay vì chỉ phân nhóm dựa trên mức độ yêu thích item phổ biến, tác giả xây dựng các nhóm dựa trên những đặc trưng hành vi nói trên.
+
+**Bước 3 – Thử nghiệm thuật toán**
+
+- 10 thuật toán recommendation thuộc nhiều nhóm khác nhau.
+- 4 bộ dữ liệu thực tế thuộc các lĩnh vực khác nhau.
+- Đánh giá sự khác biệt về Popularity Bias giữa các nhóm người dùng.
+
+**Bước 4 – Đánh giá kết quả**
+
+Tác giả xem xét ba khía cạnh:
+
+- Fairness: Sự công bằng giữa các nhóm người dùng.
+- Accuracy: Độ chính xác của recommendation.
+- Beyond-accuracy: Các khía cạnh như diversity và chất lượng ngoài độ chính xác.
+
+<Cite refs={["turn772295search0","turn772295search2"]}/>
+
+## 3. Kết quả và hạn chế
+
+<box border radius="lg" padding={3} gap={3}>
+  **Kết quả nổi bật**
+
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <title size="2xl" color="success">10</title>
+      <text color="secondary" size="xs">Thuật toán</text>
+    </grid-item>
+    <grid-item>
+      <title size="2xl" color="success">4</title>
+      <text color="secondary" size="xs">Bộ dữ liệu thực tế</text>
+    </grid-item>
+    <grid-item>
+      <title size="2xl">5</title>
+      <text color="secondary" size="xs">Đặc trưng người dùng</text>
+    </grid-item>
+    <grid-item>
+      <title size="2xl">3</title>
+      <text color="secondary" size="xs">Khía cạnh đánh giá chính</text>
+    </grid-item>
+  </grid>
+  **Phát hiện quan trọng:**
+
+  - Các thuật toán recommendation có xu hướng thiên vị item phổ biến.
+  - Người dùng tương tác nhiều, có tính chọn lọc cao và khó dự đoán có thể nhận recommendation kém công bằng hơn.
+  - Các phương pháp debiasing cải thiện fairness và beyond-accuracy nhưng phần lớn không bảo toàn được ranking accuracy.
+  <Cite refs={["turn772295search0"]}/>
+  <divider color="subtle"/>
+  **Hạn chế cần lưu ý**
+
+  - Không phải nghiên cứu chuyên sâu về các chiến lược temporal split.
+  - Không có bằng chứng trong thông tin đối chiếu rằng tác giả đánh giá SASRec.
+  - Chưa xác minh được báo cáo chi phí tính toán/runtime giữa các thuật toán.
+  - Phân nhóm người dùng phức tạp hơn cách chia Niche/Diverse/Blockbuster-focused.
+</box>
+
+## 4. So sánh với bài Daniil et al. (2024)
+
+| Tiêu chí | Daniil (2024) | Yalcin & Bilge (2022) |
+|---|---|---|
+| Nhà xuất bản | ACM | Elsevier |
+| Xếp hạng | TORS, chưa xác minh Q | SCImago Q1 |
+| Số thuật toán | 11 | 10 |
+| Số dataset | 3 | 4 |
+| Phân nhóm người dùng | Có | Có |
+| Popularity Bias | Có | Có |
+| Accuracy | NDCG@10 | Có |
+| Beyond-accuracy | Có | Có |
+| Runtime/cost | Chưa thấy | Chưa xác minh |
+| Phân tích fairness | Có | Có |
+
+Hai bài có hướng nghiên cứu gần nhau nhưng không hoàn toàn tương đương. Daniil tập trung vào tác động của evaluation strategies; Yalcin và Bilge tập trung vào user-centric fairness và các đặc trưng người dùng.
+
+## 5. Mức độ phù hợp với các baseline của bạn
+
+Bạn đang sử dụng:
+
+| Nhóm | Thuật toán |
+|---|---|
+| Sàn | Random, MostPopular |
+| Kinh điển | ALS, ItemKNN |
+| SOTA | SASRec |
+
+Tôi đánh giá bài Yalcin & Bilge phù hợp để làm tài liệu tham khảo về **Popularity Bias và User Group Fairness**, nhưng chưa thể xem là tài liệu xác nhận trực tiếp hiệu quả của cả 5 baseline bạn lựa chọn.
+
+Đặc biệt:
+
+- **Random:** Có thể dùng làm baseline kiểm soát.
+- **MostPopular:** Rất quan trọng để đo mức thiên lệch phổ biến.
+- **ALS:** Đại diện Matrix Factorization.
+- **ItemKNN:** Đại diện neighborhood-based collaborative filtering.
+- **SASRec:** Đại diện sequential recommendation.
+
+Bài Yalcin & Bilge có phạm vi thuật toán đa dạng, nhưng bạn cần đọc phần Experimental Setup để đối chiếu chính xác danh sách thuật toán của họ trước khi tuyên bố có sự trùng khớp với baseline của mình.
+
+---
+
+## 6. Kết luận: Có nên thay thế Daniil bằng bài này?
+
+<badge color="success">Tôi khuyến nghị: Có</badge>
+
+Nếu mục tiêu của bạn là tìm một bài có chất lượng xuất bản cao, có thực nghiệm nhiều thuật toán, phân tích nhóm người dùng và Popularity Bias thì đây là lựa chọn rất tốt.
+
+Tuy nhiên, tôi muốn phân biệt hai vai trò trong phần Related Work:
+
+- **Yalcin & Bilge (2022):** Tài liệu về Popularity Bias, User Group Fairness và đánh giá đa thuật toán.
+- **Time to Split (2025):** Tài liệu về ảnh hưởng của chiến lược chia dữ liệu đến offline evaluation.
+
+Không nên dùng bài Yalcin & Bilge để thay thế toàn bộ vai trò của Daniil trong việc phân tích ảnh hưởng của evaluation strategies.
+
+**Nguồn đọc toàn văn:** [Aperta – bản lưu trữ nghiên cứu](https://aperta.ulakbim.gov.tr/records/260085).
+
+Nếu phải chọn một bài duy nhất để thay vào vị trí tài liệu nghiên cứu Popularity Bias theo nhóm người dùng, tôi chọn bài **Yalcin & Bilge (2022), DOI 10.1016/j.ipm.2022.103100**.
+
+===== 11 | user | text | recipient=all | ts=1795671856.205 =====
+hãy tóm tắt cho bài đó theo bảng tôi đang có:
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+**Bài**
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+**Họ làm gì**
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+**Con số thật**
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+**Chỗ đề tài làm tiếp**
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Ji, TOIS 41(3)
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Xem thêm dữ liệu tương lai
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+SASRec NDCG@20 −5,4% … +16,8%; Yelp   −29,0% … −0,6%
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Chưa đo riêng từng người
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Daniil, TORS 2(1)
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Thử   11 thuật toán,   chia nhóm người
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+NeuMF đẩy   item niche gấp \~4 lần: %ΔGAP 399,1 / 399,6
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Chưa báo   chi phí
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Gusak, RecSys '25
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Khảo sát 75 bài + thử 3 mô hình chuỗi
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+77,3% dùng giữ cuối; Beauty 0,022 →   0,040 (+81,8%)
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Chưa đo thiên lệch
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Meng, RecSys '20
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Đổi cách chia, 230 mô hình
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+NMF 0,0879 → 0,1811 (2,06×); NeuMF   1,91×
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Chưa   so chi phí
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Parajuli, RecSys '26
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+So đánh giá thưa và dày
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Kendall τ 0,03–0,28; nhiều CI chứa 0
+
+| &#x20;&#x20;&#x20; |
+| ------------------ |
+
+Chưa gắn dữ liệu lớn
+
+===== 12 | assistant | code | recipient=api_tool.read_resource | ts=1795671857.311034 =====
+{"uri":"skills://plugins/plugin-management/plugin-management/skill.md","start_line":1}
+
+===== 13 | assistant | text | recipient=api_tool.call_tool | ts=1795671858.916857 =====
+The output of this plugin was redacted.
+
+===== 14 | assistant | text | recipient=all | ts=1795671869.250412 =====
+Dưới đây là nội dung tóm tắt theo đúng cấu trúc bảng của bạn. Tôi đã đối chiếu với bản PDF toàn văn để lấy số liệu thực tế, tránh tự suy diễn kết quả.
+
+| **Bài** | **Họ làm gì** | **Con số thật** | **Chỗ đề tài làm tiếp** |
+|---|---|---|---|
+| **Yalcin & Bilge, IP&M 59(6), 2022** | Thử 10 thuật toán recommendation; sử dụng 4 dataset; xây dựng 5 đặc trưng hồ sơ người dùng và chia thành nhóm High/Mid/Low để kiểm toán Popularity Bias, Fairness, Accuracy và Beyond-accuracy. | 4 dataset: MovieLens-1M (1.000.209 ratings), Douban Book (792.062), Yelp (198.397), Dianping (188.813). Tổng cộng **2.179.417 ratings**. xQuad cải thiện APLT khoảng **300% trở lên**; cải thiện Novelty tối đa khoảng **4%**. Mul giảm popularity bias mạnh nhưng đánh đổi ranking accuracy. | Chưa đánh giá chiến lược chia tập theo thời gian; chưa thử SASRec; chưa phân tích chi phí thực thi/runtime và khả năng mở rộng trên Spark. |
+
+Nguồn: Bảng 1, phần 3.1, Figures 19–23 và phần kết luận của bài báo. <Cite refs={["turn702430view0","turn774457view2","turn994723view4"]}/>
+
+## Chi tiết các thuật toán họ sử dụng
+
+10 thuật toán thực tế trong bài:
+
+- Random
+- ItemAVG
+- MMMF
+- WMF
+- HPF
+- IBPR
+- WBPR
+- SKM
+- NeuMF
+- VAE-CF
+
+<Cite refs={["turn774457view1","turn774457view2"]}/>
+
+## Lưu ý khi đưa vào bảng nghiên cứu
+
+Có hai điểm tôi nghĩ bạn nên giữ lại:
+
+1. Bài này không chỉ phân nhóm người dùng theo mức độ yêu thích item phổ biến. Họ phân tích 5 đặc trưng: Profile Size, Mean, Anomaly, Deviation và Entropy. Mỗi đặc trưng được dùng để xây dựng nhóm High/Mid/Low.
+2. Kết quả xQuad cải thiện APLT khoảng 300% trở lên không có nghĩa là accuracy tăng 300%. Đây là độ cải thiện của một metric beyond-accuracy; phương pháp này còn có thể làm giảm ranking accuracy.
+
+**DOI:** [10.1016/j.ipm.2022.103100](https://doi.org/10.1016/j.ipm.2022.103100)
+
+**Full-text:** [ResearchGate – PDF](https://www.researchgate.net/publication/364030602_Evaluating_unfairness_of_popularity_bias_in_recommender_systems_A_comprehensive_user-centric_analysis)
+
+**Mức độ liên quan với đề tài:** Cao về Popularity Bias và phân nhóm người dùng, nhưng không thay thế được các nghiên cứu chuyên sâu về Data Leakage và Temporal Split. Đây là một tài liệu bổ trợ tốt cho phần kiểm toán Popularity Bias của bạn.
+
+---
+
+If you want, I can:
+
+- Phân tích sâu chi tiết bài báo UID 10.1145/3569930
+- So sánh các chiến lược chia dữ liệu trong RecSys A
+- Đề xuất thứ tự đọc bài báo cho đề tài đo rò rỉ và thiên lệch

@@ -257,6 +257,7 @@
   \IfFileExists{\jobname.vt}{\input{\jobname.vt}}{}
   \end{longtable}}%
 }
+\makeatletter
 \ExplSyntaxOn
 \seq_new:N \g_tvt_keys_seq
 \prop_new:N \g_tvt_defs_prop
@@ -291,6 +292,7 @@
   }
 \AtEndDocument{ \tvt_write_sorted: }
 \ExplSyntaxOff
+\makeatother
 
 % ==========================================
 % BẮT ĐẦU NỘI DUNG VĂN BẢN

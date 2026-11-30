@@ -1,0 +1,185 @@
+﻿
+===== PDF PAGE 1 =====
+HUFLIT  •  Phương pháp nghiên cứu khoa học
+HƯỚNG DẪN CHUẨN BỊ SLIDE
+THUYẾT TRÌNH BÁO CÁO TIỂU LUẬN
+TS. Trần Minh Thái  •  Bảo vệ đề cương cuối kỳ
+1 / 12
+
+
+===== PDF PAGE 2 =====
+Bố cục trọng tâm và tỷ trọng đánh giá
+CHƯƠNG 1
+20%
+Cơ sở lý thuyết
+DIKW & Tư duy
+CHƯƠNG 2
+30%
+Bài toán & Tài 
+liệu
+W5H2 & Ma trận
+CHƯƠNG 3
+45%
+Đề cương chi 
+tiết
+FINER & Thiết kế
+KẾT LUẬN
+5%
+Tự đánh giá
+Khả thi & Hạn 
+chế
+2 / 12
+
+
+===== PDF PAGE 3 =====
+Nguyên tắc trình bày slide học thuật
+Cỡ chữ lớn (≥ 24pt)
+• Giúp Hội đồng đọc rõ 
+từ cuối phòng
+Nền sáng & Thoáng
+• Trang chiếu sáng sủa, 
+chắt lọc ý chính
+Trực quan hóa
+• Dùng sơ đồ, bảng biểu 
+thay đoạn văn dài
+3 / 12
+
+
+===== PDF PAGE 4 =====
+Vận dụng mô hình DIKW vào đề tài
+Dữ liệu (Data): Dữ liệu thô thu thập từ hệ thống
+Thông tin (Info): Thống kê tỷ lệ lỗi, xu hướng
+Tri thức (Knowledge): Quy luật, mô hình dự báo rút 
+ra
+Trí tuệ (Wisdom): Giải pháp hỗ trợ ra quyết định
+Yêu cầu trình bày
+• Chỉ rõ đóng góp DIKW 
+của chính đề tài
+• Nêu phương pháp tư 
+duy áp dụng
+• Không chép lại định 
+nghĩa lý thuyết
+4 / 12
+
+
+===== PDF PAGE 5 =====
+Phân tích bài toán thực tiễn theo W5H2
+WHAT & WHO
+Vấn đề cốt lõi và đối 
+tượng bị ảnh hưởng
+WHERE & WHEN
+Bối cảnh phát sinh và 
+tần suất lặp lại
+WHY & HOW MUCH
+Nguyên nhân gốc rễ và 
+thiệt hại định lượng
+Phát biểu vấn đề: Thực trạng → Hậu quả cụ thể → Hạn chế → Giải pháp đề xuất.
+5 / 12
+
+
+===== PDF PAGE 6 =====
+Quản lý tài liệu và đánh giá độ tin cậy
+Mendeley / Zotero
+• Quản lý tối thiểu 5 bài 
+báo, phân loại thẻ & 
+trích dẫn IEEE
+Xếp hạng uy tín
+• Kiểm tra SCImago 
+(Q1/Q2) hoặc hội nghị 
+CORE (A*/A/B)
+Think–Check–Submit
+• Thẩm định quy trình 
+phản biện, tránh tạp chí 
+kém uy tín
+6 / 12
+
+
+===== PDF PAGE 7 =====
+Ma trận tổng hợp và khoảng trống nghiên cứu
+Tài liệu
+Phương pháp
+Kết quả
+Hạn chế
+Nguyen et al. (Q1)
+Mạng LSTM
+Dự báo chuỗi thời 
+gian
+Thiếu dữ liệu phân tán
+Chen et al. (CORE 
+A*)
+Học máy bán lẻ
+Tối ưu tồn kho
+Độ trễ cao khi mở rộng
+Từ thực tiễn doanh nghiệp: Xuất phát 
+từ bài toán vận hành (W5H2).
+Từ khảo sát tài liệu: Khắc phục hạn 
+chế của các nghiên cứu trước.
+7 / 12
+
+
+===== PDF PAGE 8 =====
+Tiêu đề, mục tiêu và kiểm tra tính khả thi FINER
+Tiêu đề & Mục tiêu
+• Cấu trúc: [Phương pháp] + [Mục 
+tiêu] + [Phạm vi]
+• Gắn kết chặt chẽ mục tiêu (GO/SO) 
+và câu hỏi (RQ)
+Đánh giá theo khung FINER
+• F (Khả thi): Đủ dữ liệu, kỹ năng, thời 
+gian
+• I (Thú vị) & N (Mới): Giải quyết 
+khoảng trống
+• E (Đạo đức) & R (Thiết thực): Ẩn 
+danh & sát thực tế
+8 / 12
+
+
+===== PDF PAGE 9 =====
+Quy trình thực hiện và chỉ số đánh giá
+Thiết kế tổng thể
+• Thu thập → Tiền xử lý 
+→ Huấn luyện → Đánh 
+giá
+Chỉ số định lượng
+• Nêu công thức độ đo 
+(Accuracy, F1, MAPE) và 
+tham số
+Đối chiếu cơ sở
+• So sánh kết quả với 
+phương pháp hiện hành 
+(Baseline)
+9 / 12
+
+
+===== PDF PAGE 10 =====
+Hiệu quả dự kiến và quản lý rủi ro
+Giá trị ứng dụng
+• Lượng hóa chi phí tiết kiệm, hiệu 
+quả vận hành và ROI
+Tiến độ & Dự phòng
+• Lập kế hoạch 5 giai đoạn và giải 
+pháp ứng phó rủi ro
+10 / 12
+
+
+===== PDF PAGE 11 =====
+Tự đánh giá tính khả thi và giới hạn đề tài
+Dữ liệu nghiên cứu
+Nguồn dữ liệu hợp pháp và được ẩn 
+danh hóa.
+Năng lực kỹ thuật
+Sẵn sàng chuyên môn và công cụ triển 
+khai.
+Nguồn lực & Thời gian
+Phân bổ hợp lý ngân sách và các mốc 
+tiến độ.
+Giới hạn đề cương
+Nêu rõ phạm vi và hướng mở rộng 
+tương lai.
+11 / 12
+
+
+===== PDF PAGE 12 =====
+Trao đổi và Thảo luận (Q&A)
+12 / 12
+

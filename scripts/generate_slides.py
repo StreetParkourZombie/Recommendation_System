@@ -662,15 +662,15 @@ notes(s, "Bốn bước DIKW. Con số 8,76% tính trên dòng test, so với to
 
 # ---- S4 ----
 s = add_slide("Cách tư duy áp dụng",
-              "Có quy luật sẵn · nhìn nhiều lần · thấy lạ thì kiểm tra lại")
+              "Diễn dịch · quy nạp · suy đoán — từ lý thuyết đến kiểm chứng")
 add_thinking_card(
     s, 0.55, 1.48, 3.85, 4.62, ACCENT, BLUE_PALE,
-    "Cách 1", "Có quy luật sẵn",
-    ["Bắt đầu từ điều đã biết", "Áp vào trường hợp trước mặt",
-     "Thấy khác thì sửa cách hiểu"],
-    ["Bài trước: so công bằng cần cùng mốc thời gian.",
-     "Random lộ 98,92%; giữ cuối 0%.",
-     "Một ca ngược đủ bác cách hiểu cũ."])
+    "Cách 1 · Diễn dịch", "Suy từ lý thuyết",
+    ["Tiền đề: train/test độc lập", "Giả thuyết: random rò rỉ",
+     "Đối chiếu: SLI + số người"],
+    ["Theo lý thuyết tách tập: train/test độc lập.",
+     "Suy giả thuyết: random lộ thời gian.",
+     "Đối chiếu: SLI 98,92% so với 0%."])
 add_thinking_card(
     s, 4.74, 1.48, 3.85, 4.62, TEAL, TEAL_PALE,
     "Cách 2 · CHỦ ĐẠO", "Nhìn nhiều rồi kết luận",
@@ -689,15 +689,18 @@ add_thinking_card(
 for arrow_x in (4.44, 8.63):
     add_arrow(s, arrow_x, 3.45, size=20, color=ACCENT, width=0.26)
 add_banner(s, 0.55, 6.20, 12.15, 0.56,
-           "Cách 2 là cách làm chính. Cách 1 dùng lý thuyết có sẵn; "
-           "cách 3 là bước kiểm chứng thêm.",
+           "Cách 2 là cách làm chính. Cách 1 suy từ lý thuyết rồi đối chiếu; "
+           "cách 3 kiểm chứng nguyên nhân.",
            fill=NAVY, size=14, color=WHITE, bold=True, name="decor_think_band")
-notes(s, "Diễn dịch: bài TOIS 41(3) gợi ý cần cùng mốc thời gian; thử trên "
-         "dữ liệu thì random có SLI theo người 98,9158%, giữ lượt cuối 0%. "
-         "Một phản ví dụ đủ bác cách hiểu 'cứ giữ cuối là rò rỉ'. Quy nạp là "
-         "chủ đạo vì kết luận rút từ 3 cách chia × 5 mô hình. Suy đoán: thấy "
-         "ALS rơi từ 0,2581 xuống 0,0469, đoán do trộn ngẫu nhiên, rồi đếm "
-         "98,9158% để xác nhận. Không đụng số cũ 0,2584/0,0474.")
+notes(s, "Diễn dịch: bắt đầu từ lý thuyết học máy — đánh giá offline chỉ tin "
+          "được nếu tập train và test độc lập, không chứa thông tin tương lai. "
+          "Từ tiền đề đó suy giả thuyết: trộn ngẫu nhiên trên dữ liệu có "
+          "timestamp làm điểm số lạc quan. Đối chiếu bằng SLI theo người: "
+          "random 98,9158%, giữ lượt cuối 0%. Hạn chế của diễn dịch là phụ "
+          "thuộc tiền đề, nên đề tài dùng thêm quy nạp để kiểm chứng chéo. "
+          "Quy nạp là chủ đạo vì kết luận rút từ 3 cách chia × 5 mô hình. "
+          "Suy đoán: thấy ALS rơi từ 0,2581 xuống 0,0469, đoán do trộn ngẫu "
+          "nhiên, rồi đếm 98,9158% để xác nhận. Không đụng số cũ 0,2584/0,0474.")
 
 # ---- S5 ----
 s = add_slide("Phát biểu vấn đề: 6 câu hỏi", "Thực trạng → hậu quả → hạn chế → giải pháp")

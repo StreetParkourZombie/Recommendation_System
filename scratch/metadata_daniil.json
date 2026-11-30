@@ -1,0 +1,81 @@
+{
+  "id": "https://openalex.org/W4389564066",
+  "doi": "https://doi.org/10.1145/3637066",
+  "title": "Reproducing Popularity Bias in Recommendation: The Effect of Evaluation Strategies",
+  "publication_year": 2024,
+  "publication_date": "2024-03-07",
+  "type": "article",
+  "cited_by_count": 12,
+  "primary_location": {
+    "id": "doi:10.1145/3637066",
+    "doi": "https://doi.org/10.1145/3637066",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1145/3637066",
+    "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3637066",
+    "source": {
+      "id": "https://openalex.org/S4387284325",
+      "display_name": "ACM Transactions on Recommender Systems",
+      "issn_l": "2770-6699",
+      "issn": [
+        "2770-6699"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "listed_in": [
+        "ccf-c",
+        "cwts-core",
+        "jufo-1",
+        "norway-1"
+      ],
+      "host_organization": "https://openalex.org/P4310319798",
+      "host_organization_name": "Association for Computing Machinery",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310319798"
+      ],
+      "host_organization_lineage_names": [
+        "Association for Computing Machinery"
+      ],
+      "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "ACM Transactions on Recommender Systems",
+    "raw_type": "journal-article"
+  },
+  "authorships": [
+    {
+      "author": "Savvina Daniil",
+      "institutions": [
+        "Centrum Wiskunde & Informatica"
+      ]
+    },
+    {
+      "author": "Mirjam Cuper",
+      "institutions": [
+        "National Library of the Netherlands"
+      ]
+    },
+    {
+      "author": "Cynthia C. S. Liem",
+      "institutions": [
+        "Delft University of Technology"
+      ]
+    },
+    {
+      "author": "Jacco van Ossenbruggen",
+      "institutions": [
+        "Vrije Universiteit Amsterdam"
+      ]
+    },
+    {
+      "author": "Laura Hollink",
+      "institutions": [
+        "Centrum Wiskunde & Informatica"
+      ]
+    }
+  ]
+}

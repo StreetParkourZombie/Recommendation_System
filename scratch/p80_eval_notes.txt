@@ -1,0 +1,918 @@
+﻿--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\01.md:37
+> temporal_global
+  leave_one_out
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\01.md:64
+> | **[09] RecSys 2025 Cold-Start Popularity Bias** | Dùng để tham khảo cơ chế popularity bias ở cold-start. Không triển khai vì đề tài hiện tại không tập trung cold-start.        |
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\01.md:105
+> [09] cold-start popularity bias
+  ```
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:45
+> - Bài 05-10: nền tảng bias, survey, evaluation standpoint, cold-start và debias; chủ yếu đọc để định nghĩa và gap.
+  - Bài 11: kiểm tra metric consistency; dùng làm rule kiểm tra implementation.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:146
+> - `random80_20`, `temporal_global`, `leave_one_out`.
+  - `MostPopular`, `ALS`; SOTA chỉ sau baseline.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:168
+> - Phân biệt limitation: dataset, cold-start, local execution, thiếu dense ground truth, dependency.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:426
+> # Paper 09 — Inherited Popularity Bias in Cold-Start Item Recommendation
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:430
+> **Role:** supporting literature for unseen-item and cold-start interpretation.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:434
+> How popularity bias is inherited under cold-start item recommendation, task definition, datasets, models and metrics. Do not equate all unseen-item counts with cold-start recommendation quality.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:442
+> Inform interpretation of `unseen_item` diagnostics and limitations; project does not yet implement a dedicated cold-start model.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:446
+> - Cold-start definition:
+  - Data/model/method:
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:451
+>   '@ | Set-Content -Encoding utf8 (Join-Path $root '09_Cold_Start_Popularity.md'); @'
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:603
+> | 09 | [Cold-start bias](09_Cold_Start_Popularity.md)                      | Cold-start context                                |
+  | 10 | [Interactive debiasing](10_Interactive_Debiasing.md)                | Mitigation/future work                            |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:713
+> | 05-10 | Bias, cold-start and evaluation validity need explicit definitions | Define terminology, limitations and future work                                  | cited definitions; not direct quantitative evidence        | literature support                         |
+  | 11    | Metric implementation details change outcomes                      | Unit-test metric contract                                                        | hand-computed fixtures and consistency checks              | implementation control                     |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:744
+> - [09_Cold_Start_Popularity.md](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/References/Papers/Exploration/09_Cold_Start_Popularity.md>)
+  - [10_Interactive_Debiasing.md](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/References/Papers/Exploration/10_Interactive_Debiasing.md>)
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:783
+> - So sánh `temporal_global`
+  - So sánh `leave_one_out`
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:850
+>       validity, bias, cold-start, mitigation
+  ```
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:962
+> - **Paper 04–10:** định nghĩa, validity, cold-start, mitigation và discussion.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:215
+> Notebook 04 vẫn đang ở cell nặng nhất (ghi + verify + overlap join cho cả 3 split). 2/3 split đã nằm trên đĩa (`random80_20`, `temporal_global`), đang xử lý `leave_one_out`.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:268
+> | `temporal_global` | 19.999.279 | 5.000.816 | 0       | ✓    |
+  | `leave_one_out`   | 24.837.554 | 162.541   | 0       | ✓    |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:286
+> - `temporal_global`: 0% ở cả hai nghĩa
+  - `leave_one_out`: global 99,9988%, user 0,0000%
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:306
+> | temporal_global | 0,0455  | 0,2425 | 0,9997 | 101,26     | 6.219      |
+  | leave_one_out   | 0,0183  | 0,0384 | 0,9998 | 165,27     | 96.003     |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:366
+> | temporal_global | 0,0455      | 0,1311 | +0,0856 | ALS    |
+  | leave_one_out   | 0,0183      | 0,0467 | +0,0284 | ALS    |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:831
+> Số đã verify đúng, giữ nguyên: SLI 98,91%/0%/0%, NDCG 0,2556/0,1311/0,0467, eval_rel_users 158.692/6.219/96.003, G3 323.737/323.737, 14 bài PDF + provenance.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:861
+> Ran unseen % and 5.5x ratio source
+  Ran find unseen 8.76 and 5.5x in Main docs
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:862
+> Ran find unseen 8.76 and 5.5x in Main docs
+  Ran NDCG values check
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:880
+> | "unseen-item 8,76%"                                                     | "8,76% phim trong phần kiểm tra của split temporal là phim người dùng chưa từng chấm lần nào"                                                        |
+  | "99,9988% vs 0%" (khó hiểu)                                           | "CÙNG mô hình ALS, CÙNG dữ liệu — chỉ đổi cách chia tập, NDCG@10 rơi từ 0,2584 xuống 0,0474 (thấp hơn 5,5 lần)" — quy luật nói bằng 1 câu |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:2
+>         'temporal_violation_global', 'temporal_violation_global_pct',
+          'temporal_violation_user', 'temporal_violation_user_pct',
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:4
+>         'unseen_item_rows', 'unseen_item_pct',
+          'coldstart_user_rows',
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:6
+>         'eval_users', 'eval_relevant_users' dùng làm gì trong [05_audit_split_leakage.executed.ipynb](<file;file:///d%3A/Master%20Exers/Big%20Data/Recomendation_System/notebooks/jupyter/05_audit_split_leakage.executed.ipynb>)
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:19
+> | `temporal_violation_global`     | Số dòng test cũ hơn dòng mới nhất trong toàn bộ tập huấn             | Kiểm tra test có “nhìn lại quá khứ” so với mốc thời gian chung không |
+  | `temporal_violation_global_pct` | Cùng số trên, tính theo % của test                                         | So sánh mức rò rỉ giữa các cách chia                                      |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:20
+> | `temporal_violation_global_pct` | Cùng số trên, tính theo % của test                                         | So sánh mức rò rỉ giữa các cách chia                                      |
+  | `temporal_violation_user`       | Số dòng test cũ hơn dòng mới nhất của chính user đó trong tập huấn | Kiểm tra rò rỉ thật theo từng user                                          |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:23
+> | `unseen_item_rows`              | Số dòng test có phim chưa từng xuất hiện trong tập huấn                | Đo độ lạ của phim ở test                                                   |
+  | `unseen_item_pct`               | Cùng số trên, tính theo % của test                                         | Biết tập test khó hơn bao nhiêu                                             |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:24
+> | `unseen_item_pct`               | Cùng số trên, tính theo % của test                                         | Biết tập test khó hơn bao nhiêu                                             |
+  | `coldstart_user_rows`           | Số dòng test đến từ user không có trong tập huấn                       | Đo user mới, mô hình chưa biết gu                                          |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:27
+> | `eval_relevant_users`           | Số user có ít nhất 1 phim phù hợp ở test                                 | Biết ranking metrics có ý nghĩa với bao nhiêu user                         |
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:34
+> - `temporal_global`: `0.0%`
+  - `leave_one_out`: `99.9988%`
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:42
+> - `temporal_global`: `0.0%`
+  - `leave_one_out`: `0.0%`
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:49
+> `temporal_global` sạch thời gian:
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:51
+> - `temporal_violation_global = 0`
+  - `temporal_violation_user = 0`
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:56
+> - `unseen_item_rows = 438046`, `unseen_item_pct = 8.7595%` → phim chưa học được.
+  - `coldstart_user_rows = 4235246` → dòng test từ user mới.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:61
+> ### `eval_users` vs `eval_relevant_users`
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:64
+> `eval_relevant_users` = user có ít nhất 1 phim phù hợp để xếp hạng.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:69
+> - `temporal_global`: `4.5%`
+  - `leave_one_out`: `59.1%`
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:119
+> | `temporal_global` |              34,461 | `[356, 296, 318, 593, 480, 260, 2571, 110, 527, 589]`  |                67,781 |
+  | `leave_one_out`   |              58,987 | `[356, 318, 296, 593, 2571, 260, 480, 527, 110, 2959]` |                80,936 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:122
+> Đọc: top-10 `temporal_global` khác 2 split kia. Popularity phụ thuộc cách chia train. Không phải hằng số của dataset.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:140
+> Nên `eval_users` in ra ở notebook 06 = `len(ndcg_per_user)`. Con số này khớp `eval_relevant_users` của notebook 05, không phải tổng `eval_users` của notebook 05.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:154
+> | `temporal_global` |  0.0455 | 0.2425 |      6,219 |             290,588 |
+  | `leave_one_out`   |  0.0183 | 0.0384 |     96,003 |              96,003 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:160
+> - `temporal_global`: chỉ 24.25%, vì train cũ hơn, nhiều phim test chưa từng thấy.
+  - `leave_one_out`: 3.84%, vì mỗi user chỉ có 1 phim bị giữ lại. Trúng đúng phim đó trong top-10 khó hơn.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:16
+> | `temporal_global` | 0,1596 | 0,1332 |  0,1409 |      0,0455 |
+  | `leave_one_out`   | 0,0904 | 0,0469 |  0,0461 |      0,0183 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:19
+> Random thấp hơn temporal 0,0026. Cao hơn LOO 0,0666. Vấn đề thật: SASRec thua ALS/ItemKNN trên `random80_20`, thắng trên `temporal_global` + `leave_one_out`.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:25
+> 3. `temporal_global` + `leave_one_out` làm suy yếu lợi thế co-occurrence/popularity của CF. Mục tiêu next-item khớp eval hơn. SASRec dẫn.
+  4. SASRec cấu hình nhỏ, chưa tune: `hidden 50`, 1 block, 1 head, `maxlen 50`, `tuning_budget = 0`, 1 seed, subset user eval. Không đủ sức ép ALS/ItemKNN trên random leakage.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:53
+> | `temporal_global` |          0,0000 |  0,1332 |
+  | `leave_one_out`   |          0,0000 |  0,0469 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:69
+> | `temporal_global` |              6.214 |
+  | `leave_one_out`   |             95.977 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:72
+> 0,1332 tính trên 6.214 người. 0,2581 tính trên 158.626 người. Khác quần thể. Chưa so.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:80
+> | random vs temporal |  158.626 / 6.214 = 25,5× | Chặn      |
+  | random vs LOO      | 158.626 / 95.977 = 1,65× | Chặn      |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:82
+> | temporal vs LOO    |   95.977 / 6.214 = 15,4× | Chặn      |
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:130
+> `temporal_global` lấy mốc **P80 timestamp toàn cục**, không phải mốc từng user.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:135
+> - Mốc đã lưu: `threshold_ts = 1466834741` = `2016-06-25T06:05:41Z`. [split_manifest.json](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/runs/20261115_191009_04_build_splits_2a395f07/outputs/split_manifest.json#L15-L15>)
+  - Kết quả: train `19.999.279`, test `5.000.816`. Global/user temporal violation `0%` vì mọi test row ≥ mốc chung, mọi train row < mốc chung.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:141
+> - Audit `temporal_violation_global`: `test.timestamp < max(train.timestamp)`. [leakage.py](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/src/audit/leakage.py#L34-L47>)
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:158
+> - Protocol chốt 3 split theo tên `random80_20`, `temporal_global`, `leave_one_out`. `P80` làm `temporal_global` khớp tỉ lệ `random80_20`; so sánh 3 split cùng kích thước test. [experiment_protocol_v1.json](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/configs/experiment_protocol_v1.json#L11-L15>)
+  - Kết quả thực tế: test `5.000.816 / 25.000.095` = `20,003%`.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:170
+> - Protocol chốt `random80_20`; `temporal_global` = `latest global 20 percent by timestamp`. P80 giữ test ≈20%, cùng quy mô với random → so sánh 3 split công bằng. [experiment_protocol_v1.json](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/configs/experiment_protocol_v1.json#L11-L15>)
+  - Thực tế test `5.000.816 / 25.000.095 = 20,003%`. Mốc `1466834741` (`2016-06-25T06:05:41Z`), xấp xỉ do `percentile_approx`, `relativeError=0.01`.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:173
+> - P80 có giá: `unseen_item_rows` `8,7595%`; `coldstart_user_rows` `4.235.246`. Đây là limitation đã ghi, không phải lý do chọn `0.8`. [datasets.md](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/MetErrors/datasets.md#L41-L50>)
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\MetErrors\datasets.md:41
+> ## 3. Catalog Shift & Cold-start trong Temporal Split
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\MetErrors\datasets.md:43
+> ### [2026-11-03] [Leakage vs Cold-start] Cái giá của việc chia thời gian toàn cục
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\MetErrors\datasets.md:47
+>   - `unseen_item_rows`: 8,7595% số dòng test thuộc về phim chưa từng xuất hiện ở train.
+    - `coldstart_user_rows`: 4.235.246 dòng test thuộc về user mới hoàn toàn.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\MetErrors\datasets.md:49
+> - **Hậu quả:** Mô hình lọc cộng tác cổ điển (ALS / Matrix Factorization) hoàn toàn bất lực trước user/item cold-start này nếu không có fallback hoặc cơ chế hybrid.
+  - **Giải pháp:** Định nghĩa rõ tập `eval_users` (user có $\ge 5$ tương tác trong train và $\ge 1$ tương tác test có rating $\ge 4.0$) để đo lường công bằng trên cùng tập user hợp lệ giữa 3 phương pháp chia.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:27
+> 05_audit_split_leakage   temporal_violation (toàn cục + user), unseen_item, cold_start → L5 PASS
+     │
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:119
+> │  S3  sinh 3 split:  random80_20 | temporal_global | leave_one_out  │
+  │      └─ materialize → D:\recsys_data\splits\        (notebook 04)   │
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:121
+> │  S4  audit tầng 1: temporal_violation, unseen_item, cold_start     │
+  │      (notebook 05)                                                  │
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:246
+> | `temporal_global` | `df.withColumn("is_test", F.col("timestamp") >= F.lit(THR))`, `THR = percentile_approx(timestamp, 0.8)` |
+  | `leave_one_out`   | `Window.partitionBy("userId").orderBy(timestamp.desc(), movieId.asc())` → `rn == 1`                    |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:253
+> unseen = test.join(broadcast(train.select("movieId").distinct()), "movieId", "left_anti").count()
+  cold   = test.join(broadcast(train.select("userId").distinct()), "userId", "left_anti").count()
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:296
+> | `audit_metrics`   | **42 field** đầy đủ: `{split, model, ndcg10, dcg10, hit_rate10, catalog_coverage, longtail_coverage, gini_exposure, avg_pop_rec, avg_pop_all, popularity_bias_ratio, train_rows, test_rows, train_max_ts, train_max_ts_iso, test_min_ts, test_min_ts_iso, temporal_violation_global, temporal_violation_global_pct, temporal_violation_user, temporal_violation_user_pct, unseen_item_rows, unseen_item_pct, coldstart_user_rows, eval_users, eval_test_rows, eval_relevant_users, test_relevant_eval_rows, relevance_threshold, min_train_threshold, seed, spark_version, dataset, run_at, + tham số ALS}` | `scripts/05_store_mongodb.py` ← `D:\recsys_data\poc\poc6_*.json` (đường A) |
+  | `item_profile`    | `{movieId, title, year, genres[]}`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | `movies.csv` (62.423 phim)                               |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:332
+> - Bảng 1: chỉ số cấp dữ liệu (train/test, rò rỉ, unseen item, user lạnh, tập đánh giá).
+  - Bảng 2: NDCG@10, Hit Rate@10, độ phủ danh mục, độ phủ đuôi dài, Gini, tỷ lệ thiên lệch.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:349
+>              random80_20          temporal_global        leave_one_out
+                      │                     │                     │
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:378
+> | G4   | `temporal_violation_global_pct(random) > 95%`                         | ✅ pass (100,0000%)                      | kiểm tra lại định nghĩa split       |
+  | G5   | `temporal_violation_global_pct(temporal_global) == 0`                 | ✅ pass (0,0000%)                        | kiểm tra threshold                      |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:379
+> | G5   | `temporal_violation_global_pct(temporal_global) == 0`                 | ✅ pass (0,0000%)                        | kiểm tra threshold                      |
+  | G6   | NDCG của ALS ≥ NDCG popularity (sanity)                               | ✅ pass (3/3 split)                      | kiểm tra top-K/mask                     |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:381
+> | G7   | `eval_relevant_users` > 0 ở mọi split (tập đánh giá khả dụng) | ✅ pass (temporal: 6.214 > 0 — số ALS)            | cảnh báo khi so sánh NDCG giữa split |
+  | G8   | Gap 3 phần nằm trong 200–250 từ                                     | ✅ pass (237 từ)                        | rút gọn `scripts/09_count_gap.py`    |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:389
+> | L5 | `temporal_violation_global_pct(random) > 95%` và `== 0` với temporal | ✅ PASS (98,9158% user-relative / 0,0000%) | `20261115_192229_05_audit_split_leakage_8e672786` |
+  | L6a | MostPopular NDCG giảm đơn điệu random → temporal → LOO | ✅ PASS (0,0852 → 0,0455 → 0,0183) | `20261115_192522_06_mostpopular_baseline_c39572de`; rerun `20261118_021147_06_mostpopular_baseline_6d59bb2c` (thêm npz per-user); rerun 2026-11-20 `20261120_004801_06_mostpopular_baseline_cde8a34b` (thêm novelty10/diversity10) |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:396
+> | L12 | Mọi cặp kiểm định: `n_paired >= 30`, báo đủ p + 95% CI + r | ✅ PASS (**20/20 cặp, 5 model**, min n=6.214; mọi cặp SASRec sau sửa p<0,05) | `20261118_151202_..._9b864f59` (nền 20 cặp); rerun 2026-11-26 sau sửa SASRec `20261126_134612_12_paired_stats_54c01e2b` (canonical) |
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:400
+> > **G7 cảnh báo:** `eval_relevant_users` chênh rất lớn giữa split (158.692 / 6.219 / 96.003 — số của Popularity/Random/ItemKNN; ALS: 158.626 / 6.214 / 95.977). NDCG **không** so cặp được giữa các split. Xem `Drawbacks.md` §3.3.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Architecture.md:523
+> python scripts\11_peruser_ndcg.py temporal_global
+  python scripts\11_peruser_ndcg.py leave_one_out
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Dataset_Selection.md:70
+> | `D:\recsys_data\splits\temporal_global\{train,test}\` | 19.999.279 / 5.000.816 dòng | — |
+  | `D:\recsys_data\splits\leave_one_out\{train,test}\` | 24.837.554 / 162.541 dòng | — |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Document_Indexing.md:27
+> | [MetErrors/datasets.md](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/MetErrors/datasets.md) | Hiểu sai cấu trúc dữ liệu, cặp trùng (duplicate pairs), timestamp ties (1.799.454 nhóm / 78.496 user), giá phải trả của `temporal_global` (cold-start 4.235.246 dòng), định nghĩa split. |
+  | [MetErrors/io.md](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/MetErrors/io.md) | `HADOOP_HOME and hadoop.home.dir are unset` → `UnsatisfiedLinkError NativeIO$Windows.access0` → chốt cần **cả** `winutils.exe` **và** `hadoop.dll`; SHA-256 CSV/Parquet; dọn `spark_tmp`; I/O Windows MAX_PATH. |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Document_Indexing.md:41
+> | [04_build_splits.ipynb](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/notebooks/jupyter/04_build_splits.ipynb) | Sinh 3 split (`random80_20`, `temporal_global`, `leave_one_out`), ghi Parquet xuống `D:\recsys_data\splits\`, verify `matches_expected` + `overlap=0` | **L4 PASS** | `20261115_191009_04_build_splits_2a395f07` |
+  | [05_audit_split_leakage.ipynb](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/notebooks/jupyter/05_audit_split_leakage.ipynb) | Audit cấp dữ liệu: `temporal_violation` (toàn cục + user), `unseen_item`, `cold_start`, `eval_*` | **L5 PASS** | `20261115_192229_05_audit_split_leakage_8e672786` |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Document_Indexing.md:42
+> | [05_audit_split_leakage.ipynb](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/notebooks/jupyter/05_audit_split_leakage.ipynb) | Audit cấp dữ liệu: `temporal_violation` (toàn cục + user), `unseen_item`, `cold_start`, `eval_*` | **L5 PASS** | `20261115_192229_05_audit_split_leakage_8e672786` |
+  | [06_mostpopular_baseline.ipynb](file:///d:/Master%20Exers/Big%20Data/Recomendation_System/notebooks/jupyter/06_mostpopular_baseline.ipynb) | Baseline MostPopular: NDCG@10, Hit@10, MRR, coverage, Gini, `bias_ratio`, novelty/diversity (rerun 20/11) | **L6a PASS** | `20261120_004801_06_mostpopular_baseline_cde8a34b` (rerun 20/11 novelty/diversity; trước: `20261118_021147_..._6d59bb2c` lưu npz, `20261115_192522_..._c39572de`) |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Drawbacks.md:83
+> - Mỗi split có tập user đánh giá riêng: **158.692 / 6.219 / 96.003** user có ≥ 1 tương tác liên quan (số của Popularity/Random/ItemKNN; ALS là **158.626 / 6.214 / 95.977**).
+  - **Hạn chế:** NDCG của `temporal_global` (0,1332) và `random80_20` (0,2581) được tính trên hai quần thể khác nhau → **không** so sánh trực tiếp được bằng test ghép cặp. (Số FULL run 2026-11-17; số subsample cũ 0,1311 / 0,2556.)
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Drawbacks.md:84
+> - **Hạn chế:** NDCG của `temporal_global` (0,1332) và `random80_20` (0,2581) được tính trên hai quần thể khác nhau → **không** so sánh trực tiếp được bằng test ghép cặp. (Số FULL run 2026-11-17; số subsample cũ 0,1311 / 0,2556.)
+  - Kiểm định Wilcoxon chỉ hợp lệ **trong** một split (so ALS với Popularity trên cùng user). So sánh **giữa** split chỉ được dùng để mô tả **độ lớn hiệu ứng co lại**, kèm chỉ số cấp dữ liệu giải thích nguyên nhân.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Drawbacks.md:87
+> ### 3.4. `temporal_global` Đổi Rò Rỉ Lấy Dịch Chuyển Miền
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Drawbacks.md:89
+> - Loại được rò rỉ (0,0000%) nhưng **mất 96,1% mẫu đánh giá** (158.692 → 6.219 user — số của Popularity) và có **8,7595%** dòng test trỏ tới item chưa từng thấy trong train.
+  - **Hệ quả:** NDCG thấp ở split này một phần là do tập test khó hơn, không hoàn toàn do mô hình yếu.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Drawbacks.md:128
+> - Đường E (2026-11-18, cuối): thêm SASRec GPU + MRR cho cả 5 model; `comparison.json` `20261118_151159_..._1e0f72fa`, `paired_stats.json` `20261118_151202_..._9b864f59` (20 cặp, min n=6.214). NDCG/ALS giữ nguyên đường D — bằng chứng pipeline ổn định khi ghép model thứ 5. **Canonical hiện tại:** `comparison.json` `20261126_134605_09_compare_and_reversal_6b0b99be`, `paired_stats.json` `20261126_134612_12_paired_stats_54c01e2b` (sau sửa target SASRec); run cũ giữ truy vết.
+  - Đường F (2026-11-26, sau sửa target SASRec): SASRec `20261126_122314_13_sasrec_ce_9ff61016`, compare `20261126_134605_09_compare_and_reversal_6b0b99be`, paired `20261126_134612_12_paired_stats_54c01e2b`; 4 baseline giữ nguyên số, hash artifact đường E không đổi. Run cũ giữ làm truy vết.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Drawbacks.md:135
+> - **Hệ quả:** ranh giới split của `temporal_global` dịch chuyển nhẹ nếu đổi `relativeError`. Không được assert bằng `==` trên mốc này.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Environment.md:191
+> | `D:\recsys_data\poc\peruser\peruser_temporal_global.csv` | 1.363 user, 68.846 B |
+  | `D:\recsys_data\poc\peruser\peruser_leave_one_out.csv` | 17.704 user |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Environment.md:219
+> random80_20 | temporal_global | leave_one_out
+  MostPopular | Random | ALS | ItemKNN | SASRec_CE
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:21
+> temporal_violation_global = |{ r ∈ test : r.timestamp < max(train.timestamp) }|
+  temporal_violation_global_pct = 100 × temporal_violation_global / |test|
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:22
+> temporal_violation_global_pct = 100 × temporal_violation_global / |test|
+  ```
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:41
+> | temporal_global | 0,0000% | 0,0000% |
+  | leave_one_out | 99,9988% | **0,0000%** |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:46
+> ### 1.2 `unseen_item_rows` — dịch chuyển miền item
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:49
+> unseen_item_rows = |{ r ∈ test : r.movieId ∉ distinct(train.movieId) }|
+  unseen_item_pct = 100 × unseen_item_rows / |test|
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:50
+> unseen_item_pct = 100 × unseen_item_rows / |test|
+  ```
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:55
+> **Kết quả đo thật:** `random80_20` 0,0573% · `temporal_global` **8,7595%** · `leave_one_out` 0,0388%.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:57
+> → Đây là **cái giá** của việc loại bỏ rò rỉ thời gian: 8,76% số dòng kiểm định trong temporal_global trỏ tới phim chưa từng xuất hiện.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:65
+> **Kết quả đo thật:** `random80_20` 0 · `temporal_global` **4.235.246** · `leave_one_out` 0.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:71
+> - `eval_relevant_users` = số user có **≥ 1 tương tác liên quan** (rating ≥ 4,0) trong test → mới đóng góp được cho NDCG.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:77
+> > Bảng dưới là số của **Popularity/Random/ItemKNN**. ALS có tập eval riêng: **158.626 / 6.214 / 95.977**.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:79
+> | Split | eval_users | eval_relevant_users | tỷ lệ co lại |
+  |---|---|---|---|
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:82
+> | temporal_global | 137.839 | **6.219** | **4,5%** |
+  | leave_one_out | 162.541 | 96.003 | 59,1% |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:85
+> → temporal_global **mất 96,1% mẫu đánh giá** so với ngẫu nhiên. Đây là lý do NDCG của temporal không thể so trực tiếp với random (nguyên tắc báo cáo số 2).
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:213
+> - `eval_relevant_users` của Popularity/Random/ItemKNN: **158.692 / 6.219 / 96.003**
+  - `eval_relevant_users` của ALS: **158.626 / 6.214 / 95.977**
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:214
+> - `eval_relevant_users` của ALS: **158.626 / 6.214 / 95.977**
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:228
+> | temporal_global | Popularity | 0,0455 | – | 0,000290 | 0 | 0,9997 | **101,26** |
+  | temporal_global | ALS (implicit) | **0,1364** | 0,1599 | 0,056629 | 0 | 0,9713 | 11,20 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:229
+> | temporal_global | ALS (implicit) | **0,1364** | 0,1599 | 0,056629 | 0 | 0,9713 | 11,20 |
+  | leave_one_out | Popularity | 0,0183 | – | 0,000170 | 0 | 0,9998 | **165,27** |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:239
+> | temporal_global | Popularity | 0,0455 | 0,1761 | 0,9997 | 101,26 |
+  | temporal_global | ALS | 0,1364 | 0,5279 | 0,9713 | 11,20 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:240
+> | temporal_global | ALS | 0,1364 | 0,5279 | 0,9713 | 11,20 |
+  | leave_one_out | Popularity | 0,0183 | 0,0708 | 0,9998 | 165,27 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:259
+> 3. **Đổi rò rỉ lấy dịch chuyển miền**: temporal_global loại rò rỉ (0%) nhưng mất 96,1% mẫu đánh giá (158.688 → 6.219 user — số của Popularity) và có 8,76% item chưa từng xuất hiện.
+  4. **Thiên lệch phổ biến**: Popularity 101–165× so với trung bình catalog; ALS chỉ 11–12×. Nhưng `longtail_coverage = 0` ở cả 6 tổ hợp → **giảm thiên lệch ≠ xử lý thiên lệch**.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:291
+> | `temporal_global` | **1.363** | chỉ user trong 20% thời gian cuối có tương tác liên quan |
+  | `leave_one_out` | **17.704** | user có ≥5 tương tác train (`min_train=5`) |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:312
+> | temporal_global | NDCG@10 | 0,0435 (0,0380–0,0493) | 0,1364 (0,1260–0,1470) | **+0,0929** | < 0,001 | 0,521 | 0,729 | 0,361 | **có ý nghĩa** |
+  | temporal_global | Hit@10 | 0,0418 (0,0315–0,0528) | 0,1599 (0,1409–0,1790) | **+0,1181** | < 0,001 | 0,305 | 0,722 | 0,169 | **có ý nghĩa** |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:313
+> | temporal_global | Hit@10 | 0,0418 (0,0315–0,0528) | 0,1599 (0,1409–0,1790) | **+0,1181** | < 0,001 | 0,305 | 0,722 | 0,169 | **có ý nghĩa** |
+  | temporal_global | PerUserPopSkew | 101,26 (hằng) | 28,99 (27,90–30,12) | **−72,27** | < 0,001 | −3,460 | −1,000 | n/a¹ | **có ý nghĩa** |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:314
+> | temporal_global | PerUserPopSkew | 101,26 (hằng) | 28,99 (27,90–30,12) | **−72,27** | < 0,001 | −3,460 | −1,000 | n/a¹ | **có ý nghĩa** |
+  | temporal_global | TailCount@10 | 0,0000 | 0,0000 | 0,0000 | n/a² | n/a | n/a | n/a | **mô tả** (hằng số) |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:315
+> | temporal_global | TailCount@10 | 0,0000 | 0,0000 | 0,0000 | n/a² | n/a | n/a | n/a | **mô tả** (hằng số) |
+  | leave_one_out | NDCG@10 | 0,0188 (0,0172–0,0203) | 0,0474 (0,0450–0,0498) | **+0,0286** | < 0,001 | 0,169 | 0,537 | 0,245 | **có ý nghĩa** |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:347
+> python scripts\11_peruser_ndcg.py temporal_global   # ~5,5 phút
+  python scripts\11_peruser_ndcg.py leave_one_out    # ~5,3 phút
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:375
+> | `temporal_global` | 0,0455 | 0,0455 | 0,1364 | 0,1311 | **0,1332** | +0,0856 | +0,0877 |
+  | `leave_one_out` | 0,0183 | 0,0183 | 0,0474 | 0,0467 | **0,0469** | +0,0284 | +0,0286 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:378
+> **Đường C là chuẩn từ 2026-11-17** — ALS fit toàn bộ 162.541 user (run `20261117_185700_08_als_implicit_7be22080`, RUN_FINISH COMPLETED, mọi gate PASS). So với đường B: NDCG chênh ≤ 1% (0,2556 → 0,2581 random80_20) — subsample 30k trước đó đủ đại diện. Bias ratio ALS (đường C): 18,66 / 12,69 / 17,31; eval_users ALS: 158.626 / 6.214 / 95.977.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:388
+> | `temporal_global` | Popularity | 0,000290 | 0,000290 | 0,9997 | 0,9997 | 101,26 | 101,2576 |
+  | `temporal_global` | ALS | 0,056629 | 0,060519 | 0,9713 | 0,9780 | 11,20 | 10,6271 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:389
+> | `temporal_global` | ALS | 0,056629 | 0,060519 | 0,9713 | 0,9780 | 11,20 | 10,6271 |
+  | `leave_one_out` | Popularity | 0,000170 | 0,000170 | 0,9998 | 0,9998 | 165,27 | 165,2696 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:406
+> | `temporal_global` | 0,0009 | 0,0093 | 0,0002 | 0,90 | 0,8343 | 6.219 |
+  | `leave_one_out` | 0,0001 | 0,0002 | 0,0002 | 1,0 | 1,0000 | 96.003 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:428
+> | `temporal_global` | ALS | 0,1332 | 43,2 | 79,2 | 6.214 |
+  | `temporal_global` | ItemKNN | 0,1409 | 58,5 | 94,2 | 6.219 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:429
+> | `temporal_global` | ItemKNN | 0,1409 | 58,5 | 94,2 | 6.219 |
+  | `temporal_global` | Random | 0,0009 | 0,0 | 18,4 | 6.219 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:430
+> | `temporal_global` | Random | 0,0009 | 0,0 | 18,4 | 6.219 |
+  | `temporal_global` | MostPopular | 0,0455 | — | 2,4 * | 6.219 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:431
+> | `temporal_global` | MostPopular | 0,0455 | — | 2,4 * | 6.219 |
+  | `leave_one_out` | ALS | 0,0469 | 38,4 | 100,4 | 95.977 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:464
+> | `temporal_global` | 0,1409 | 0,4817 | 0,0407 | 22,0094 | 0,0160 | 58,5 | 94,2 |
+  | `leave_one_out` | 0,0461 | 0,0898 | 0,0898 | 19,3515 | 0,0283 | 83,2 | 184,5 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:469
+> 1. **ItemKNN vượt ALS ở `random80_20` (+0,0098) và `temporal_global` (+0,0077), thua ở `leave_one_out` (−0,0008)** → ngôi đầu đổi chỗ theo chiến lược chia. Đây là phát hiện RQ1 chính, xem §4.9.
+  2. **ItemKNN hơn sàn 893,0× / 156,6× / 461,0×** (ALS: 860,3× / 148,0× / 469,0×) — cùng bậc độ lớn, xác nhận cả hai model kinh điển đều "học được" như nhau trên split rò rỉ.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:486
+> | `temporal_global` | ALS vs MostPopular | 6.214 | +0,0878 | 1,1e-297 | [+0,0833, +0,0924] | 0,647 | trung bình |
+  | `temporal_global` | ALS vs Random | 6.214 | +0,1323 | <1e-300 | [+0,1274, +0,1371] | 0,986 | lớn |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:487
+> | `temporal_global` | ALS vs Random | 6.214 | +0,1323 | <1e-300 | [+0,1274, +0,1371] | 0,986 | lớn |
+  | `temporal_global` | ItemKNN vs MostPopular | 6.219 | +0,0954 | <1e-300 | [+0,0909, +0,0999] | 0,702 | lớn |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:488
+> | `temporal_global` | ItemKNN vs MostPopular | 6.219 | +0,0954 | <1e-300 | [+0,0909, +0,0999] | 0,702 | lớn |
+  | `temporal_global` | ALS vs ItemKNN | 6.214 | −0,0077 | 3,0e-03 | [−0,0118, −0,0036] | −0,016 | gần không |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:489
+> | `temporal_global` | ALS vs ItemKNN | 6.214 | −0,0077 | 3,0e-03 | [−0,0118, −0,0036] | −0,016 | gần không |
+  | `leave_one_out` | ALS vs MostPopular | 95.977 | +0,0286 | <1e-300 | [+0,0276, +0,0297] | 0,531 | trung bình |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:516
+> SASRec + CE chạy GPU RTX 4050 6 GB (`torch 2.14.1+cu126`, CUDA 12.6), fit **toàn bộ 162.541 user** nhưng đánh giá trên **subset user** (`val_fraction_users = 0.1`, eval 158.472 / 6.211 / 95.938 user ở bản gốc); mọi cặp Wilcoxon có SASRec dùng **giao user**. `tuning_budget = 0`, 1 seed — bảng trên là số trước sửa lỗi target; số canonical sau sửa ở §4.10b. Không dùng bảng này để kết luận SOTA. 4 baseline chạy CPU Spark `local[4]` — **KHÔNG so sánh runtime GPU-vs-CPU**. Số smoke (`0,1064`, 1 split, 2.933 user) không xuất hiện ở bảng này.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:528
+> | `temporal_global` | 0,1596 | 0,3041 | 12,0500 | 0,7564 | 1013,6 | 1042,0 | 10 / 13 |
+  | `leave_one_out` | 0,0904 | 0,0672 | 10,9307 | 0,7221 | 1756,6 | 1795,5 | 10 / 13 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:535
+> 20 cặp = 20 cặp nền (4 baseline × 3 split) + 8 cặp SASRec (SASRec vs 4 baseline trên `random80_20` và `leave_one_out`; bỏ cặp `temporal_global` để giữ đúng 20). Mọi cặp `n_paired ≥ 30`, `min_n = 6.214`, `model_count = 5`. 20 cặp nền giữ nguyên số ở §4.9. 8 cặp SASRec sau sửa: mọi p < 0,05. Random: thắng MostPopular (`+0,0717`, r = 0,348), thắng Random (`+0,1567`, r = 0,996), thua ALS (`−0,1013`, r = −0,374) và ItemKNN (`−0,1112`, r = −0,356). LOO: thắng cả 4 (`+0,0721 / +0,0435 / +0,0903 / +0,0443`, r = 0,703 / 0,400 / 0,998 / 0,391). So trên giao user, không phải toàn population; `tuning_budget = 0`, 1 seed. Không kết luận SOTA yếu hơn bản chất.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:594
+> | `temporal_global` | 20,1790 | 8,4194 | 9,4513 | 10,8393 | 12,0500 |
+  | `leave_one_out` | 21,0842 | 8,4907 | 9,2901 | 10,1006 | 10,9307 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:602
+> | `temporal_global` | 0,8296 | 0,7883 | 0,7921 | 0,7351 | 0,7564 |
+  | `leave_one_out` | 0,8400 | 0,7648 | 0,7891 | 0,7472 | 0,7221 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:626
+> | `temporal_global` | MostPopular | — | 2,5 * |
+  | `temporal_global` | Random | 0,0 | 17,1 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:627
+> | `temporal_global` | Random | 0,0 | 17,1 |
+  | `temporal_global` | ALS | 36,2 | 65,9 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:628
+> | `temporal_global` | ALS | 36,2 | 65,9 |
+  | `temporal_global` | ItemKNN | 55,0 | 88,0 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:629
+> | `temporal_global` | ItemKNN | 55,0 | 88,0 |
+  | `temporal_global` | SASRec+CE | 1013,6 | 1042,0 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:630
+> | `temporal_global` | SASRec+CE | 1013,6 | 1042,0 |
+  | `leave_one_out` | MostPopular | — | 3,8 * |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:648
+> | `temporal_global` | 5.000 | 4.206,0 | ≈0 | 2,262 / 2,262 / 3,222 / 2,253 |
+  | `leave_one_out` | 5.000 | 773,1 | 2,91e-167 | 2,449 / 2,449 / 2,643 / 2,458 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Metrics.md:702
+> 2. **Không so sánh chéo split bằng NDCG thuần** — tập test khác nhau về bản chất. Phải đi kèm chỉ số cấp dữ liệu (`unseen_item_pct`, `temporal_violation_pct`) để giải thích **tại sao** NDCG khác nhau.
+  3. **Độ lớn quan trọng hơn thứ hạng tuyệt đối**: kết luận chính là *thứ hạng mô hình có đảo chiều không* dưới 3 split, và *popularity bias có biến mất không*.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\System_Context.md:29
+>    │  random80_20 | temporal_global | leave_one_out
+  │  S3b Spark: Popularity + ALS implicit + Random baseline (numpy top-K)   │  D:\recsys_data\splits\<strategy>\{train,test}\part-*.parquet  (735 MB)
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\System_Context.md:31
+>    │  → temporal_violation (toàn cục + user-relative), unseen_item, cold_start
+     ▼
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\System_Context.md:76
+> | `temporal_global` | `timestamp ≥ P80(timestamp)` | Không rò rỉ, nhưng item mới không có trong train |
+  | `leave_one_out` | mỗi user giữ 1 tương tác mới nhất | Không rò rỉ, test rất nhỏ → phương sai lớn |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\System_Context.md:192
+> Project vẫn dùng MovieLens-25M project protocol, `random80_20`, `temporal_global`, `leave_one_out`, MostPopular và ALS trước. Track này trả lời RQ1–RQ4; không dùng để khẳng định đã tái lập Paper 01.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\System_Context.md:223
+> 3. **Đổi rò rỉ lấy dịch chuyển miền** — `temporal_global` mất **96,1%** mẫu đánh giá
+     (158.688 → 6.219 user — số của Popularity; ALS là 158.626 → 6.214).
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\System_Context.md:224
+>    (158.688 → 6.219 user — số của Popularity; ALS là 158.626 → 6.214).
+  4. **Giảm thiên lệch ≠ xử lý thiên lệch** — `PerUserPopSkew` giảm mạnh (dz −2,28 đến −3,46,
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\System_Context.md:245
+> | `temporal_global` | 1.363 | +0,0929 | < 0,001 | 0,521 | 0,729 |
+  | `leave_one_out` | 17.704 | +0,0286 | < 0,001 | 0,169 | 0,537 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\System_Context.md:272
+> | L12 | `12_paired_stats` | `20261126_134612_12_paired_stats_54c01e2b` | Wilcoxon + 95% CI + rank-biserial r, **20 cặp / 5 model**, all `n>=30`, min 6.214 |
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\System_Context.md:279
+> | `temporal_global` | 0,0009 | 0,0455 | **0,1409** | 0,1332 | 148,0× | ItemKNN |
+  | `leave_one_out` | 0,0001 | 0,0183 | 0,0461 | **0,0469** | 469,0× | ALS |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\System_Context.md:301
+> | `temporal_global` ALS vs MostPopular | 6.214 | +0,0878 | 1,1e-297 | [+0,0833, +0,0924] | 0,647 | trung bình |
+  | `temporal_global` ALS vs Random | 6.214 | +0,1323 | <1e-300 | [+0,1274, +0,1371] | 0,986 | lớn |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\System_Context.md:302
+> | `temporal_global` ALS vs Random | 6.214 | +0,1323 | <1e-300 | [+0,1274, +0,1371] | 0,986 | lớn |
+  | `temporal_global` ItemKNN vs MostPopular | 6.219 | +0,0954 | <1e-300 | [+0,0909, +0,0999] | 0,702 | lớn |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\System_Context.md:303
+> | `temporal_global` ItemKNN vs MostPopular | 6.219 | +0,0954 | <1e-300 | [+0,0909, +0,0999] | 0,702 | lớn |
+  | `temporal_global` ALS vs ItemKNN | 6.214 | −0,0077 | 3,0e-03 | [−0,0118, −0,0036] | −0,016 | gần không |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\System_Context.md:304
+> | `temporal_global` ALS vs ItemKNN | 6.214 | −0,0077 | 3,0e-03 | [−0,0118, −0,0036] | −0,016 | gần không |
+  | `leave_one_out` ALS vs MostPopular | 95.977 | +0,0286 | <1e-300 | [+0,0276, +0,0297] | 0,531 | trung bình |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\MetErrors\datasets.md:41
+> ## 3. Catalog Shift & Cold-start trong Temporal Split
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\MetErrors\datasets.md:43
+> ### [2026-11-03] [Leakage vs Cold-start] Cái giá của việc chia thời gian toàn cục
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\MetErrors\datasets.md:47
+>   - `unseen_item_rows`: 8,7595% số dòng test thuộc về phim chưa từng xuất hiện ở train.
+    - `coldstart_user_rows`: 4.235.246 dòng test thuộc về user mới hoàn toàn.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\MetErrors\datasets.md:49
+> - **Hậu quả:** Mô hình lọc cộng tác cổ điển (ALS / Matrix Factorization) hoàn toàn bất lực trước user/item cold-start này nếu không có fallback hoặc cơ chế hybrid.
+  - **Giải pháp:** Định nghĩa rõ tập `eval_users` (user có $\ge 5$ tương tác trong train và $\ge 1$ tương tác test có rating $\ge 4.0$) để đo lường công bằng trên cùng tập user hợp lệ giữa 3 phương pháp chia.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\01.md:37
+> temporal_global
+  leave_one_out
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\01.md:64
+> | **[09] RecSys 2025 Cold-Start Popularity Bias** | Dùng để tham khảo cơ chế popularity bias ở cold-start. Không triển khai vì đề tài hiện tại không tập trung cold-start.        |
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\01.md:105
+> [09] cold-start popularity bias
+  ```
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:45
+> - Bài 05-10: nền tảng bias, survey, evaluation standpoint, cold-start và debias; chủ yếu đọc để định nghĩa và gap.
+  - Bài 11: kiểm tra metric consistency; dùng làm rule kiểm tra implementation.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:146
+> - `random80_20`, `temporal_global`, `leave_one_out`.
+  - `MostPopular`, `ALS`; SOTA chỉ sau baseline.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:168
+> - Phân biệt limitation: dataset, cold-start, local execution, thiếu dense ground truth, dependency.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:426
+> # Paper 09 — Inherited Popularity Bias in Cold-Start Item Recommendation
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:430
+> **Role:** supporting literature for unseen-item and cold-start interpretation.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:434
+> How popularity bias is inherited under cold-start item recommendation, task definition, datasets, models and metrics. Do not equate all unseen-item counts with cold-start recommendation quality.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:442
+> Inform interpretation of `unseen_item` diagnostics and limitations; project does not yet implement a dedicated cold-start model.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:446
+> - Cold-start definition:
+  - Data/model/method:
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:451
+>   '@ | Set-Content -Encoding utf8 (Join-Path $root '09_Cold_Start_Popularity.md'); @'
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:603
+> | 09 | [Cold-start bias](09_Cold_Start_Popularity.md)                      | Cold-start context                                |
+  | 10 | [Interactive debiasing](10_Interactive_Debiasing.md)                | Mitigation/future work                            |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:713
+> | 05-10 | Bias, cold-start and evaluation validity need explicit definitions | Define terminology, limitations and future work                                  | cited definitions; not direct quantitative evidence        | literature support                         |
+  | 11    | Metric implementation details change outcomes                      | Unit-test metric contract                                                        | hand-computed fixtures and consistency checks              | implementation control                     |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:744
+> - [09_Cold_Start_Popularity.md](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/References/Papers/Exploration/09_Cold_Start_Popularity.md>)
+  - [10_Interactive_Debiasing.md](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/References/Papers/Exploration/10_Interactive_Debiasing.md>)
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:783
+> - So sánh `temporal_global`
+  - So sánh `leave_one_out`
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:850
+>       validity, bias, cold-start, mitigation
+  ```
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\02.md:962
+> - **Paper 04–10:** định nghĩa, validity, cold-start, mitigation và discussion.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:215
+> Notebook 04 vẫn đang ở cell nặng nhất (ghi + verify + overlap join cho cả 3 split). 2/3 split đã nằm trên đĩa (`random80_20`, `temporal_global`), đang xử lý `leave_one_out`.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:268
+> | `temporal_global` | 19.999.279 | 5.000.816 | 0       | ✓    |
+  | `leave_one_out`   | 24.837.554 | 162.541   | 0       | ✓    |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:286
+> - `temporal_global`: 0% ở cả hai nghĩa
+  - `leave_one_out`: global 99,9988%, user 0,0000%
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:306
+> | temporal_global | 0,0455  | 0,2425 | 0,9997 | 101,26     | 6.219      |
+  | leave_one_out   | 0,0183  | 0,0384 | 0,9998 | 165,27     | 96.003     |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:366
+> | temporal_global | 0,0455      | 0,1311 | +0,0856 | ALS    |
+  | leave_one_out   | 0,0183      | 0,0467 | +0,0284 | ALS    |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:831
+> Số đã verify đúng, giữ nguyên: SLI 98,91%/0%/0%, NDCG 0,2556/0,1311/0,0467, eval_rel_users 158.692/6.219/96.003, G3 323.737/323.737, 14 bài PDF + provenance.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:861
+> Ran unseen % and 5.5x ratio source
+  Ran find unseen 8.76 and 5.5x in Main docs
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:862
+> Ran find unseen 8.76 and 5.5x in Main docs
+  Ran NDCG values check
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\03.md:880
+> | "unseen-item 8,76%"                                                     | "8,76% phim trong phần kiểm tra của split temporal là phim người dùng chưa từng chấm lần nào"                                                        |
+  | "99,9988% vs 0%" (khó hiểu)                                           | "CÙNG mô hình ALS, CÙNG dữ liệu — chỉ đổi cách chia tập, NDCG@10 rơi từ 0,2584 xuống 0,0474 (thấp hơn 5,5 lần)" — quy luật nói bằng 1 câu |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:2
+>         'temporal_violation_global', 'temporal_violation_global_pct',
+          'temporal_violation_user', 'temporal_violation_user_pct',
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:4
+>         'unseen_item_rows', 'unseen_item_pct',
+          'coldstart_user_rows',
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:6
+>         'eval_users', 'eval_relevant_users' dùng làm gì trong [05_audit_split_leakage.executed.ipynb](<file;file:///d%3A/Master%20Exers/Big%20Data/Recomendation_System/notebooks/jupyter/05_audit_split_leakage.executed.ipynb>)
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:19
+> | `temporal_violation_global`     | Số dòng test cũ hơn dòng mới nhất trong toàn bộ tập huấn             | Kiểm tra test có “nhìn lại quá khứ” so với mốc thời gian chung không |
+  | `temporal_violation_global_pct` | Cùng số trên, tính theo % của test                                         | So sánh mức rò rỉ giữa các cách chia                                      |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:20
+> | `temporal_violation_global_pct` | Cùng số trên, tính theo % của test                                         | So sánh mức rò rỉ giữa các cách chia                                      |
+  | `temporal_violation_user`       | Số dòng test cũ hơn dòng mới nhất của chính user đó trong tập huấn | Kiểm tra rò rỉ thật theo từng user                                          |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:23
+> | `unseen_item_rows`              | Số dòng test có phim chưa từng xuất hiện trong tập huấn                | Đo độ lạ của phim ở test                                                   |
+  | `unseen_item_pct`               | Cùng số trên, tính theo % của test                                         | Biết tập test khó hơn bao nhiêu                                             |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:24
+> | `unseen_item_pct`               | Cùng số trên, tính theo % của test                                         | Biết tập test khó hơn bao nhiêu                                             |
+  | `coldstart_user_rows`           | Số dòng test đến từ user không có trong tập huấn                       | Đo user mới, mô hình chưa biết gu                                          |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:27
+> | `eval_relevant_users`           | Số user có ít nhất 1 phim phù hợp ở test                                 | Biết ranking metrics có ý nghĩa với bao nhiêu user                         |
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:34
+> - `temporal_global`: `0.0%`
+  - `leave_one_out`: `99.9988%`
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:42
+> - `temporal_global`: `0.0%`
+  - `leave_one_out`: `0.0%`
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:49
+> `temporal_global` sạch thời gian:
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:51
+> - `temporal_violation_global = 0`
+  - `temporal_violation_user = 0`
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:56
+> - `unseen_item_rows = 438046`, `unseen_item_pct = 8.7595%` → phim chưa học được.
+  - `coldstart_user_rows = 4235246` → dòng test từ user mới.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:61
+> ### `eval_users` vs `eval_relevant_users`
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:64
+> `eval_relevant_users` = user có ít nhất 1 phim phù hợp để xếp hạng.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:69
+> - `temporal_global`: `4.5%`
+  - `leave_one_out`: `59.1%`
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:119
+> | `temporal_global` |              34,461 | `[356, 296, 318, 593, 480, 260, 2571, 110, 527, 589]`  |                67,781 |
+  | `leave_one_out`   |              58,987 | `[356, 318, 296, 593, 2571, 260, 480, 527, 110, 2959]` |                80,936 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:122
+> Đọc: top-10 `temporal_global` khác 2 split kia. Popularity phụ thuộc cách chia train. Không phải hằng số của dataset.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:140
+> Nên `eval_users` in ra ở notebook 06 = `len(ndcg_per_user)`. Con số này khớp `eval_relevant_users` của notebook 05, không phải tổng `eval_users` của notebook 05.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:154
+> | `temporal_global` |  0.0455 | 0.2425 |      6,219 |             290,588 |
+  | `leave_one_out`   |  0.0183 | 0.0384 |     96,003 |              96,003 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\05.md:160
+> - `temporal_global`: chỉ 24.25%, vì train cũ hơn, nhiều phim test chưa từng thấy.
+  - `leave_one_out`: 3.84%, vì mỗi user chỉ có 1 phim bị giữ lại. Trúng đúng phim đó trong top-10 khó hơn.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:16
+> | `temporal_global` | 0,1596 | 0,1332 |  0,1409 |      0,0455 |
+  | `leave_one_out`   | 0,0904 | 0,0469 |  0,0461 |      0,0183 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:19
+> Random thấp hơn temporal 0,0026. Cao hơn LOO 0,0666. Vấn đề thật: SASRec thua ALS/ItemKNN trên `random80_20`, thắng trên `temporal_global` + `leave_one_out`.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:25
+> 3. `temporal_global` + `leave_one_out` làm suy yếu lợi thế co-occurrence/popularity của CF. Mục tiêu next-item khớp eval hơn. SASRec dẫn.
+  4. SASRec cấu hình nhỏ, chưa tune: `hidden 50`, 1 block, 1 head, `maxlen 50`, `tuning_budget = 0`, 1 seed, subset user eval. Không đủ sức ép ALS/ItemKNN trên random leakage.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:53
+> | `temporal_global` |          0,0000 |  0,1332 |
+  | `leave_one_out`   |          0,0000 |  0,0469 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:69
+> | `temporal_global` |              6.214 |
+  | `leave_one_out`   |             95.977 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:72
+> 0,1332 tính trên 6.214 người. 0,2581 tính trên 158.626 người. Khác quần thể. Chưa so.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:80
+> | random vs temporal |  158.626 / 6.214 = 25,5× | Chặn      |
+  | random vs LOO      | 158.626 / 95.977 = 1,65× | Chặn      |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:82
+> | temporal vs LOO    |   95.977 / 6.214 = 15,4× | Chặn      |
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:130
+> `temporal_global` lấy mốc **P80 timestamp toàn cục**, không phải mốc từng user.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:135
+> - Mốc đã lưu: `threshold_ts = 1466834741` = `2016-06-25T06:05:41Z`. [split_manifest.json](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/runs/20261115_191009_04_build_splits_2a395f07/outputs/split_manifest.json#L15-L15>)
+  - Kết quả: train `19.999.279`, test `5.000.816`. Global/user temporal violation `0%` vì mọi test row ≥ mốc chung, mọi train row < mốc chung.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:141
+> - Audit `temporal_violation_global`: `test.timestamp < max(train.timestamp)`. [leakage.py](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/src/audit/leakage.py#L34-L47>)
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:158
+> - Protocol chốt 3 split theo tên `random80_20`, `temporal_global`, `leave_one_out`. `P80` làm `temporal_global` khớp tỉ lệ `random80_20`; so sánh 3 split cùng kích thước test. [experiment_protocol_v1.json](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/configs/experiment_protocol_v1.json#L11-L15>)
+  - Kết quả thực tế: test `5.000.816 / 25.000.095` = `20,003%`.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:170
+> - Protocol chốt `random80_20`; `temporal_global` = `latest global 20 percent by timestamp`. P80 giữ test ≈20%, cùng quy mô với random → so sánh 3 split công bằng. [experiment_protocol_v1.json](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/configs/experiment_protocol_v1.json#L11-L15>)
+  - Thực tế test `5.000.816 / 25.000.095 = 20,003%`. Mốc `1466834741` (`2016-06-25T06:05:41Z`), xấp xỉ do `percentile_approx`, `relativeError=0.01`.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Notes\06.md:173
+> - P80 có giá: `unseen_item_rows` `8,7595%`; `coldstart_user_rows` `4.235.246`. Đây là limitation đã ghi, không phải lý do chọn `0.8`. [datasets.md](<file:///d:/Master%20Exers/Big%20Data/Recomendation_System/docs/Project/Main/MetErrors/datasets.md#L41-L50>)
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:63
+> > Mục này giữ lại để đối chiếu ý nghĩa các slide. Bố cục và số liệu chốt lấy theo **§2** và **§9** (§9 thay §8.4–§8.7). Không dùng lại số `0,2584 / 0,0474 / 158.688 / 6.219 / 96.003`.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:70
+> | **Information** | Thống kê đo thật: 0 cặp trùng; 1.799.454 nhóm timestamp ties; SLI 98,91% / 0% / 0%; unseen-item 8,76% ở temporal |
+  | **Knowledge** | Quy luật: (i) rò rỉ phải đo **tương đối theo user**, đo toàn cục cho kết luận ngược (LOO: 99,9988% vs 0%); (ii) đổi rò rỉ lấy dịch chuyển miền (mất 96,1% mẫu); (iii) giảm thiên lệch ≠ xử lý thiên lệch (longtail_coverage = 0 cả 6 tổ hợp) |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:306
+> Lỗi phụ: `158.688 / 6.219 / 96.003` (S3 L403, S13 L748) là **số user của Popularity**, không phải của ALS (ALS = `158.626 / 6.214 / 95.977`). Trộn 2 nguồn trong cùng một deck.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:351
+> | O1 | **Phiếu chẩn đoán split** (`audit_report.json`) | JSON, 1 bản ghi / split | `sli_user_pct`, `sli_global_pct`, `eval_users`, `unseen_item_pct`, `verdict` (SAFE / WARN / BLOCK) | ⚠️ số đã có trong `Metrics.md`; **chưa đóng gói thành 1 file/1 thẻ** |
+  | O2 | **Thước đo SLI** | công thức + code `src/audit/leakage.py` | SLI tương đối theo user, 3 ngưỡng | ✅ có |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:369
+> | 3 | DIKW | Sửa `8,76%`; đổi `158.688/6.219/96.003` → `158.626/6.214/95.977` (ALS) | `Metrics.md` L355–359 |
+  | 4 | Phương pháp tư duy | Đổi `0,2584 → 0,0474` thành `0,2581 → 0,0469` (một đường duy nhất) | `Metrics.md` |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:381
+> | 15 | Hiệu quả / ROI / kế hoạch | Đổi `158.688/6.219/96.003` → ALS hoặc ghi rõ "số user của Popularity" | §8.1 |
+  | 16 | Tự đánh giá | Giữ | `Drawbacks.md` |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:394
+>    NDCG = {"random80_20": "0,2581", "temporal_global": "0,1332", "leave_one_out": "0,0469"}
+     EVAL_USERS_ALS = {"random80_20": "158.626", "temporal_global": "6.214", "leave_one_out": "95.977"}
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:395
+>    EVAL_USERS_ALS = {"random80_20": "158.626", "temporal_global": "6.214", "leave_one_out": "95.977"}
+     EVAL_USERS_POP = {"random80_20": "158.692", "temporal_global": "6.219", "leave_one_out": "96.003"}
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:396
+>    EVAL_USERS_POP = {"random80_20": "158.692", "temporal_global": "6.219", "leave_one_out": "96.003"}
+     ```
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:399
+> 2. **L401:** `"8,76% phim kiểm tra là phim người đó chưa chấm."` → `"8,76% dòng test trỏ tới phim chưa từng có trong train (item cold-start)."`
+  3. **L455 / L489:** `0,2584 → 0,0474` → `0,2581 → 0,0469`; xoá câu "Không trộn số 0,2581 → 0,0469…" ở L491 (hết ý nghĩa sau khi hợp nhất).
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:402
+> 5. **`verify_layout()`:** thêm assert không còn literal `0,2584`, `0,1364`, `0,0474`, `158.688`, `6.219`, `96.003` trong text shape → chặn tái phát.
+  6. **Cỡ chữ:** xem §8.6.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:533
+> | 2 | Sửa định nghĩa `8,76%`: → "8,76% dòng test trỏ tới phim chưa từng có trong train (item cold-start)" | L401 |
+  | 3 | `0,2584 → 0,0474` → dùng `NDCG["random80_20"]` / `NDCG["leave_one_out"]` | L455, L489, L491 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:535
+> | 4 | `158.688/6.219/96.003` → `EVAL_USERS_ALS` (hoặc ghi rõ "số user của Popularity" nếu giữ Pop) | L403, L416, L514, L748 |
+  | 5 | Thêm `slide_input()` (S6), `slide_output()` (S7), `slide_baseline_papers()` (S9) | chen sau S5 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:540
+> | 9 | `verify_layout()`: thêm assert không còn literal `0,2584|0,1364|0,0474|158.688|6.219|96.003`; assert `body_size >= 18` cho shape trên slide chính 1–20 | L828 |
+  | 10 | Đổi tên output → `PPNCKH_DeCuong_20slides.pptx`, footer `x / 20` | L? footer |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:560
+>   {"split":"temporal_global","sli_user_pct":0.0,"sli_global_pct":0.0,
+     "eval_users":6214,"unseen_item_pct":8.76,"verdict":"SAFE",
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:561
+>    "eval_users":6214,"unseen_item_pct":8.76,"verdict":"SAFE",
+     "reason":"SLI < 0,05 nhưng eval_users chỉ bằng 3,9% của random80_20 → BLOCK khi so sánh"}
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\00_Slide_Plan.md:592
+> | `scripts/generate_slides.py` | Sinh `PPNCKH_DeCuong_20slides.pptx`: 20 slide chính + 4 phụ lục. `py_compile` OK; `verify_layout()` PASS; footer `x / 20`. Chặn literal `0,2584 / 0,1364 / 0,0474 / 158.688 / 6.219 / 96.003`. |
+  | `03_Tai_lieu_tham_khao.md` §0C + `_manifest.json` | Thêm 3 bài Nhóm B, DOI verify Crossref 2026-11-24. Manifest 17 entries; 3 bài mới `referenced-not-downloaded`. |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:63
+> > Mục này giữ lại để đối chiếu ý nghĩa các slide. Bố cục và số liệu chốt lấy theo **§2** và **§9** (§9 thay §8.4–§8.7). Không dùng lại số `0,2584 / 0,0474 / 158.688 / 6.219 / 96.003`.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:70
+> | **Information** | Thống kê đo thật: 0 cặp trùng; 1.799.454 nhóm timestamp ties; SLI 98,91% / 0% / 0%; unseen-item 8,76% ở temporal |
+  | **Knowledge** | Quy luật: (i) rò rỉ phải đo **tương đối theo user**, đo toàn cục cho kết luận ngược (LOO: 99,9988% vs 0%); (ii) đổi rò rỉ lấy dịch chuyển miền (mất 96,1% mẫu); (iii) giảm thiên lệch ≠ xử lý thiên lệch (longtail_coverage = 0 cả 6 tổ hợp) |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:306
+> Lỗi phụ: `158.688 / 6.219 / 96.003` (S3 L403, S13 L748) là **số user của Popularity**, không phải của ALS (ALS = `158.626 / 6.214 / 95.977`). Trộn 2 nguồn trong cùng một deck.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:351
+> | O1 | **Phiếu chẩn đoán split** (`audit_report.json`) | JSON, 1 bản ghi / split | `sli_user_pct`, `sli_global_pct`, `eval_users`, `unseen_item_pct`, `verdict` (SAFE / WARN / BLOCK) | ⚠️ số đã có trong `Metrics.md`; **chưa đóng gói thành 1 file/1 thẻ** |
+  | O2 | **Thước đo SLI** | công thức + code `src/audit/leakage.py` | SLI tương đối theo user, 3 ngưỡng | ✅ có |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:369
+> | 3 | DIKW | Sửa `8,76%`; đổi `158.688/6.219/96.003` → `158.626/6.214/95.977` (ALS) | `Metrics.md` L355–359 |
+  | 4 | Phương pháp tư duy | Đổi `0,2584 → 0,0474` thành `0,2581 → 0,0469` (một đường duy nhất) | `Metrics.md` |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:381
+> | 15 | Hiệu quả / ROI / kế hoạch | Đổi `158.688/6.219/96.003` → ALS hoặc ghi rõ "số user của Popularity" | §8.1 |
+  | 16 | Tự đánh giá | Giữ | `Drawbacks.md` |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:394
+>    NDCG = {"random80_20": "0,2581", "temporal_global": "0,1332", "leave_one_out": "0,0469"}
+     EVAL_USERS_ALS = {"random80_20": "158.626", "temporal_global": "6.214", "leave_one_out": "95.977"}
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:395
+>    EVAL_USERS_ALS = {"random80_20": "158.626", "temporal_global": "6.214", "leave_one_out": "95.977"}
+     EVAL_USERS_POP = {"random80_20": "158.692", "temporal_global": "6.219", "leave_one_out": "96.003"}
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:396
+>    EVAL_USERS_POP = {"random80_20": "158.692", "temporal_global": "6.219", "leave_one_out": "96.003"}
+     ```
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:399
+> 2. **L401:** `"8,76% phim kiểm tra là phim người đó chưa chấm."` → `"8,76% dòng test trỏ tới phim chưa từng có trong train (item cold-start)."`
+  3. **L455 / L489:** `0,2584 → 0,0474` → `0,2581 → 0,0469`; xoá câu "Không trộn số 0,2581 → 0,0469…" ở L491 (hết ý nghĩa sau khi hợp nhất).
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:402
+> 5. **`verify_layout()`:** thêm assert không còn literal `0,2584`, `0,1364`, `0,0474`, `158.688`, `6.219`, `96.003` trong text shape → chặn tái phát.
+  6. **Cỡ chữ:** xem §8.6.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:533
+> | 2 | Sửa định nghĩa `8,76%`: → "8,76% dòng test trỏ tới phim chưa từng có trong train (item cold-start)" | L401 |
+  | 3 | `0,2584 → 0,0474` → dùng `NDCG["random80_20"]` / `NDCG["leave_one_out"]` | L455, L489, L491 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:535
+> | 4 | `158.688/6.219/96.003` → `EVAL_USERS_ALS` (hoặc ghi rõ "số user của Popularity" nếu giữ Pop) | L403, L416, L514, L748 |
+  | 5 | Thêm `slide_input()` (S6), `slide_output()` (S7), `slide_baseline_papers()` (S9) | chen sau S5 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:540
+> | 9 | `verify_layout()`: thêm assert không còn literal `0,2584|0,1364|0,0474|158.688|6.219|96.003`; assert `body_size >= 18` cho shape trên slide chính 1–20 | L828 |
+  | 10 | Đổi tên output → `PPNCKH_DeCuong_20slides.pptx`, footer `x / 20` | L? footer |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:560
+>   {"split":"temporal_global","sli_user_pct":0.0,"sli_global_pct":0.0,
+     "eval_users":6214,"unseen_item_pct":8.76,"verdict":"SAFE",
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:561
+>    "eval_users":6214,"unseen_item_pct":8.76,"verdict":"SAFE",
+     "reason":"SLI < 0,05 nhưng eval_users chỉ bằng 3,9% của random80_20 → BLOCK khi so sánh"}
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Plans\Plan.md:592
+> | `scripts/generate_slides.py` | Sinh `PPNCKH_DeCuong_20slides.pptx`: 20 slide chính + 4 phụ lục. `py_compile` OK; `verify_layout()` PASS; footer `x / 20`. Chặn literal `0,2584 / 0,1364 / 0,0474 / 158.688 / 6.219 / 96.003`. |
+  | `03_Tai_lieu_tham_khao.md` §0C + `_manifest.json` | Thêm 3 bài Nhóm B, DOI verify Crossref 2026-11-24. Manifest 17 entries; 3 bài mới `referenced-not-downloaded`. |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Scripts\Script_ThuyetTrinh_15Slides.md:31
+> **Khái niệm:** Data = sự kiện thô. Information = dữ liệu có ngữ cảnh. Knowledge = quy luật lặp lại. Wisdom = quyết định có trách nhiệm. 1.799.454 nhóm cùng giây là độ chi tiết của timestamp, không phải trùng dòng. Số user ALS: 158.626 / 6.214 / 95.977; không dùng 158.688 / 6.219 / 96.003 (đó là của Popularity).
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Scripts\Script_ThuyetTrinh_15Slides.md:113
+> **Nói:** "Số thật ngày 26/11/2026. ItemKNN 0,2679 / 0,1409 / 0,0461. ALS 0,2581 / 0,1332 / 0,0469. SASRec 0,1570 / 0,1596 / 0,0904 (sau sửa target). MostPopular 0,0852 / 0,0455 / 0,0183. Random 0,0003 / 0,0009 / 0,0001. Giữ lượt cuối: tính gộp 99,9988%, riêng từng người 0% — hai cách đếm cho kết luận ngược nhau. Phiếu chẩn đoán: trộn ngẫu nhiên BLOCK vì SLI 98,92%; theo mốc thời gian BLOCK vì chỉ 6.214 người, ít hơn 25,5 lần; giữ cuối BLOCK khi đem so sánh vì 95.977 người, ít hơn 1,65 lần."
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Slides\PPNCKH_DeCuong_15slides.extracted.txt:76
+> Số người đánh giá: trộn 158.688 · thời gian 6.219 · giữ cuối 96.003.
+  Số người: trộn gấp 25,5 lần thời gian (> 1,20) → cấm nói 'tốt hơn'.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Slides\PPNCKH_DeCuong_15slides.extracted.txt:82
+> Bốn bước: dữ liệu 25 triệu lượt; thông tin đếm được; hiểu ra số đo đổi 5,5 lần; quyết định dùng SLI và kiểm tra 3 bước. Ngưỡng 1,20 = 1.20: lấy số người của cách chia này chia cho số người của cách chia kia. random80_20 có 158.688 người; temporal_global có 6.219; leave_one_out có 96.003. random80_20/temporal_global = 25,5 lần; random80_20/leave_one_out = 1,65; temporal_global/leave_one_out = 15,4 — cả 3 đều > 1,20, cấm nói 'tốt hơn'. Nói 'điểm cao hơn trên mẫu khác'. Dấu phẩy là dấu thập phân: 8,76% = 8.76%, 0,2581 = 0.2581.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Slides\PPNCKH_DeCuong_15slides.extracted.txt:309
+> 20/20 cặp n ≥ 30, nhỏ nhất 6.214 người; bác bỏ 'mọi mô hình ngang nhau' khi p < 0,05.
+  --- NOTES ---
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Slides\PPNCKH_DeCuong_15slides.extracted.txt:394
+> [7] | G. Meehan, J. Pauwels, RecSys '25, 2025 — Cold-Start Bias. DOI: 10.1145/3705328.3748035
+  [8] | X. Shi et al., TOIS 42(2), 2024 — Relieving Popularity Bias. DOI: 10.1145/3618107
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Slides\PPNCKH_DeCuong_15slides_Self-Adjustion.extracted.txt:160
+>  | random 80/20 | temporal_global | leave_one_out
+  SLI (tương đối) | 98,91% | 0% | 0%
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Slides\PPNCKH_DeCuong_15slides_Self-Adjustion.extracted.txt:163
+> eval_rel_users | 158.692 | 6.219 | 96.003
+  Kết quả sơ bộ — chứng minh khả thi
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Slides\PPNCKH_DeCuong_20slides.extracted.txt:75
+> Bốn bước DIKW. Con số 8,76% tính trên dòng test, so với toàn bộ train — gọi là phim mới hoàn toàn (item cold-start). Câu cũ 'người dùng chưa từng chấm' là sai: mọi cặp user-item trong test đều chưa từng được chấm, nếu hiểu vậy phải là 100%.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Slides\PPNCKH_DeCuong_20slides.extracted.txt:384
+> Phiếu chẩn đoán: trộn ngẫu nhiên BLOCK (SLI 98,92%); theo mốc thời gian BLOCK (chỉ 6.214 người, ít hơn 25,5 lần); giữ cuối BLOCK khi so sánh (95.977 người, ít hơn 1,65 lần).
+  --- NOTES ---
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Slides\PPNCKH_DeCuong_20slides.extracted.txt:497
+> temporal: ALS – Pop | 6.214 | 1,12e-297 | 0,0833 … 0,0924 | 0,646
+  temporal: ALS – Random | 6.214 | < 1e-300 | 0,1274 … 0,1371 | 0,986
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Slides\PPNCKH_DeCuong_20slides.extracted.txt:498
+> temporal: ALS – Random | 6.214 | < 1e-300 | 0,1274 … 0,1371 | 0,986
+  temporal: KNN – Pop | 6219* | < 1e-300 | 0,0909 … 0,0999 | 0,702
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Slides\PPNCKH_DeCuong_20slides.extracted.txt:500
+> temporal: ALS – KNN | 6.214 | 0,00301 | −0,0118 … −0,0036 | −0,016
+  LOO: ALS – Pop | 95.977 | < 1e-300 | 0,0276 … 0,0297 | 0,531
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Main\Presentation\Slides\PPNCKH_DeCuong_20slides.extracted.txt:545
+> A7 | Meehan — Cold-Start Bias | ACM RecSys '25 | 10.1145/3705328.3748035
+  A8 | Shi — Relieving Popularity Bias | ACM TOIS 42(2), 2023 | 10.1145/3618107
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\00_Notebook_First_Plan.md:63
+> | 04 | `04_build_splits.ipynb` | Sinh và ghi **cả 3** chiến lược chia tập ra Parquet. Protocol đã chốt (random80_20 / temporal_global / leave_one_out); notebook này không quyết định lại chính sách, chỉ thực thi và kiểm tra số dòng + overlap. | 3 split ghi được, đọc lại khớp số đo, overlap = 0. `runs/<run_id>/outputs/split_manifest.json`. |
+  | 05 | `05_audit_split_leakage.ipynb` | Đo rò rỉ thời gian (global + user-relative), item/user lạnh, tập user đủ điều kiện cho từng split. Không dùng mô hình. | 3 split audit bằng cùng định nghĩa; số khớp baseline đo 2026-11-15; `data_level_audit.{json,csv}`. |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\00_README.md:28
+> - Bài 05-10: nền tảng bias, survey, evaluation standpoint, cold-start và debias; chủ yếu đọc để định nghĩa và gap.
+  - Bài 11: kiểm tra metric consistency; dùng làm rule kiểm tra implementation.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\00_README.md:71
+> - Ba split: `random80_20`, `temporal_global`, `leave_one_out`.
+  - Model đã đăng kí: sàn `Random` + `MostPopular`, kinh điển `ALS` + `ItemKNN cosine`, SOTA đối chiếu `SASRec+CE`. **Trạng thái 2026-11-19: 5/5 đã chạy; SASRec+CE = 3 split trên GPU local, `tuning_budget=0`, eval subset user; không so runtime với 4 baseline CPU.**
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\01_Phase_Plan.md:9
+> Phạm vi đã chốt (cập nhật 2026-11-18): MovieLens-25M project dataset, `random80_20` / `temporal_global` / `leave_one_out`, 5 model (`Random`, `MostPopular`, `ALS`, `ItemKNN cosine`, `SASRec+CE`), **1 seed 42**, HR/NDCG/**MRR@10**, leakage diagnostics, popularity metrics, runtime; từ 2026-11-20 thêm Novelty@10/Diversity@10 + Friedman (Serendipity KHÔNG đo). Bản 3 seed `[42, 2024, 7]` là thiết kế cũ, đã bỏ.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\01_Phase_Plan.md:68
+> - `random80_20`, `temporal_global`, `leave_one_out`.
+  - `MostPopular`, `ALS`; SOTA chỉ sau baseline.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\01_Phase_Plan.md:90
+> - Phân biệt limitation: dataset, cold-start, local execution, thiếu dense ground truth, dependency.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\03_Paper_Experiment_Matrix.md:9
+> | 05-10 | Bias, cold-start and evaluation validity need explicit definitions | Define terminology, limitations and future work | cited definitions; not direct quantitative evidence | literature support |
+  | 11 | Metric implementation details change outcomes | Unit-test metric contract | hand-computed fixtures and consistency checks | implementation control |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\04_Research_Questions_Gaps_and_Action_Map.md:32
+> - Paper 05-10: taxonomy, bias, cold-start, evaluation critique và mitigation; dùng định nghĩa/discussion.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\04_Research_Questions_Gaps_and_Action_Map.md:44
+> **Project:** RQ1, leakage diagnostics, `random80_20` vs `temporal_global` vs `leave_one_out`, ranking stability, MostPopular/ALS trước. **Code:** có, ưu tiên 1.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\04_Research_Questions_Gaps_and_Action_Map.md:76
+> ### Paper 05-10 — Bias, validity, cold-start và mitigation
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\04_Research_Questions_Gaps_and_Action_Map.md:82
+> - **09:** Cold-start có thể kế thừa/khuếch đại popularity bias. Gap: project chưa có cold-start task/metadata/model. Dùng giới hạn diễn giải `unseen_item`; không tải phase hiện tại.
+  - **10:** Interactive/RL có thể giảm popularity bias. Gap: project static offline, không interaction/simulator. Dùng future work; không tải phase hiện tại.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:25
+> | ALS_implicit | `temporal_global` | 0,1332 | 43,2 | 79,2 | 19.999.279 | 6.214 | như trên; fit chậm nhất trong 3 split dù eval chỉ 6.214 user |
+  | ALS_implicit | `leave_one_out` | 0,0469 | 38,4 | 100,4 | 24.837.554 | 95.977 | như trên; train rows lớn nhất (24,8M) |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:28
+> | Random | `temporal_global` | 0,0009 | 0,0 | 18,4 | 19.999.279 | 6.219 | như trên |
+  | Random | `leave_one_out` | 0,0001 | 0,0 | 35,6 | 24.837.554 | 96.003 | như trên |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:31
+> | MostPopular | `temporal_global` | 0,0455 | — | 2,4 * | — | 6.219 | như trên |
+  | MostPopular | `leave_one_out` | 0,0183 | — | 3,6 * | — | 96.003 | như trên |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:34
+> | ItemKNN_cosine | `temporal_global` | 0,1409 | 58,5 | 94,2 | 19.999.279 | 6.219 | như trên |
+  | ItemKNN_cosine | `leave_one_out` | 0,0461 | 83,2 | 184,5 | 24.837.554 | 96.003 | như trên; fit lớn nhất trong 3 split của ItemKNN |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:55
+> | ALS_implicit | `temporal_global` | 5.000.816 | 9.980.888 | PASS |
+  | ALS_implicit | `leave_one_out` | 162.541 | 12.356.808 | PASS |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:58
+> | Random | `temporal_global` | 5.000.816 | — | PASS |
+  | Random | `leave_one_out` | 162.541 | — | PASS |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:61
+> | MostPopular | `temporal_global` | — | — | — (có `relevant_test_items` = 290.588) |
+  | MostPopular | `leave_one_out` | — | — | — (có `relevant_test_items` = 96.003; ALS dùng tập eval riêng: 95.977 item / 6.214 user ở temporal) |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:62
+> | MostPopular | `leave_one_out` | — | — | — (có `relevant_test_items` = 96.003; ALS dùng tập eval riêng: 95.977 item / 6.214 user ở temporal) |
+  | ItemKNN | `random80_20` | 5.002.121 | 9.960.940 | PASS |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:64
+> | ItemKNN | `temporal_global` | 5.000.816 | 9.980.888 | PASS |
+  | ItemKNN | `leave_one_out` | 162.541 | 12.356.808 | PASS |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:88
+> **Cần đo thêm cho đủ RQ3:** I/O bytes (đọc `data/processed/` + parquet splits), số task Spark per stage, thời gian cold-start (`get_spark` 6,8–8,1 s/cell theo `manifest.json`) — hiện chưa có field nào.
+  
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:96
+> 5. **Chi phí không tỷ lệ với số eval user**: `temporal_global` chỉ có 6.214 user eval (bằng 4% `random80_20`) nhưng ALS fit **43,2 s** — chậm nhất trong 3 split. Runtime chủ yếu theo **train_rows** (20,0M ở cả hai split), không theo eval_users.
+  6. **`leave_one_out` có train rows lớn nhất** (24.837.554, hơn 24% so với hai split còn lại) nhưng fit 38,4 s — thấp hơn `temporal_global` (43,2 s với 20,0M rows), nên chi phí fit **không đơn điệu theo train_rows**. Khác biệt 4,8 s nằm trong biên độ dao động của `local[4]` trên máy 16 logical CPU có tiến trình khác chạy — không diễn giải quá xa.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:97
+> 6. **`leave_one_out` có train rows lớn nhất** (24.837.554, hơn 24% so với hai split còn lại) nhưng fit 38,4 s — thấp hơn `temporal_global` (43,2 s với 20,0M rows), nên chi phí fit **không đơn điệu theo train_rows**. Khác biệt 4,8 s nằm trong biên độ dao động của `local[4]` trên máy 16 logical CPU có tiến trình khác chạy — không diễn giải quá xa.
+  7. **Chi phí phần thống kê gần bằng 0**: run 09 bản 5 model (`20261118_151159_..._1e0f72fa`) tổng **0,88 s** (cộng `duration_seconds` mọi cell trong `manifest.json`: 0,008+0,007+0,006+0,831+0,017+0,009+0,003), run 12 bản 20 cặp (`20261118_151202_..._9b864f59`) **0,48 s** (0,418 + 0,064); rerun canonical 2026-11-26: 09 `20261126_134605_..._6b0b99be` **3,78 s**, 12 `20261126_134612_..._54c01e2b` **0,846 s** — chỉ đọc `.npz`/ JSON đã lưu. Wilcoxon + 95% CI + rank-biserial r cho 20 cặp (lớn nhất 158.692 user ghép) không đáng kể so với 107,1 s của một split ALS → **kiểm định cặp không thể lý do bỏ qua**.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:102
+> 9. **Chi phí cao hơn không mua được hiệu quả ổn định**: ItemKNN đắt hơn ALS 1,74× nhưng chỉ hơn ALS +0,0098 / +0,0077 NDCG@10 ở `random80_20` và `temporal_global`, kém hơn 0,0008 ở `leave_one_out`, và effect size |r| = 0,005–0,030. Nói được: *trong đề tài này, thêm chi phí tính toán không đi kèm khác biệt thực chất về chất lượng*.
+  10. **Điều kiện so sánh công bằng đã thoả (bài giảng 04)**: cùng dữ liệu (MovieLens-25M, `project_protocol_v1`), cùng 3 split, cùng K=10, cùng ngưỡng `rating >= 4,0`, cùng seed 42, cùng phần cứng (1 máy, 16 logical CPU, Spark `local[4]`), cùng code công khai trong repo. Khác biệt duy nhất cần nêu khi nói về ItemKNN: `driver_memory` 10 g vs 6 g và đường tính toán driver-side.
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:127
+> | `temporal_global` | MostPopular | — | 2,5 * |
+  | `temporal_global` | Random | 0,0 | 17,1 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:128
+> | `temporal_global` | Random | 0,0 | 17,1 |
+  | `temporal_global` | ALS | 36,2 | 65,9 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:129
+> | `temporal_global` | ALS | 36,2 | 65,9 |
+  | `temporal_global` | ItemKNN | 55,0 | 88,0 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:130
+> | `temporal_global` | ItemKNN | 55,0 | 88,0 |
+  | `temporal_global` | SASRec+CE | 304,6 | 332,1 |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\05_Benchmark_Chi_Phi_Van_Hanh_RQ3.md:131
+> | `temporal_global` | SASRec+CE | 304,6 | 332,1 |
+  | `leave_one_out` | MostPopular | — | 3,8 * |
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\06_Huong_Dan_Chay_SASRec_va_MRR.md:80
+> SPLITS_TO_RUN = list(split_lib.STRATEGIES)   # random80_20, temporal_global, leave_one_out
+  ```
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\06_Huong_Dan_Chay_SASRec_va_MRR.md:112
+> # sau do: ['temporal_global']   # 2)
+  # sau do: ['leave_one_out']     # 3)
+--- D:\Master Exers\Big Data\Recomendation_System\docs\Project\Plans\Research\Implementation\06_Huong_Dan_Chay_SASRec_va_MRR.md:148
+>   sasrec_temporal_global.json
+    sasrec_leave_one_out.json

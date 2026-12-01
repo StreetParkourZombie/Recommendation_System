@@ -51,7 +51,14 @@ Lý do: giữ Hình 1.1 trước, Bảng 1.2 sau; tránh câu dẫn bảng đứ
 - `main.tex` đã nạp `placeins`; dùng `\FloatBarrier`.
 - Không dùng `[H]` khi chưa nạp gói `float`.
 - Nếu bảng hoặc hình vẫn trôi qua mục khác, sửa thứ tự nguồn rồi dùng `\FloatBarrier`.
+- Bảng có đoạn văn ngay sau thì phải chèn `\FloatBarrier` ngay sau `\end{table}`. Không có barrier, đoạn "sau bảng" bị in ở trang trước và bảng nhảy sang trang sau; người đọc thấy đoạn tóm tắt đứng trước bảng. Kiểm bằng `pdftotext -layout` trên PDF: số trang và dòng `Bảng X.Y` phải nằm trước đoạn tóm tắt.
 - Không đổi cấu trúc tài liệu chỉ để ép float khi rearrange đủ.
+- Bảng cao gần bằng trang (bảng W5H2, ma trận tổng hợp) phải dùng `longtable`, không dùng `table` + `tabularx`. `table` là float một khối, cao quá trang thì LaTeX không cắt được, chỉ in cảnh báo `Float too large for page` rồi đẩy bảng tràn ra ngoài lề dưới và mất nội dung. `longtable` cắt trang được và tự lặp lại dòng tiêu đề qua `\endfirsthead` / `\endhead`.
+- Dựng `longtable` theo mẫu: `\begingroup`, `\renewcommand{\arraystretch}{...}`, `\fontsize{...}{...}\selectfont`, `\setlength{\tabcolsep}{4pt}`, `\begin{longtable}{...}`, `\caption{...}\label{...}\\`, `\hline` + dòng tiêu đề, `\endfirsthead`, phần tiêu đề lặp với `\multicolumn{...}{\textit{Bảng \thetable{} (tiếp theo)}}`, `\endhead`, `\hline\endfoot`, `\hline\endlastfoot`, các dòng dữ liệu, `\end{longtable}`, `\endgroup`.
+- `longtable` không phải float nên **không** đặt trong `table`; `\FloatBarrier` sau `\end{longtable}` vẫn hợp lệ để chặn các float khác trôi qua.
+- Cột cuối dùng `p{\dimexpr\textwidth-<tổng cột cố định>-6\tabcolsep-4\arrayrulewidth\relax}` thay cho `X`, vì `X` chỉ có trong `tabularx`.
+- Bảng phải vừa đúng một trang. Nếu tràn sang trang thứ hai chỉ vì vài dòng: giảm `\arraystretch` về `1.15`, `\fontsize` về `11pt`/`12.5pt`, giữ `\tabcolsep` `4pt`. Nếu vẫn tràn, chèn `\clearpage` ngay trước `\begingroup` để bảng bắt đầu ở đầu trang.
+- Sau khi đổi bảng sang `longtable`, đếm lại trang chương: bảng gọn hơn có thể làm chương tụt dưới ngưỡng 10 trang.
 
 ## 4. Số liệu và trạng thái
 
@@ -64,15 +71,56 @@ Chỉ dùng số liệu đã kiểm chứng trong đề tài. Không ghi lại c
 - `9 bài CORE A*/A`
 - `14 bài`
 - `Không dùng GPU`
-- `chưa đo memory`
+- `Bộ nhớ chưa đo` nói chung
 
+### Độ dài chương
+
+- Chương 2 của bản Test phải đạt `10–15` trang, không tính ảnh chụp màn hình.
+- Cách đếm: lấy trang bắt đầu chương và trang bắt đầu chương sau trong `main.toc`; nếu chương cuối thì lấy trang bắt đầu phần tiếp theo. Hiện Chương 2 bắt đầu trang `8`, Chương 3 bắt đầu trang `18`, vậy Chương 2 dài `10` trang.
+- Ảnh placeholder `tikzpicture` không được tính là ảnh chụp minh chứng. Không thêm đoạn chỉ để đạt số trang.
+
+### Vị trí đoạn văn quanh bảng
+
+- Phần mô tả dữ liệu, hạ tầng và quy mô đặt **trước** bảng. Bảng chỉ tóm tắt, không phải nơi duy nhất chứa thông tin.
+- Sau bảng chỉ giữ **một** đoạn khoảng 100 từ, nối các dòng trong bảng và nêu điều bảng chưa nói. Không dồn ba bốn đoạn dài sau bảng.
+- Các đoạn giải thích khái niệm (nhóm rò rỉ, hai phép đo, định nghĩa chỉ số) chuyển xuống mục con phù hợp, không nhét hết vào mục tổng quan.
+- Đoạn dài quá 120 từ thì tách theo ý, không cắt giữa câu.
+
+### Mục có bảng W5H2
+
+- Cấu trúc theo mẫu Base: một đoạn dẫn, bảng, `\FloatBarrier`, một đoạn ngắn sau bảng. Không viết chuỗi đoạn văn dài trước bảng.
+- Bảng là nơi trả lời từng chiều. Mỗi ô "Phân tích chi tiết" phải hai đến ba câu và có số liệu định lượng, đúng yêu cầu của mẫu Base; không đặt một câu chung rồi dồn số liệu sang đoạn văn.
+- Chiều WHY phải chỉ nguyên nhân gốc rễ, không dừng ở triệu chứng "điểm tăng".
+- Đoạn dẫn chỉ nêu khung là gì, dùng trước khi đọc điểm, và câu dẫn vào bảng. Đoạn sau bảng nối bốn nhóm rò rỉ của Chương 1 thành bốn câu hỏi kiểm, nêu hệ quả cách đọc điểm, và nối sang chương sau.
+- Không đặt hai phép đo, chỉ số rò rỉ, hay danh sách chỉ số chưa đo thành đoạn văn riêng trong mục này; các chi tiết đó nằm trong ô bảng hoặc ở mục phát biểu vấn đề.
+- Không lặp câu dẫn kiểu `Bảng~\ref{...} ghi bảy chiều và số liệu tương ứng` sau khi đoạn dẫn đã nói cùng ý.
+
+### Mục phát biểu vấn đề (`subsec:problem_statement`)
+
+- Viết **một đoạn duy nhất**, không chia nhiều đoạn và không mở bằng câu mô tả cách viết. Câu mở kiểu "Phát biểu vấn đề được giữ ở năm phần" là lời dẫn của người soạn, không phải nội dung báo cáo.
+- Đoạn phải lần lượt trả lời sáu vế: bối cảnh và quy mô, vấn đề cụ thể, hậu quả đo được kèm con số, giải pháp hiện tại cùng con số hạn chế, khoảng trống, đề xuất.
+- Mọi số trong đoạn lấy lại từ `2.1.1` hoặc `2.1.2`, kèm tên chỉ số. Không thêm số mới.
+- Không lặp lại nội dung bảng W5H2; không nhắc `Nemenyi`, `serendipity`, Latency P99, FLOP như đã có kết quả.
+- Không dùng mẫu `[Tên doanh nghiệp], một [loại hình]...` khi đề tài không có doanh nghiệp nội bộ.
+- Khi nêu hậu quả, giữ đủ ba mốc của phép đo chất lượng: `0,2581` ở chia ngẫu nhiên, `0,1332` ở chia theo thời gian toàn cục, `0,0469` ở cách để lại tương tác mới nhất. Chỉ nêu hai mốc đầu và cuối là bỏ mất mốc giữa.
+- Không tự tách "phép đo chất lượng chính thức" và "phép đo chi phí riêng" thành hai câu riêng trong đoạn này nếu chúng không phục vụ vế khoảng trống; chi tiết hai phép đo thuộc `2.1.2` và Chương 3.
 Giữ các giới hạn sau:
 
 - `seed 42`
 - `local[4]`
 - `1 seed`
 - Chưa chạy Nemenyi thì viết `chưa chạy Nemenyi`, không viết như kết quả.
-- Chưa đo thời gian chạy hoặc bộ nhớ thì viết `chưa đo`, không suy từ NDCG@10.
+- Phép đo chi phí riêng đã ghi thời gian chạy, RAM, VRAM và I/O đĩa. Khi nhắc đến nhóm số này, ghi rõ giao thức và giới hạn đo bằng lời, không dán định danh nội bộ hay đường dẫn tệp log.
+- Chỉ số chưa có log thì viết đúng tên chỉ số đó là `chưa đo`, không nói chung cả nhóm. Ví dụ: `chưa có trace bộ nhớ liên tục`, `chưa đo Latency P99`, `chưa đo FLOP`.
+- Không gộp kết quả chất lượng chính thức với phép đo chi phí riêng. Hai nhóm này khác mục đích, khác cài đặt và khác phần cứng.
+- Khi slide và log địa phương mâu thuẫn, dùng artifact hoặc log mới nhất làm nguồn chốt. Slide cũ chỉ dùng để đối chiếu nhịp diễn đạt.
+
+### Phạm vi dữ liệu và cách gọi tên
+
+- Không nêu bộ dữ liệu ngoài phạm vi. Không đưa bộ dữ liệu khác (ví dụ Amazon Reviews, `All_Beauty`) vào phần bối cảnh nếu đề tài không dùng. Lý do chọn dữ liệu phải tự đứng được bằng chính dữ liệu đang dùng.
+- Số nhóm rò rỉ phải khớp giữa các chương. Chương 1 nêu bốn nhóm; mọi chương sau phải nêu đủ bốn nhóm với cùng cách gọi tên: rò rỉ do tiền xử lý, rò rỉ theo thời gian, rò rỉ do cùng một người dùng xuất hiện ở cả hai tập, rò rỉ do cùng một nhóm người dùng được chia lệch. Không rút gọn còn ba, không đổi tên nhóm.
+- Không dùng `canonical` trong văn phong giải thích. Viết `phép đo chất lượng`, `kết quả chất lượng chính thức`, hoặc `bộ kết quả dùng để so sánh`.
+- Không để lộ định danh nội bộ máy sinh. Không đưa `benchmark_id`, đường dẫn tệp log/JSON, hoặc chuỗi `snake_case` dài vào thân báo cáo. Chỉ giữ thông tin người đọc cần: phép đo nào, giao thức nào, giới hạn nào, số nào.
 
 ## 5. Trích dẫn
 
@@ -140,7 +188,11 @@ Mục tiêu: câu chảy tự nhiên nhưng vẫn chặt. Đọc lên thấy nh�
 - Không hô hào: bỏ "hết sức quan trọng", "không thể phủ nhận", "vô cùng cần thiết".
 - Không tự khen: bỏ "đóng góp to lớn", "cách tiếp cận tiên tiến". Nêu việc làm rồi để số liệu chứng minh.
 - Được dùng "đề tài" và "mình" khi giải thích lựa chọn. Không dùng "tác giả" để nói về chính mình.
-- Câu thừa nhận giới hạn viết gọn, không rào đón: "chưa đo bộ nhớ" đủ, không cần "do điều kiện hạn chế nên tác giả chưa có điều kiện đo".
+- Câu thừa nhận giới hạn viết gọn, không rào đón. Viết đúng trạng thái từng phép đo: `đã đo RAM tại ranh giới phase`, `chưa có trace bộ nhớ liên tục`. Không viết gộp `bộ nhớ chưa đo` khi artifact đã có số RAM hoặc VRAM.
+- Khi đoạn văn giải thích chỉ số do đề tài đề xuất (ví dụ SLI), ghi rõ ba thành phần trong cùng đoạn: nguồn tạo tác (`do đề tài đề xuất`, không gán cho bài báo), công thức hoặc cách tính bằng lời, và điều kiện hoặc ngưỡng đọc kết quả. Ngưỡng do đề tài chọn từ số liệu nội bộ phải ghi `ngưỡng nội bộ`, không gọi `ngưỡng chuẩn công bố`.
+- Câu giải thích ba trục tìm kiếm phải nêu luật kết hợp: OR trong cùng trục, AND giữa các trục, kèm lý do tránh kết quả ngoài đề tài. Không chỉ ghi tên ba trục rồi để người đọc tự suy luận.
+- Đoạn mô tả luồng lọc tài liệu phải phân biệt `số tệp tải về`, `số bài giữ lại`, `số tài liệu dữ liệu`, `phạm vi tổng quan của đề tài`. Không gọi luồng lọc nội bộ là `kết quả tìm kiếm toàn diện`.
+- Đoạn nối sau bảng tổng hợp phải nêu cột nào xác định Known, cột nào xác định Critical Gap, và vì sao Proposed là quy trình đề xuất, không phải phát hiện mới. Không chèn đoạn nối trùng lặp với đoạn ngay trước hoặc ngay sau.
 
 ## 8. Đoạn giới thiệu chương và mở đầu mục
 
@@ -202,7 +254,8 @@ Chạy lần lượt, đánh dấu từng dòng khi đã kiểm.
 
 - [ ] Không có số liệu stale trong danh sách Mục 4.
 - [ ] `seed 42`, `local[4]`, `1 seed` giữ đúng.
-- [ ] Phép đo chưa chạy được ghi là "chưa chạy", không ghi như kết quả.
+- [ ] Phép đo chưa có log được ghi đúng tên, không ghi như kết quả.
+- [ ] Phép đo chi phí riêng được tách khỏi kết quả chất lượng; artifact và giới hạn đo được nêu rõ.
 
 ### Phạm vi
 
@@ -338,9 +391,10 @@ Cách sửa: chỉ giữ phần có nguồn, phần suy ra thì ghi rõ là các
 
 ### Trạng thái phép đo phải nói đúng
 
-- Đo rồi: ghi số.
-- Chưa đo: ghi "chưa đo".
-- Không được gộp hai phép đo có trạng thái khác nhau vào một câu. Sai: "Thời gian chạy và bộ nhớ được đo ở phép đo riêng" — thực tế thời gian chạy có đo, bộ nhớ chưa đo. Đúng: "Thời gian chạy có đo riêng; bộ nhớ thì chưa đo".
+- Chỉ số chưa có dữ liệu: ghi đúng tên chỉ số đó là `chưa đo` hoặc `chưa có`.
+- Không được gộp phép đo có trạng thái khác nhau thành một nhận định chung.
+- Sai: `Thời gian chạy và bộ nhớ được đo ở phép đo riêng`; hoặc `Thời gian chạy có đo riêng; bộ nhớ thì chưa đo`.
+- Đúng: `Phép đo chi phí riêng ghi thời gian chạy, RAM tại ranh giới phase, VRAM peak allocated và I/O đĩa; phép đo chất lượng chính thức ghi NDCG@10 và các chỉ số liên quan. Chưa có trace bộ nhớ liên tục, Latency P99, FLOP`; sau đó nêu giao thức và điều kiện đo bằng lời, không dán định danh nội bộ hay đường dẫn tệp.
 
 ## 14. Viết tắt chỉ được định nghĩa một lần
 

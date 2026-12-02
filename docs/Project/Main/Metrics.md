@@ -150,8 +150,21 @@ diversity10 = (1 / C(K,2)) · Σ_{i<j ∈ top-K} ( 1 − Jaccard(genre_i, genre_
 
 **Cao hơn = đa dạng genre hơn.** Vì sao chọn genre thay vì cosine trên vector ẩn: vector ALS/SASRec không được lưu sau mỗi run, và genre là thứ người xem cảm nhận được. Cài đặt: `categorical_diversity_at_k` (và `intra_list_diversity_at_k` cho trường hợp có vector). Số đo: §4.12.3.
 
-### 2.5 `serendipity` — KHÔNG đo
+### 2.5 `serendipity@10` — đã đo theo định nghĩa hẹp
 
+Bài 04 định nghĩa serendipity đầy đủ là item **bất ngờ** *và* **vẫn đúng**, đo bằng cách so với một **model "nguyên thuỷ"** (primitive recommender) làm mốc. Đề tài không có mốc đó, nên **không** báo cáo serendipity đầy đủ.
+
+Tuy vậy, hàm `serendipity_at_k` trong [`src/audit/metrics.py`](../../../src/audit/metrics.py) cài một **định nghĩa hẹp, tự đứng được**: lấy trung bình novelty của các item vừa nằm trong top-K vừa có `rating ≥ 4,0` ở test. Không cần model mốc; giá trị 0 khi không có cặp nào thỏa. Đây là **chỉ số bổ trợ**, không phải serendipity của bài giảng.
+
+Kết quả chạy 2026-12-01, mỗi split 5.000 user cố định seed 42, artifact `reports/serendipity@10.json`:
+
+| Split | MostPopular | Random |
+|---|---:|---:|
+| random80_20 | 3,376710 | 0,021797 |
+| temporal_global | 1,789688 | 0,139969 |
+| leave_one_out | 0,251748 | 0,000000 |
+
+Chỉ So sánh MostPopular với Random làm tham chiếu sàn trong cùng định nghĩa. Không gộp số này vào bảng chất lượng chính thức và không gọi tên "serendipity đầy đủ".
 Bài 04 định nghĩa serendipity = item **bất ngờ** *và* **vẫn đúng**, đo bằng cách so với một **model "nguyên thuỷ"** (primitive recommender) làm mốc. Đề tài **không có** model mốc đó, và tự bịa mốc thì con số vô nghĩa. Hàm `serendipity_at_k` đã cài đặt nhưng chỉ theo **định nghĩa hẹp** (trung bình novelty của item vừa nằm trong top-K vừa relevant) — **không** được trích như serendipity đầy đủ của bài giảng.
 
 ---
@@ -570,7 +583,7 @@ Bài 04 (Phần 3) nói NDCG/MRR là chuẩn SIGIR nhưng **không đủ**: còn
 |---|---|---|
 | `novelty10` | trung bình `-log2(pop_train(item) / P)` trên top-10, `P` = tổng tương tác positive của train | **CÓ** |
 | `diversity10` | trung bình `1 − Jaccard(genre(item_i), genre(item_j))` trên mọi cặp trong top-10 | **CÓ** |
-| `serendipity` | cần một model "nguyên thuỷ" làm mốc (item bất ngờ *và* vẫn đúng) | **KHÔNG đo** — đề tài không có model mốc; tự bịa mốc là không trung thực |
+| `serendipity@10` | định nghĩa hẹp: novelty TB của item vừa top-10 vừa relevant | **CÓ (hẹp)** — `reports/serendipity@10.json`; không phải định nghĩa đầy đủ của bài giảng |
 | chi phí runtime | `fit_seconds`, `total_seconds` | **CÓ một phần** |
 | chi phí bộ nhớ (RAM/VRAM) | peak RSS / VRAM | **KHÔNG đo** — pipeline không instrument; `spark.driver.memory` là cấu hình cấp phát, không phải mức dùng |
 
@@ -650,7 +663,7 @@ Notebook 12 dùng Wilcoxon cho **từng cặp** (2 model). Bài 04 yêu cầu: k
 
 Đọc số:
 
-1. **Friedman bác bỏ "mọi model ngang nhau"** ở cả 3 split (p ≈ 0). Nhưng Friedman **không chỉ ra cặp nào khác** — việc đó là của Wilcoxon từng cặp (notebook 12) hoặc Nemenyi post-hoc.
+1. **Friedman bác bỏ "mọi model ngang nhau"** ở cả 3 split (p ≈ 0). Nemenyi post-hoc (`q = 3,6332`; `CD = 0,0663` hạng TB; artifact `reports/nemenyi_posthoc.json`) chỉ ra **Random khác có ý nghĩa** với MostPopular, ALS và ItemKNN ở cả ba split. Cặp MostPopular / ALS / ItemKNN **không khác có ý nghĩa** theo Nemenyi dù Wilcoxon từng cặp có p nhỏ ở một số cặp — khác nhau về câu hỏi thống kê và tập mẫu (5.000 user/split).
 2. **Random luôn hạng bét** (2,64–3,61) — đúng vai trò sàn.
 3. **Khoảng cách hạng giữa MostPopular / ALS / ItemKNN rất hẹp** ở `leave_one_out` (2,449 / 2,449 / 2,458) — khớp với §4.9: ở split này hiệu ứng co lại gần bằng 0 và Wilcoxon không có ý nghĩa (p = 0,153).
 4. Hạng của MostPopular và ALS **trùng nhau** (2,147 / 2,147; 2,262 / 2,262; 2,449 / 2,449) là hệ quả của việc hai model cho NDCG gần bằng nhau trên phần lớn user — không phải lỗi code. Cặp bằng điểm được scipy xử lý theo hạng trung bình.

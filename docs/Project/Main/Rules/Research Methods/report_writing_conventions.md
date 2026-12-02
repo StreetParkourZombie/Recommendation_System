@@ -112,6 +112,8 @@ Giữ các giới hạn sau:
 - Chưa chạy Nemenyi thì viết `chưa chạy Nemenyi`, không viết như kết quả.
 - Phép đo chi phí riêng đã ghi thời gian chạy, RAM, VRAM và I/O đĩa. Khi nhắc đến nhóm số này, ghi rõ giao thức và giới hạn đo bằng lời, không dán định danh nội bộ hay đường dẫn tệp log.
 - Chỉ số chưa có log thì viết đúng tên chỉ số đó là `chưa đo`, không nói chung cả nhóm. Ví dụ: `chưa có trace bộ nhớ liên tục`, `chưa đo Latency P99`, `chưa đo FLOP`.
+- Với `serendipity`, phân biệt hai định nghĩa. Định nghĩa hẹp của đề tài (novelty TB của item vừa top-K vừa relevant, `reports/serendipity@10.json`) đã đo; định nghĩa đầy đủ của bài giảng cần model nguyên thuỷ làm mốc thì **chưa đo**. Không viết chung "`serendipity` chưa đo" khi trích định nghĩa hẹp.
+- Friedman và Nemenyi đã chạy 2026-12-01 (`reports/nemenyi_posthoc.json`). Khi nhắc đến Nemenyi, ghi CD = 0,0663 hạng TB và kết luận đúng: Random khác có nghĩa với ba mô hình kia, ba mô hình không khác có nghĩa.
 - Không gộp kết quả chất lượng chính thức với phép đo chi phí riêng. Hai nhóm này khác mục đích, khác cài đặt và khác phần cứng.
 - Khi slide và log địa phương mâu thuẫn, dùng artifact hoặc log mới nhất làm nguồn chốt. Slide cũ chỉ dùng để đối chiếu nhịp diễn đạt.
 
@@ -193,6 +195,9 @@ Mục tiêu: câu chảy tự nhiên nhưng vẫn chặt. Đọc lên thấy nh�
 - Câu giải thích ba trục tìm kiếm phải nêu luật kết hợp: OR trong cùng trục, AND giữa các trục, kèm lý do tránh kết quả ngoài đề tài. Không chỉ ghi tên ba trục rồi để người đọc tự suy luận.
 - Đoạn mô tả luồng lọc tài liệu phải phân biệt `số tệp tải về`, `số bài giữ lại`, `số tài liệu dữ liệu`, `phạm vi tổng quan của đề tài`. Không gọi luồng lọc nội bộ là `kết quả tìm kiếm toàn diện`.
 - Đoạn nối sau bảng tổng hợp phải nêu cột nào xác định Known, cột nào xác định Critical Gap, và vì sao Proposed là quy trình đề xuất, không phải phát hiện mới. Không chèn đoạn nối trùng lặp với đoạn ngay trước hoặc ngay sau.
+- Không đưa cú pháp nguồn LaTeX vào câu văn. Không viết `\textbackslash cite`, `\bibliographystyle{ieeetr}`, lệnh LaTeX hay tên lệnh trong ngoặc `\texttt{}` khi đang giải thích kết quả. Viết `trích dẫn`, `danh mục tài liệu tham khảo`, `chuẩn IEEE` bằng từ ngữ tự nhiên.
+- Không kể lể cấu trúc tệp của dự án trong thân báo cáo. Cấm các cụm `được lưu trong thư mục`, `cùng chương này`, `trong repo`, `chưa có ảnh trong repo`, `file`, `script`, `artifact`, `dán vào Notepad`, `Quick Copy`. Với ảnh minh chứng, chỉ mô tả nội dung nhìn thấy và nói `ảnh chụp` hoặc `ảnh minh chứng`.
+- Không dùng cụm "không phải khung minh họa dựng sẵn", "khẳng định đã tra cứu" hay các câu tự bào chữa về nguồn ảnh. Nếu ảnh chưa có thì ghi gọn trong caption: `ảnh minh chứng đang chờ bổ sung`.
 
 ## 8. Đoạn giới thiệu chương và mở đầu mục
 

@@ -1,0 +1,237 @@
+{
+  "protocol_id": "project_protocol_v1",
+  "method": "Friedman + Nemenyi post-hoc per split on per-user NDCG@10 (Demsar, JMLR 2006)",
+  "rank_direction": "1 = best",
+  "alpha": 0.05,
+  "seed": 42,
+  "sample_cap": 5000,
+  "q_alpha": 3.6332,
+  "models_note": "4 models with shared eval users; SASRec excluded because its eval population differs",
+  "results": {
+    "random80_20": {
+      "n_users": 5000,
+      "models": [
+        "MostPopular",
+        "ALS",
+        "Random",
+        "ItemKNN"
+      ],
+      "reported_ndcg10": {
+        "MostPopular": null,
+        "ALS": null,
+        "Random": null,
+        "ItemKNN": null
+      },
+      "peruser_ndcg10_mean": {
+        "MostPopular": 0.08521,
+        "ALS": 0.258129,
+        "Random": 0.000328,
+        "ItemKNN": 0.267913
+      },
+      "friedman_chi2": 7427.294,
+      "friedman_p": 0.0,
+      "mean_ranks": {
+        "MostPopular": 2.8195,
+        "ALS": 1.8774,
+        "Random": 3.4636,
+        "ItemKNN": 1.8395
+      },
+      "nemenyi_q_alpha": 3.6332,
+      "critical_difference_rank_units": 0.0663,
+      "pairs": [
+        {
+          "left": "MostPopular",
+          "right": "ALS",
+          "mean_rank_diff": 0.9421,
+          "significant_nemenyi": true
+        },
+        {
+          "left": "MostPopular",
+          "right": "Random",
+          "mean_rank_diff": 0.6441,
+          "significant_nemenyi": true
+        },
+        {
+          "left": "MostPopular",
+          "right": "ItemKNN",
+          "mean_rank_diff": 0.98,
+          "significant_nemenyi": true
+        },
+        {
+          "left": "ALS",
+          "right": "Random",
+          "mean_rank_diff": 1.5862,
+          "significant_nemenyi": true
+        },
+        {
+          "left": "ALS",
+          "right": "ItemKNN",
+          "mean_rank_diff": 0.0379,
+          "significant_nemenyi": false
+        },
+        {
+          "left": "Random",
+          "right": "ItemKNN",
+          "mean_rank_diff": 1.6241,
+          "significant_nemenyi": true
+        }
+      ],
+      "sources": {
+        "MostPopular": "runs/20261120_004801_06_mostpopular_baseline_cde8a34b/outputs/peruser_ndcg_random80_20.npz",
+        "ALS": "runs/20261120_012429_08_als_implicit_73a9947b/outputs/peruser_ndcg_random80_20.npz",
+        "Random": "runs/20261120_004945_10_random_baseline_dc453187/outputs/peruser_ndcg_random_random80_20.npz",
+        "ItemKNN": "runs/20261120_005139_11_itemknn_baseline_979f28e2/outputs/peruser_ndcg_itemknn_random80_20.npz"
+      }
+    },
+    "temporal_global": {
+      "n_users": 5000,
+      "models": [
+        "MostPopular",
+        "ALS",
+        "Random",
+        "ItemKNN"
+      ],
+      "reported_ndcg10": {
+        "MostPopular": null,
+        "ALS": null,
+        "Random": null,
+        "ItemKNN": null
+      },
+      "peruser_ndcg10_mean": {
+        "MostPopular": 0.045473,
+        "ALS": 0.133163,
+        "Random": 0.000881,
+        "ItemKNN": 0.140886
+      },
+      "friedman_chi2": 4431.124,
+      "friedman_p": 0.0,
+      "mean_ranks": {
+        "MostPopular": 2.7388,
+        "ALS": 2.0877,
+        "Random": 3.0952,
+        "ItemKNN": 2.0783
+      },
+      "nemenyi_q_alpha": 3.6332,
+      "critical_difference_rank_units": 0.0663,
+      "pairs": [
+        {
+          "left": "MostPopular",
+          "right": "ALS",
+          "mean_rank_diff": 0.6511,
+          "significant_nemenyi": true
+        },
+        {
+          "left": "MostPopular",
+          "right": "Random",
+          "mean_rank_diff": 0.3564,
+          "significant_nemenyi": true
+        },
+        {
+          "left": "MostPopular",
+          "right": "ItemKNN",
+          "mean_rank_diff": 0.6605,
+          "significant_nemenyi": true
+        },
+        {
+          "left": "ALS",
+          "right": "Random",
+          "mean_rank_diff": 1.0075,
+          "significant_nemenyi": true
+        },
+        {
+          "left": "ALS",
+          "right": "ItemKNN",
+          "mean_rank_diff": 0.0094,
+          "significant_nemenyi": false
+        },
+        {
+          "left": "Random",
+          "right": "ItemKNN",
+          "mean_rank_diff": 1.0169,
+          "significant_nemenyi": true
+        }
+      ],
+      "sources": {
+        "MostPopular": "runs/20261120_004801_06_mostpopular_baseline_cde8a34b/outputs/peruser_ndcg_temporal_global.npz",
+        "ALS": "runs/20261120_012429_08_als_implicit_73a9947b/outputs/peruser_ndcg_temporal_global.npz",
+        "Random": "runs/20261120_004945_10_random_baseline_dc453187/outputs/peruser_ndcg_random_temporal_global.npz",
+        "ItemKNN": "runs/20261120_005139_11_itemknn_baseline_979f28e2/outputs/peruser_ndcg_itemknn_temporal_global.npz"
+      }
+    },
+    "leave_one_out": {
+      "n_users": 5000,
+      "models": [
+        "MostPopular",
+        "ALS",
+        "Random",
+        "ItemKNN"
+      ],
+      "reported_ndcg10": {
+        "MostPopular": null,
+        "ALS": null,
+        "Random": null,
+        "ItemKNN": null
+      },
+      "peruser_ndcg10_mean": {
+        "MostPopular": 0.018282,
+        "ALS": 0.046915,
+        "Random": 8.9e-05,
+        "ItemKNN": 0.046122
+      },
+      "friedman_chi2": 713.037,
+      "friedman_p": 3.126067904398533e-154,
+      "mean_ranks": {
+        "MostPopular": 2.5397,
+        "ALS": 2.418,
+        "Random": 2.6133,
+        "ItemKNN": 2.429
+      },
+      "nemenyi_q_alpha": 3.6332,
+      "critical_difference_rank_units": 0.0663,
+      "pairs": [
+        {
+          "left": "MostPopular",
+          "right": "ALS",
+          "mean_rank_diff": 0.1217,
+          "significant_nemenyi": true
+        },
+        {
+          "left": "MostPopular",
+          "right": "Random",
+          "mean_rank_diff": 0.0736,
+          "significant_nemenyi": true
+        },
+        {
+          "left": "MostPopular",
+          "right": "ItemKNN",
+          "mean_rank_diff": 0.1107,
+          "significant_nemenyi": true
+        },
+        {
+          "left": "ALS",
+          "right": "Random",
+          "mean_rank_diff": 0.1953,
+          "significant_nemenyi": true
+        },
+        {
+          "left": "ALS",
+          "right": "ItemKNN",
+          "mean_rank_diff": 0.011,
+          "significant_nemenyi": false
+        },
+        {
+          "left": "Random",
+          "right": "ItemKNN",
+          "mean_rank_diff": 0.1843,
+          "significant_nemenyi": true
+        }
+      ],
+      "sources": {
+        "MostPopular": "runs/20261120_004801_06_mostpopular_baseline_cde8a34b/outputs/peruser_ndcg_leave_one_out.npz",
+        "ALS": "runs/20261120_012429_08_als_implicit_73a9947b/outputs/peruser_ndcg_leave_one_out.npz",
+        "Random": "runs/20261120_004945_10_random_baseline_dc453187/outputs/peruser_ndcg_random_leave_one_out.npz",
+        "ItemKNN": "runs/20261120_005139_11_itemknn_baseline_979f28e2/outputs/peruser_ndcg_itemknn_leave_one_out.npz"
+      }
+    }
+  }
+}

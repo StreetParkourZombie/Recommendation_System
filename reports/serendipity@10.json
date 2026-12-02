@@ -1,0 +1,47 @@
+{
+  "protocol_id": "project_protocol_v1",
+  "seed": 42,
+  "max_users": 5000,
+  "status": "narrow definition only; not the full lecture definition requiring a primitive reference model",
+  "results": {
+    "random80_20": {
+      "split": "random80_20",
+      "users_sampled": 5000,
+      "k": 10,
+      "relevance_threshold": 4.0,
+      "novelty_reference": "positive interactions in train (rating >= 4.0)",
+      "reference_total": 9960940,
+      "definition": "narrow: mean novelty of top-K items that are also relevant; no primitive reference model",
+      "serendipity": {
+        "MostPopular": 3.37671,
+        "Random": 0.021797
+      }
+    },
+    "temporal_global": {
+      "split": "temporal_global",
+      "users_sampled": 5000,
+      "k": 10,
+      "relevance_threshold": 4.0,
+      "novelty_reference": "positive interactions in train (rating >= 4.0)",
+      "reference_total": 9980888,
+      "definition": "narrow: mean novelty of top-K items that are also relevant; no primitive reference model",
+      "serendipity": {
+        "MostPopular": 1.789688,
+        "Random": 0.139969
+      }
+    },
+    "leave_one_out": {
+      "split": "leave_one_out",
+      "users_sampled": 5000,
+      "k": 10,
+      "relevance_threshold": 4.0,
+      "novelty_reference": "positive interactions in train (rating >= 4.0)",
+      "reference_total": 12356808,
+      "definition": "narrow: mean novelty of top-K items that are also relevant; no primitive reference model",
+      "serendipity": {
+        "MostPopular": 0.251748,
+        "Random": 0.0
+      }
+    }
+  }
+}

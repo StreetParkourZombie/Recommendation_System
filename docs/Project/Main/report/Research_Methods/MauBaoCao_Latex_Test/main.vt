@@ -8,5 +8,6 @@ MAPE & Mean Absolute Percentage Error\\
 NDCG@10 & Normalized Discounted Cumulative Gain ở 10 kết quả đầu tiên\\
 Nemenyi & kiểm định hậu định so từng cặp mô hình\\
 ROI & Return on Investment -- tỷ suất hoàn vốn\\
+SJR & SCImago Journal Rank -- xếp hạng tạp chí theo Scopus\\
 SLI & bảng kiểm các phép đo và câu hỏi kiểm tra trước khi đọc điểm\\
-W5H2 & What, Who, Where, When, Why, How much -- sáu chiều phân tích vấn đề\\
+W5H2 & What, Who, Where, When, Why, How, How Much -- bảy câu hỏi phân tích vấn đề\\

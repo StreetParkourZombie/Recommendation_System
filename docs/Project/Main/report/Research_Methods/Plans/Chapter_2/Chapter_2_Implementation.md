@@ -24,8 +24,8 @@ File kế hoạch này thay thế bản cũ. Bản cũ đang là bản sao của
 4. Giữ numbered citation IEEE. Giữ `\bibliographystyle{ieeetr}`. Mọi `\cite{}` phải có khóa trong `tailieuthamkhao.bib`.
 5. Giữ cấu trúc 10 bài nghiên cứu + 1 tài liệu mô tả bộ dữ liệu MovieLens. Không viết `9 bài CORE A*/A`, không viết `14 bài`.
 6. Bài RecSys '20 ghi đúng `CORE2020 B; CORE2023 xếp A`. Không gộp thành `CORE A` trần khi nói về năm 2020.
-7. Không ghi các giá trị stale: `0,2584`, `0,1364`, `0,0474`, `158.688`, `6.219`, `96.003`, `0,0163`, `0,0188`, `0,0067`, `3+ seed`, `Không dùng GPU`, `Bộ nhớ chưa đo` nói chung, `Nemenyi` như kết quả đã chạy.
-8. Giữ giới hạn thật: `seed 42`, `local[4]`, `1 seed`. Phép đo chi phí riêng đã có wall/RAM/VRAM/I/O; ghi đúng giao thức và giới hạn bằng lời, không dán định danh nội bộ hay đường dẫn tệp log. `serendipity` chưa đo. Nemenyi chưa chạy. Không gộp phép đo chi phí với kết quả chất lượng chính thức.
+7. Không ghi các giá trị stale: `0,2584`, `0,1364`, `0,0474`, `158.688`, `6.219`, `96.003`, `0,0163`, `0,0188`, `0,0067`, `3+ seed`, `Không dùng GPU`, `Bộ nhớ chưa đo` nói chung. Không viết Nemenyi như phép đo chưa chạy; hiện đã có artifact `reports/nemenyi_posthoc.json`.
+8. Giữ giới hạn thật: `seed 42`, `local[4]`, `1 seed`. Phép đo chi phí riêng đã có wall/RAM/VRAM/I/O; ghi đúng giao thức và giới hạn bằng lời, không dán định danh nội bộ hay đường dẫn tệp log. `serendipity@10` theo định nghĩa hẹp đã đo (`reports/serendipity@10.json`); định nghĩa đầy đủ của bài giảng cần model nguyên thuỷ làm mốc nên chưa đo. Friedman và Nemenyi đã chạy. Không gộp phép đo chi phí với kết quả chất lượng chính thức.
 8b. Không nêu bộ dữ liệu ngoài phạm vi (Amazon Reviews, `All_Beauty`). Số nhóm rò rỉ phải khớp Chương 1: đủ bốn nhóm, đúng tên. Không dùng `canonical` trong văn phong giải thích.
 9. Dùng `tập huấn luyện`, `tập kiểm tra`, `cách chia tập`, `tính tham số`, `áp dụng sang`, `bộ dữ liệu công khai`, `quy trình xử lý`. Không dùng `train`, `test`, `split`, `fit`, `transform`, `public data`, `pipeline` khi đang diễn giải.
 10. Giữ nhãn cũ trong `chuong2.tex`. Không đổi nhãn khi chỉ sửa câu chữ hoặc thứ tự float.
@@ -84,8 +84,8 @@ Khối `\begin{huongdan}` là yêu cầu phải trả lời, không phải lời
 | `93-95` - `2.1.3` | Một đoạn súc tích theo mẫu Base: bối cảnh và quy mô, vấn đề, hậu quả đo được, giải pháp hiện tại cùng con số hạn chế, khoảng trống, đề xuất | Viết đúng một đoạn, không chia đoạn, không mở bằng câu mô tả cách viết. Đủ sáu vế theo mẫu Base. Số dùng lại từ `2.1.1` và `2.1.2`: `25.000.095`, `162.541`, `59.047`, `98,91%`, `96,1%`, `0,2581`, `0,1332`, `0,0469`. Không lặp bảng `tab:w5h2`, không thêm số mới, không hứa kết quả chưa đo, không dùng mẫu `[Tên doanh nghiệp]`. |
 | `105-107` - `2.2.1` | Giới thiệu một công cụ cụ thể, lý do chọn, quy trình tìm - nhập - thẩm định - gắn thẻ - xuất IEEE | Chọn tên cụ thể (Mendeley hoặc Zotero) theo ảnh có thật. Ghi ACM DL, SpringerLink là nguồn đã dùng; chỉ nhắc Scopus/WoS/IEEE Xplore nếu thật sự tra cứu. Giải thích Think--Check--Submit và IEEE có `\cite{}` hoặc `\tvt{}` đúng chỗ. |
 | `114-116` - `2.2.2` | Bốn ảnh màn hình, mỗi ảnh có câu dẫn ngay trước và 2-3 câu giải thích sau | Ảnh thứ nhất: thư viện 10 bài + dataset. Ảnh thứ hai: gắn thẻ chủ đề và xếp hạng. Ảnh thứ ba: metadata một bài có DOI. Ảnh thứ tư: xuất trích dẫn IEEE. Nếu ảnh không có, dừng và hỏi user; không đổi chữ placeholder thành nhận định đã làm. |
-| `139-141` - `2.3.1` | Nêu từ khóa Boolean, CSDL, số lượt lọc, tiêu chí vào/loại, CRAAP, Think-Check-Submit, CORE/SJR | Giữ 10 bài + 1 dataset. Nêu 5 bài tạp chí SJR Q1 và 5 bài hội thảo RecSys có CORE A hiện hành; riêng RecSys '20 ghi `CORE2020 B; CORE2023 xếp A`. Bài 2026 chỉ mở rộng phạm vi. Bảng 2.3 có 11 dòng và caption nói cả hai nhóm. |
-| `206-208` - `2.3.2` | So sánh 10 bài theo vấn đề, phương pháp, dữ liệu, chỉ số, kết quả, hạn chế | Giữ `tab:synthesis_matrix` với 11 dòng. Dòng `[5]` là tài liệu mô tả MovieLens, không tính vào 10 bài. Mỗi số trong ô kèm tên chỉ số và điều kiện. Ô dùng tiếng Việt; giữ tên riêng và định danh kỹ thuật trong `\texttt{}` khi cần. |
+| `139-141` - `2.3.1` | Theo mẫu Base: đoạn dẫn → bảng `tab:danh_gia_xep_hang` → `\\FloatBarrier` → hình `fig:minh_chung_xep_hang` → `\\FloatBarrier` → đoạn phân tích. Bảng 2.3 phải nằm trong `2.3.1`. | Giữ 10 bài + 1 dataset. Nêu 5 bài tạp chí SJR Q1 và 5 bài hội thảo RecSys có CORE A hiện hành; RecSys '20 ghi `CORE2020 B; CORE2023 xếp A`. Không nhắc 14 tệp tải về, bốn bài Big Data bị loại, SIGIR '23, RecSys '23 tutorial, ESWA hay J. Big Data. Không dùng cụm `mười bốn tệp`. |
+| `206-208` - `2.3.2` | Theo mẫu Base: câu dẫn `Bảng~\\ref{tab:synthesis_matrix}` ngay trước bảng, bảng `tab:synthesis_matrix`, `\\FloatBarrier`, một đoạn đọc theo cột. Bảng 2.4 phải nằm trong `2.3.2`. | Giữ `tab:synthesis_matrix` với 11 dòng. Dòng `[5]` là tài liệu mô tả MovieLens, không tính vào 10 bài. Mỗi số kèm tên chỉ số và điều kiện. Không nhắc bài Big Data bị loại. |
 | `251-253` - `2.3.3` | Đoạn 200-250 từ, gồm Known / Critical Gap / Proposed và mạch cần thiết của đề tài | Dùng bản `07_Gap_3_phan...`. Đổi trích dẫn viết tay `[1]`, `[2]` thành `\cite{}`. Không tạo bối cảnh Việt Nam giả. Nêu `98,91%`, `96,1%`, ba cách chia, bộ chỉ số, và chốt đóng góp là quy trình kiểm tra, không phải mô hình mới. |
 | `266-268` - `2.4` | Điểm lại ba nội dung, một câu chuyển sang Chương 3 | Ba câu bám đúng `sec:bai_toan_dn`, `sec:cong_cu_tai_lieu`, `sec:synthesis`. Câu chuyển nói sang thiết kế quy trình kiểm toán ở Chương 3. Không dùng câu mẫu chung chung về doanh nghiệp. |
 
@@ -104,7 +104,7 @@ Bảng này là bảng đối chiếu, không phải nội dung Chương 2. Thê
 - Bảng tự đứng được. Câu dẫn nói 11 dòng thì đếm lại 11 dòng. Dòng `[5]` phải được gọi tên.
 - `\tvt{}` chỉ gọi một lần cho mỗi tên. Nếu Chương 1 đã định nghĩa `NDCG@10`, `ALS`, `IEEE` thì Chương 2 dùng tên trần, không định nghĩa lại. Nếu chưa có, định nghĩa tại lần đầu trong Chương 2.
 - Không dùng từ mơ hồ như `hiệu quả tốt hơn`, `kết quả khả quan` khi chưa nêu tên cách chia, số người và `seed`.
-- Không tự khen, không hô hào. Nêu đúng trạng thái phép đo: phép đo chi phí riêng có wall/RAM/VRAM/I/O; `serendipity`, Nemenyi, trace bộ nhớ liên tục, Latency P99 và FLOP chưa có thì ghi đúng tên từng chỉ số. Không viết `bộ nhớ chưa đo` nói chung.
+- Không tự khen, không hô hào. Nêu đúng trạng thái phép đo: phép đo chi phí riêng có wall/RAM/VRAM/I/O; `serendipity@10` định nghĩa hẹp và Friedman/Nemenyi đã đo; định nghĩa đầy đủ của `serendipity`, trace bộ nhớ liên tục, Latency P99 và FLOP chưa có thì ghi đúng tên từng chỉ số. Không viết `bộ nhớ chưa đo` nói chung.
 
 ## Những gì Chương 2 phải có
 
@@ -178,7 +178,7 @@ Ràng buộc:
 - Đây là đoạn tổng hợp từ W5H2, không lặp lại bảng `tab:w5h2` và không thêm số mới ngoài các số đã dùng ở `2.1.1` và `2.1.2`.
 - Không viết mẫu `[Tên doanh nghiệp], một [loại hình]...`. Đề tài không có doanh nghiệp nội bộ.
 - Không mở bằng "Phát biểu vấn đề được giữ ở năm phần" hay bất kỳ câu mô tả cách viết; vào thẳng nội dung.
-- Không hứa kết quả chưa đo. Không nhắc Nemenyi, `serendipity`, Latency P99 hay FLOP như đã có kết quả.
+- Không hứa kết quả chưa đo. Không nhắc `serendipity` đầy đủ, Latency P99 hay FLOP như đã có kết quả; Friedman/Nemenyi và `serendipity@10` định nghĩa hẹp đã có artifact.
 - Không dùng `pipeline`, `train/test`, `canonical`; dùng `quy trình xử lý`, `tập huấn luyện`, `tập kiểm tra`.
 
 ### 3. Phần 2.2 - Ứng dụng công cụ quản lý tài liệu
@@ -202,7 +202,7 @@ Mỗi ảnh có câu dẫn ngay trước, caption và 2-3 câu giải thích sau
 
 ### 4. Phần 2.3.1 - Tiêu chí chọn lọc và độ tin cậy
 
-Giữ label `subsec:tieu_chi_chon_bai`, bảng `tab:danh_gia_xep_hang`, hình `fig:minh_chung_xep_hang`.
+Giữ label `subsec:tieu_chi_chon_bai`, bảng `tab:danh_gia_xep_hang`, hình `fig:minh_chung_xep_hang`. **Bảng 2.3 phải nằm trong mục `2.3.1`**, ngay sau câu dẫn; không dời sang đầu `2.3.2`.
 
 - Viết chiến lược tìm kiếm: từ khóa theo ba trục, toán tử Boolean AND/OR, CSDL ACM DL và SpringerLink, số kết quả ở từng bước sàng lọc, lý do giữ lại 10 bài.
 - Nêu tiêu chí vào và tiêu chí loại: thời gian gần đây, liên quan trực tiếp đến rò rỉ/chia tập/thiên lệch, phương pháp có bình duyệt, bản nhà xuất bản, không phải ấn phẩm săn mồi.
@@ -211,16 +211,28 @@ Giữ label `subsec:tieu_chi_chon_bai`, bảng `tab:danh_gia_xep_hang`, hình `f
 - Bảng có 11 dòng. Câu dẫn nói rõ: 10 bài nghiên cứu + 1 tài liệu mô tả bộ dữ liệu ở dòng `[5]`. Dòng `[5]` trích Harper & Konstan theo license GroupLens, không tính vào 10 bài. Caption giữ dạng `Đánh giá độ tin cậy và xếp hạng của 10 bài báo và tài liệu mô tả bộ dữ liệu`.
 - Không xóa dòng `[5]` để tránh số trích dẫn hẩy từ `[4]` sang `[6]`.
 - Định nghĩa `SJR`, `CORE`, `DOI` đúng lần đầu bằng `\tvt{}` nếu Chương 1 chưa định nghĩa. Trong ô bảng chỉ ghi tên trần.
+- Cấu trúc cố định trong `2.3.1`, theo mẫu Base và quy tắc "Câu dẫn phải đứng ngay trước bảng":
+
+  1. Đoạn dẫn ngắn: chiến lược tìm, tiêu chí vào/loại, thẩm định, rồi câu cuối dẫn vào `Bảng~\\ref{tab:danh_gia_xep_hang}`.
+  2. `\\begin{table}` chứa `tab:danh_gia_xep_hang` với 11 dòng.
+  3. `\\FloatBarrier` ngay sau `\\end{table}`.
+  4. Hình chờ `fig:minh_chung_xep_hang` và câu dẫn liên quan; giữ nguyên trạng thái chờ ảnh.
+
+- Không kể lể danh sách bài bị loại. Cấm các cụm `Mười bốn tệp tải về`, `luồng lọc gồm mười bốn tệp`, `bốn tệp không dùng`, `Sàng lọc theo tiêu chí loại để lại bốn tệp`, `Số liệu này chỉ mô tả phạm vi tổng quan`, cùng tên SIGIR '23, RecSys '23 tutorial, J. Big Data 2019, ESWA 2023 và cụm `bản tải về bị chặn`. Chỉ báo cáo mười bài đã chọn và một tài liệu dữ liệu. Nếu cần nói tiêu chí loại thì viết một câu chung: `Loại ấn phẩm không có bản nhà xuất bản, không rõ bình duyệt hoặc không trực tiếp đo chia tập, rò rỉ và thiên lệch`.
+- `\\FloatBarrier` sau bảng để đoạn giải thích không bị đẩy lên trước bảng. Kiểm lại bằng `pdftotext -layout`: dòng `Bảng 2.3` phải nằm trước đoạn sau bảng và trong phạm vi `2.3.1`.
+- Nếu bảng vẫn trôi qua trang khác, sửa thứ tự nguồn trước; không đổi cấu trúc tài liệu chỉ để ép float.
 
 ### 5. Phần 2.3.2 - Ma trận tổng hợp
 
-Giữ label `subsec:ma_tran`, bảng `tab:synthesis_matrix`.
+Giữ label `subsec:ma_tran`, bảng `tab:synthesis_matrix`. **Bảng 2.4 phải nằm trong mục `2.3.2`**, không trôi sang đầu `2.3.3`. Cấu trúc: một câu dẫn `Bảng~\ref{tab:synthesis_matrix}` đứng ngay trước `\\begin{table}`, `\\FloatBarrier` ngay sau `\\end{table}`, rồi một đoạn đọc ma trận theo cột và nối sang `2.3.3`. Kiểm bằng `pdftotext -layout`: dòng `Bảng 2.4` nằm trước đoạn phân tích và trong phạm vi `2.3.2`.
 
 - Bảng có 11 dòng: 10 nghiên cứu liên quan + tài liệu MovieLens ở dòng `[5]`. Caption giữ dạng `Ma trận tổng hợp 10 bài báo và tài liệu mô tả bộ dữ liệu`.
 - Cột đầu ghi số trích dẫn do `\cite{}` sinh ra, kèm xếp hạng. Không gõ tay `[1]`, `[5]`, `[10]` trong ô.
 - Mỗi số trong ô phải kèm tên chỉ số và điều kiện. Sửa các ô kiểu `Beauty tăng từ 0,022 lên 0,040` và `NMF tăng từ 0,0879 lên 0,1811` bằng cách nêu rõ chỉ số được đo. `gấp khoảng 4 lần` phải nói đối tượng và chỉ số.
 - Ô bảng dùng tiếng Việt. Ngoài tên riêng, định danh trong `\texttt{}` và tên phương pháp đã định nghĩa, không để thuật ngữ tiếng Anh trần.
 - Hạn chế (GAP) phải nối được vào `2.3.3`; không dùng cụm chung chung `chưa có nghiên cứu` khi bài đã có phần tương tự.
+- Đoạn sau bảng chỉ nói mười bài đã chọn. Không nhắc bốn bài Big Data bị loại, không viết `mười bốn tệp`, không kể lại lý do loại trừ đã bỏ ở `2.3.1`.
+- Nếu bảng báo `Float too large for page`, chuyển sang `longtable` theo rule chống float trôi trong `report_writing_conventions.md`.
 
 ### 6. Phần 2.3.3 - Research Gap
 
@@ -239,9 +251,9 @@ Giữ label `sec:tong_ket_c2`. Ba câu tóm tắt, một đoạn giới hạn c�
 
 1. Bài toán rò rỉ và thiên lệch đã được phân tích bằng W5H2 và phát biểu thành năm phần có số liệu nguồn thật.
 2. Công cụ quản lý tài liệu và thẩm định nguồn đã tạo bộ 10 bài + 1 dataset có trích dẫn IEEE.
-3. Ma trận tổng hợp đã tách Known, Critical Gap, Proposed; khoảng trống nằm ở phép đo đồng thời trên cùng pipeline.
+3. Ma trận tổng hợp đã tách Known, Critical Gap, Proposed; khoảng trống nằm ở phép đo đồng thời trên cùng quy trình dữ liệu lớn.
 
-Sau ba câu tóm tắt, thêm một đoạn ngắn nêu đúng các khoảng còn mở: bốn ảnh chụp Zotero vẫn là khung chờ, phép đo chất lượng mới chạy một seed 42 trên `local[4]`, chưa chạy Nemenyi, `serendipity` chưa đo, chưa có dấu vết bộ nhớ liên tục, phép đo chi phí tách khỏi phép đo chất lượng. Đoạn này để Chương 3 nhận việc, không dùng để khoe kết quả.
+Sau ba câu tóm tắt, thêm một đoạn ngắn nêu đúng trạng thái hiện tại: bốn ảnh chụp Zotero vẫn là khung chờ; phép đo chất lượng dùng một seed 42 trên `local[4]`; Friedman và Nemenyi đã chạy trên bốn mô hình dùng chung tập user; `serendipity@10` theo định nghĩa hẹp đã đo, định nghĩa đầy đủ của bài giảng chưa đo; chưa có dấu vết bộ nhớ liên tục; phép đo chi phí chạy riêng với phép đo chất lượng.
 
 Câu chuyển nối sang Chương 3: thiết kế quy trình kiểm toán và câu hỏi nghiên cứu. Không dùng câu mẫu `khoảng trống ... cơ sở vững chắc` nếu đọc lên như slide chung chung.
 
@@ -328,7 +340,7 @@ Kiểm tra khác:
 - Đối chiếu bảng "Đọc lại hướng dẫn": mỗi dòng có câu trả lời cụ thể trong bản Test.
 - Mỗi viết tắt có đúng một định nghĩa bằng `\tvt{}`. Không gọi `\tvt{}` hai lần cho cùng tên.
 - W5H2 có bảy dòng, không phải sáu. Problem statement có năm phần. Gap có Known/Critical Gap/Proposed.
-- Bộ nhớ và `serendipity` ghi đúng trạng thái riêng. Phép đo chi phí riêng đã có RAM tại ranh giới phase và VRAM peak allocated/reserved; không viết `bộ nhớ chưa đo`. Nemenyi ghi là chưa chạy nếu có nhắc. GPU không viết `Không dùng GPU`.
+- Bộ nhớ và `serendipity` ghi đúng trạng thái riêng. Phép đo chi phí riêng đã có RAM tại ranh giới phase và VRAM peak allocated/reserved; không viết `bộ nhớ chưa đo`. Nemenyi đã chạy; ghi CD 0,0663 hạng TB nếu có nhắc. `serendipity@10` định nghĩa hẹp đã đo; định nghĩa đầy đủ chưa đo. GPU không viết `Không dùng GPU`.
 - Mỗi con số chi phí phải kèm artifact/giao thức hoặc được dẫn từ slide 20 bài; không so sánh trực tiếp chi phí GPU riêng với thời gian chạy CPU của phép đo chất lượng.
 - Đọc to một lượt: câu nào nghe như slide thì thêm chủ ngữ - vị ngữ; câu nào quá 50 tiếng thì tách; vế song song phải cùng cấu trúc.
 

@@ -244,7 +244,8 @@ Chạy lần lượt, đánh dấu từng dòng khi đã kiểm.
 - [ ] Không còn câu quá 50 tiếng mà chưa tách.
 - [ ] Không còn ba câu liên tiếp mở đầu giống nhau.
 - [ ] Mọi viết tắt được giải thích tại lần dùng đầu.
-- [ ] Mọi khẳng định về số liệu đều có nguồn hoặc log trong đề tài.
+- [ ] Không có cụm Việt hóa quá mức liệt kê ở mục 10, trừ chỗ được dùng làm giải thích có chủ đích.
+- [ ] Tên mô hình, cách chia, phép thử và phần cứng trong thân bài khớp với tên trong bảng kết quả.
 - [ ] Đoạn giới thiệu chương không chứa con số chi tiết hoặc định nghĩa.
 
 ### Kỹ thuật
@@ -285,6 +286,21 @@ Một khái niệm chỉ mang một tên trong toàn báo cáo. Nếu chỗ đ�
 | `pipeline` | `quy trình xử lý` |
 | `recsys`, `RecSys` | `hệ thống gợi ý` |
 | `seed` | giữ `seed`, giải thích một lần là hạt giống ngẫu nhiên |
+| `sàn`, `tầng kinh điển`, `đối chuẩn mô hình chuỗi` | `baseline`, `mô hình lọc cộng tác kinh điển`, `mô hình tham chiếu SOTA` |
+| `mô hình phổ biến nhất`, `mô hình ngẫu nhiên`, `phân tích ma trận thưa`, `láng giềng mục tương tự` | `MostPopular`, `Random`, `ALS`, `ItemKNN` |
+| `bộ xử lý trung tâm`, `thiết bị tăng tốc`, `bộ nhớ đồ họa` | `CPU`, `GPU`, `VRAM` |
+| `cấu hình xử lý cục bộ bốn luồng`, `mười kết quả đầu tiên` | `Spark local[4]`, `top-10` |
+| `kiểm định hậu định`, `khoảng cách tới nghĩa`, `khác có nghĩa` | `kiểm định hậu kiểm Nemenyi`, `khác biệt tới hạn CD`, `khác biệt có ý nghĩa thống kê` |
+| `t/g/c` | `R/T/LOO`, có giải thích tương ứng Random / Temporal / Leave-One-Out |
+
+### Tránh Việt hóa quá mức
+
+- Giữ tên riêng, tên mô hình, tên chỉ số và tên phần cứng nếu đó là tên xuất hiện trong bảng kết quả, slide hoặc định danh chuẩn của ngành: `MostPopular`, `Random`, `ALS`, `ItemKNN`, `SASRec + CE`, `NDCG@10`, `MRR`, `Coverage`, `Diversity`, `CPU`, `GPU`, `VRAM`, `RAM max`, `local[4]`, `seed 42`.
+- Không thay tên chuẩn bằng cụm thuần Việt dễ hiểu nhưng làm người đọc không đối chiếu được với bảng. Sai: `mô hình phổ biến nhất`, `bộ xử lý trung tâm`, `thiết bị tăng tốc`, `bộ nhớ đồ họa`. Đúng: `MostPopular`, `CPU`, `GPU`, `VRAM`.
+- Cụm chuyên môn chỉ dịch khi có tên liệu hoặc định nghĩa rõ. Ví dụ dùng `mô hình lọc cộng tác kinh điển` cho nhóm ALS và ItemKNN; dùng `mô hình tuần tự` cho SASRec; không dùng `sàn`, `tầng kinh điển`, `đối chuẩn mô hình chuỗi`.
+- Phép thử thống kê giữ tên phép thử: `Wilcoxon`, `Friedman`, `Nemenyi`, `CD`. Không dùng `kiểm định hậu định`, `khoảng cách tới nghĩa`, `khác có nghĩa`.
+- Khi rút gọn trong bảng, câu dẫn ngay trước bảng phải giải thích ký hiệu. `R/T/LOO` phải được giải thích là Random / Temporal / Leave-One-Out trước khi dùng trong tiêu đề cột.
+- Một cụm bị coi là Việt hóa quá mức nếu người đọc phải đoán nó ứng với tên mô hình, chỉ số, cách chia, phép thử hoặc thiết bị nào. Khi nghi ngờ, ghi tên chuẩn kèm giải thích ngắn thay vì tự đặt tên mới.
 
 Ngoại lệ: giữ nguyên tên trường dữ liệu và tên riêng trong `\texttt{}` như `userID`, `movieId`, `rating`, `timestamp`, `local[4]`. Những chỗ này là định danh kỹ thuật, không phải từ diễn giải.
 
@@ -345,7 +361,7 @@ Bảng là chỗ dễ lọt lỗi nhất, vì câu dẫn thường bị cắt ng
 
 ### Chữ trong ô phải là tiếng Việt
 
-Ô bảng không được chứa thuật ngữ tiếng Anh trần trừ ba loại: tên riêng (`MovieLens`), định danh trong `\texttt{}` (`local[4]`), và tên phương pháp đã định nghĩa (`Wilcoxon`, `Friedman`).
+Ô bảng không được chứa thuật ngữ tiếng Anh trần trừ các loại đã chốt: tên riêng (`MovieLens`), định danh trong `\texttt{}` (`local[4]`), tên phương pháp đã định nghĩa (`Wilcoxon`, `Friedman`), và tên mô hình, chỉ số hoặc phần cứng đã chốt ở mục 10 (`MostPopular`, `Random`, `ALS`, `ItemKNN`, `SASRec + CE`, `NDCG`, `MRR`, `Coverage`, `Diversity`, `CPU`, `GPU`, `VRAM`, `RAM max`). Ký hiệu rút gọn như `R/T/LOO` hoặc `CD` chỉ đứng trong ô bảng sau khi câu dẫn đã giải thích.
 
 Sai: `chia IID K-Fold`, `walk-forward theo thời gian`, `GroupKFold theo người dùng`.
 Đúng: "chia ngẫu nhiên thành nhiều phần bằng nhau rồi lần lượt giữ một phần làm tập kiểm tra", "chia theo trục thời gian và trượt dần về phía trước", "gom toàn bộ tương tác của một người vào cùng một phía".

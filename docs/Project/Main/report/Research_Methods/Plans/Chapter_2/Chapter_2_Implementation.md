@@ -35,7 +35,7 @@ File kế hoạch này thay thế bản cũ. Bản cũ đang là bản sao của
 14. Đoạn giới thiệu chương chỉ dẫn đường. Không đưa số chi tiết, tên bảng, tên hình, định nghĩa hay kết luận vào đoạn này.
 15. Không khẳng định thay nguồn. Phép đo nào chưa có log thì viết `chưa đo` hoặc `chưa chạy`, không suy từ NDCG@10.
 16. Số `[1]`...`[10]` trong bảng do lệnh `\cite{}` sinh ra theo thứ tự xuất hiện đầu trong văn bản, không phải thứ tự trong `03_Tai_lieu_tham_khao.md` §0B. Dòng `[5]` hiện là Harper & Konstan; giữ cách này.
-17. Xếp hạng tạp chí chỉ giữ khi có nguồn local xác nhận. `03_Tai_lieu_tham_khao.md` ghi TORS chưa kiểm chứng SJR và CORE không xếp tạp chí; không khẳng định `SJR Q1` cho TORS khi chưa có bằng chứng.
+17. Xếp hạng tạp chí chỉ giữ khi có nguồn local xác nhận. `03_Tai_lieu_tham_khao.md` ghi TORS `SJR Q1`, không có CORE rank; CORE không xếp tạp chí.
 
 ## Trạng thái xuất phát
 

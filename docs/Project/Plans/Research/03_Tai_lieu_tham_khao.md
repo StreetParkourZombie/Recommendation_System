@@ -43,7 +43,7 @@ Thư mục: `docs/References/Papers/` · manifest: `_manifest.json` (DOI, file, 
 | STT | # gốc | Bài | Venue | Xếp hạng | Trục |
 | --- | --- | --- | --- | --- | --- |
 | [1] | 01 | A Critical Study on Data Leakage in RS Offline Evaluation — Ji et al. | TOIS 41(3), 2023 | Không có CORE rank; SJR Q1 theo tài liệu cũ | Rò rỉ |
-| [2] | 02 | Reproducing Popularity Bias: The Effect of Evaluation Strategies — Daniil et al. | TORS 2(1), 2024 | Không có CORE rank; SJR chưa xác minh | Thiên lệch |
+| [2] | 02 | Reproducing Popularity Bias: The Effect of Evaluation Strategies — Daniil et al. | TORS 2(1), 2024 | SJR Q1; không có CORE rank | Thiên lệch |
 | [3] | 03 | Time to Split — Gusak, … , Frolov | RecSys '25 | CORE2023/ICORE2026 A | Chia tập |
 | [4] | 04 | On the Convergent Validity of Offline Evaluation Designs — Parajuli et al. | RecSys '26 | CORE2023/ICORE2026 A | Chia tập |
 | [5] | 05 | Bias and Debias in RS: A Survey — J. Chen et al. | TOIS 41(3), 2023 | Không có CORE rank; SJR Q1 theo tài liệu cũ | Thiên lệch |
@@ -90,9 +90,7 @@ Dataset còn 1 mục riêng, không tính vào 10: Harper & Konstan, *The MovieL
 
 - **Vai trò:** nguồn `[2]`. Popularity bias **không lộ ra** dưới split ngẫu nhiên; kết luận đổi khi đổi chiến lược đánh giá.
 - **Bằng chứng định lượng:** bộ `catalog_coverage`, `gini_exposure`, `longtail_coverage`, `popularity_bias_ratio` trên cùng 3 chiến lược split.
-- **Xếp hạng:** TORS là tạp chí, không có CORE rank; không gán SJR Q1 khi chưa verify trực tiếp SCImago. CORE journal ranking đã ngừng từ 02/2022.
-- **Xếp hạng:** TORS là tạp chí, không có CORE rank; không gán SJR Q1 khi chưa verify trực tiếp SCImago. CORE journal ranking đã ngừng từ 02/2022.
-- **Xếp hạng:** TORS là tạp chí, không có CORE rank; không gán SJR Q1 khi chưa verify trực tiếp SCImago. CORE journal ranking đã ngừng từ 02/2022.
+- **Xếp hạng:** TORS là tạp chí, không có CORE rank; SJR Q1 (người dùng xác nhận 2026-12-02). CORE journal ranking đã ngừng từ 02/2022.
 
 ### [3] Chiến lược split tác động tới thứ hạng mô hình
 

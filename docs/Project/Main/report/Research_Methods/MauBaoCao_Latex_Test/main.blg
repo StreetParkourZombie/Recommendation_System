@@ -25,12 +25,9 @@ Reallocating 'name_of_file' (item size: 1) to 16 items.
 Reallocating 'name_of_file' (item size: 1) to 11 items.
 A level-1 auxiliary file: phuluc.aux
 Database file #1: tailieuthamkhao.bib
-Warning--I didn't find a database entry for "vidu_tapchi"
-Warning--I didn't find a database entry for "vidu_website"
-Warning--I didn't find a database entry for "vidu_baocao"
 You've used 11 entries,
             1876 wiz_defined-function locations,
-            559 strings with 5952 characters,
+            556 strings with 5918 characters,
 and the built_in function-call counts, 3670 in all, are:
 = -- 367
 > -- 148
@@ -69,4 +66,3 @@ warning$ -- 0
 while$ -- 44
 width$ -- 13
 write$ -- 122
-(There were 3 warnings)

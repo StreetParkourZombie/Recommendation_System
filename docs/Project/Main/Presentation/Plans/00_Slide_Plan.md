@@ -106,7 +106,7 @@
 | Bài | Tạp chí/Hội nghị | SCImago | CORE |
 |---|---|---|---|
 | TOIS 2022 (x2) | ACM Trans. on Information Systems | Q1 (tài liệu cũ) | không có CORE rank |
-| TORS 2024 | ACM Trans. on Recommender Systems | chưa xác minh | không có CORE rank |
+| TORS 2024 | ACM Trans. on Recommender Systems | SJR Q1 | không có CORE rank |
 | RecSys '25/'26/'23/'21/'20 | ACM RecSys | — | CORE2023/ICORE2026 A; '20 từng B |
 | SIGIR '23 | ACM SIGIR | Q1 (tài liệu cũ) | chưa xác minh trong đợt này |
 | UMAI 2024 | Springer User Modeling & User-Adapted Interaction | Q1 (tài liệu cũ) | không có CORE rank |

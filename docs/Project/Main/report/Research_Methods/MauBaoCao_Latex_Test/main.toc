@@ -32,30 +32,30 @@
 \contentsline {chapter}{\numberline {3}Xây dựng đề cương nghiên cứu chi tiết}{20}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Tiêu đề và mục tiêu nghiên cứu}{20}{section.3.1}%
 \contentsline {subsection}{\numberline {3.1.1}Xây dựng tiêu đề nghiên cứu}{20}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Mục tiêu nghiên cứu}{20}{subsection.3.1.2}%
-\contentsline {section}{\numberline {3.2}Câu hỏi nghiên cứu và kiểm tra FINER}{20}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Câu hỏi nghiên cứu (Research Questions)}{20}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Kiểm tra tiêu chí FINER}{21}{subsection.3.2.2}%
-\contentsline {section}{\numberline {3.3}Phương pháp nghiên cứu dự kiến}{21}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Loại hình nghiên cứu và thiết kế tổng thể}{21}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Quy trình thu thập dữ liệu}{22}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}Phương pháp phân tích và công nghệ sử dụng}{22}{subsection.3.3.3}%
-\contentsline {section}{\numberline {3.4}Kế hoạch thực hiện}{23}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Bảng kế hoạch theo giai đoạn (Timeline)}{23}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Quản lý rủi ro (Risk Management)}{23}{subsection.3.4.2}%
-\contentsline {section}{\numberline {3.5}Kết quả dự kiến và ý nghĩa nghiên cứu}{23}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Kết quả kỹ thuật dự kiến}{23}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Tác động kinh doanh (Business Impact)}{24}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Đóng góp khoa học và hướng mở rộng}{24}{subsection.3.5.3}%
-\contentsline {section}{\numberline {3.6}Tổng kết chương 3}{24}{section.3.6}%
-\contentsline {chapter}{KẾT LUẬN}{25}{section*.33}%
-\contentsline {section}{\numberline {1}Tóm tắt kết quả đạt được}{25}{section.KL.1}%
-\contentsline {section}{\numberline {2}Tự đánh giá tính khả thi}{25}{section.KL.2}%
-\contentsline {section}{\numberline {3}Những hạn chế của đề cương hiện tại}{25}{section.KL.3}%
-\contentsline {section}{\numberline {4}Bài học kinh nghiệm và hướng nghiên cứu tương lai}{25}{section.KL.4}%
-\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{27}{section*.36}%
-\contentsline {chapter}{PHỤ LỤC}{29}{section*.39}%
-\contentsline {section}{Phụ lục A: Minh chứng nguồn tài liệu}{29}{section*.40}%
-\contentsline {section}{Phụ lục B: Mã nguồn chương trình}{30}{section*.41}%
-\contentsline {section}{Phụ lục C: Phiếu khảo sát và dữ liệu khảo sát}{31}{section*.42}%
-\contentsline {section}{Phụ lục D: Dữ liệu và kết quả bổ sung}{32}{section*.43}%
+\contentsline {subsection}{\numberline {3.1.2}Mục tiêu nghiên cứu}{21}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}Câu hỏi nghiên cứu và kiểm tra FINER}{22}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Câu hỏi nghiên cứu (Research Questions)}{22}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Kiểm tra tiêu chí FINER}{23}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Phương pháp nghiên cứu dự kiến}{24}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Loại hình nghiên cứu và thiết kế tổng thể}{24}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Quy trình thu thập dữ liệu}{25}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Phương pháp phân tích và công nghệ sử dụng}{26}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}Kế hoạch thực hiện}{28}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Bảng kế hoạch theo giai đoạn (Timeline)}{28}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Quản lý rủi ro (Risk Management)}{29}{subsection.3.4.2}%
+\contentsline {section}{\numberline {3.5}Kết quả dự kiến và ý nghĩa nghiên cứu}{30}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Kết quả kỹ thuật dự kiến}{30}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Tác động kinh doanh (Business Impact)}{33}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Đóng góp khoa học và hướng mở rộng}{34}{subsection.3.5.3}%
+\contentsline {section}{\numberline {3.6}Tổng kết chương 3}{34}{section.3.6}%
+\contentsline {chapter}{KẾT LUẬN}{35}{section*.40}%
+\contentsline {section}{\numberline {1}Tóm tắt kết quả đạt được}{35}{section.KL.1}%
+\contentsline {section}{\numberline {2}Tự đánh giá tính khả thi}{35}{section.KL.2}%
+\contentsline {section}{\numberline {3}Những hạn chế của đề cương hiện tại}{36}{section.KL.3}%
+\contentsline {section}{\numberline {4}Bài học kinh nghiệm và hướng nghiên cứu tương lai}{36}{section.KL.4}%
+\contentsline {chapter}{TÀI LIỆU THAM KHẢO}{38}{section*.43}%
+\contentsline {chapter}{PHỤ LỤC}{40}{section*.46}%
+\contentsline {section}{Phụ lục A: Minh chứng nguồn tài liệu}{40}{section*.47}%
+\contentsline {section}{Phụ lục B: Mã nguồn chương trình}{41}{section*.48}%
+\contentsline {section}{Phụ lục C: Phiếu khảo sát và dữ liệu khảo sát}{42}{section*.49}%
+\contentsline {section}{Phụ lục D: Dữ liệu và kết quả bổ sung}{43}{section*.50}%

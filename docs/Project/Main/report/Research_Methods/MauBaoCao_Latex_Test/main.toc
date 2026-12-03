@@ -54,8 +54,8 @@
 \contentsline {section}{\numberline {3}Những hạn chế của đề cương hiện tại}{36}{section.KL.3}%
 \contentsline {section}{\numberline {4}Bài học kinh nghiệm và hướng nghiên cứu tương lai}{36}{section.KL.4}%
 \contentsline {chapter}{TÀI LIỆU THAM KHẢO}{38}{section*.43}%
-\contentsline {chapter}{PHỤ LỤC}{40}{section*.46}%
+\contentsline {chapter}{PHỤ LỤC}{40}{chapter*.46}%
 \contentsline {section}{Phụ lục A: Minh chứng nguồn tài liệu}{40}{section*.47}%
-\contentsline {section}{Phụ lục B: Mã nguồn chương trình}{41}{section*.48}%
-\contentsline {section}{Phụ lục C: Phiếu khảo sát và dữ liệu khảo sát}{42}{section*.49}%
-\contentsline {section}{Phụ lục D: Dữ liệu và kết quả bổ sung}{43}{section*.50}%
+\contentsline {section}{Phụ lục B: Mã nguồn chương trình}{43}{section*.53}%
+\contentsline {section}{Phụ lục C: Phiếu khảo sát và dữ liệu khảo sát}{44}{section*.54}%
+\contentsline {section}{Phụ lục D: Dữ liệu và kết quả bổ sung}{45}{section*.55}%

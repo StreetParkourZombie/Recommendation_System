@@ -95,6 +95,10 @@ Quy trình nghiên cứu khoa học cơ bản gồm bảy bước, nối nhau nh
 
 Bảng~\ref{tab:quy_trinh_anh_xa} ánh xạ từng bước vào kế hoạch của đề tài. Cột cuối ghi đầu ra cụ thể, không ghi khái niệm chung. Trong bảng có bốn tên viết tắt, giải thích ngay tại đây. \tvt{CORE}{Computing Research and Education -- bảng xếp hạng hội thảo khoa học máy tính} là bảng xếp hạng hội thảo do cộng đồng khoa học máy tính công bố. \tvt{FINER}{Feasible, Interesting, Novel, Ethical, Relevant} là năm tiêu chí đánh giá một câu hỏi nghiên cứu: khả thi, hấp dẫn, mới, hợp đạo đức và phù hợp. \tvt{SLI}{bảng kiểm các phép đo và câu hỏi kiểm tra trước khi đọc điểm} là bảng kiểm phải lập xong trước khi xem điểm. \tvt{Nemenyi}{kiểm định hậu định so từng cặp mô hình} là bước so từng cặp, chỉ chạy sau khi kiểm định Friedman bác bỏ giả thuyết các mô hình ngang nhau.
 
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpbot}{\fill}
+\makeatother
 \begin{table}[htpb]
 \centering
 \caption{Ánh xạ bảy bước nghiên cứu vào kế hoạch đề tài}
@@ -124,6 +128,10 @@ Bảng~\ref{tab:quy_trinh_anh_xa} ánh xạ từng bước vào kế hoạch c�
 \end{table}
 
 \FloatBarrier
+\makeatletter
+\setlength{\@fptop}{\fill}
+\setlength{\@fpbot}{\fill}
+\makeatother
 
 Bước dễ sai nhất là bước 4 và bước 5. Sai ở bước 4 là chọn phép đo sau khi đã thấy kết quả. Sai ở bước 5 là để dữ liệu tương lai lọt vào tập huấn luyện, hoặc tính tham số tiền xử lý trên cả hai tập rồi mới chia. Cách phòng tránh là dùng thao tác bảng kiểm SLI: ghi phép đo, ghi câu hỏi kiểm tra, rồi mới xem điểm; sau đó đếm số người dùng được tính điểm trước khi so sánh hai bên.
 

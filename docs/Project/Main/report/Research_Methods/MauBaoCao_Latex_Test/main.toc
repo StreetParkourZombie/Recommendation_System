@@ -2,9 +2,9 @@
 \contentsline {chapter}{LỜI CẢM ƠN}{iii}{section*.4}%
 \contentsline {chapter}{TÓM TẮT}{iv}{section*.6}%
 \contentsline {chapter}{DANH MỤC TỪ VIẾT TẮT}{v}{section*.8}%
-\contentsline {chapter}{DANH MỤC CÁC BẢNG}{vi}{section*.10}%
-\contentsline {chapter}{DANH MỤC CÁC HÌNH VẼ, ĐỒ THỊ}{vii}{section*.12}%
-\contentsline {chapter}{\textbf {MỤC LỤC}}{viii}{section*.14}%
+\contentsline {chapter}{DANH MỤC CÁC BẢNG}{vii}{section*.10}%
+\contentsline {chapter}{DANH MỤC CÁC HÌNH VẼ, ĐỒ THỊ}{viii}{section*.12}%
+\contentsline {chapter}{\textbf {MỤC LỤC}}{ix}{section*.14}%
 \contentsline {chapter}{\numberline {1}Hệ thống hóa lý thuyết}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Hệ thống tri thức khoa học (Knowledge System)}{1}{section.1.1}%
 \contentsline {subsection}{\numberline {1.1.1}Chu trình DIKW -- từ dữ liệu đến lý thuyết}{1}{subsection.1.1.1}%

@@ -447,7 +447,6 @@ INPUT .\trangbia.pdf
 INPUT .\trangbia.pdf
 INPUT .\trangbia.pdf
 INPUT .\trangbia.pdf
-OUTPUT main.xdv
 INPUT .\nhanxet.tex
 INPUT .\nhanxet.tex
 OUTPUT nhanxet.aux
@@ -675,7 +674,6 @@ INPUT .\figures\appendix_ndcg_retention.png
 INPUT .\figures\kq_ndcg.png
 INPUT .\figures\kq_ndcg.png
 INPUT .\figures\kq_ndcg.png
-OUTPUT main.vt
 INPUT main.aux
 INPUT .\nhanxet.aux
 INPUT .\nhanxet.aux

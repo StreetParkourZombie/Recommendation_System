@@ -38,7 +38,7 @@ Một tiêu đề khác từng được cân nhắc là ``So sánh hiệu quả 
 \subsection{Mục tiêu nghiên cứu}
 \label{subsec:muc_tieu}
 
-Mục tiêu tổng quát của đề tài là kiểm toán tác động của cách chia tập đến tín hiệu đo và thiên lệch phổ biến trong hệ thống gợi ý phim, từ đó đề xuất cách đọc kết quả không gây hiểu sai. Mục tiêu này được chia thành bốn mục tiêu cụ thể, giữ tỷ trọng 20 phần trăm cho dữ liệu, 40 phần trăm cho chỉ số và giao thức, 20 phần trăm cho đối chuẩn SOTA và 20 phần trăm cho phân tích độ nhạy (Bảng~\ref{tab:muc_tieu}).
+Mục tiêu tổng quát của đề tài là kiểm toán tác động của cách chia tập đến tín hiệu đo và thiên lệch phổ biến trong hệ thống gợi ý phim, từ đó đề xuất cách đọc kết quả không gây hiểu sai. Mục tiêu này được chia thành bốn mục tiêu cụ thể, giữ tỷ trọng 20 phần trăm cho dữ liệu, 40 phần trăm cho chỉ số và giao thức, 20 phần trăm cho đối chuẩn \tvt{SOTA}{State of the Art -- phương pháp đối chuẩn tốt nhất hiện có} và 20 phần trăm cho phân tích độ nhạy (Bảng~\ref{tab:muc_tieu}).
 
 \begin{table}[htpb]
 \centering
@@ -66,9 +66,9 @@ SO4 & Đo độ nhạy của kết quả khi đổi ngưỡng liên quan, cỡ m
 
 \FloatBarrier
 
-SO2 là phần trọng tâm vì nó tạo ra cách đọc kết quả, không phải thêm một mô hình. SO3 dùng các baseline để kiểm tra cách đọc đó có giữ được thứ hạng hay không. SO4 trả lời câu hỏi kết quả có bền khi đổi điều kiện đo hay không. Bốn mục tiêu vì thế nối nhau từ dữ liệu đến kết luận.
+\tvt{SO2}{Specific Objective 2 -- mục tiêu cụ thể thứ hai} là phần trọng tâm vì nó tạo ra cách đọc kết quả, không phải thêm một mô hình. \tvt{SO3}{Specific Objective 3 -- mục tiêu cụ thể thứ ba} dùng các baseline để kiểm tra cách đọc đó có giữ được thứ hạng hay không. \tvt{SO4}{Specific Objective 4 -- mục tiêu cụ thể thứ tư} trả lời câu hỏi kết quả có bền khi đổi điều kiện đo hay không. Bốn mục tiêu vì thế nối nhau từ dữ liệu đến kết luận.
 
-Tỷ trọng của bốn mục tiêu phản ánh đóng góp của đề tài. SO1 chỉ chuẩn bị dữ liệu nên chiếm 20 phần trăm. SO2 tạo ra chỉ số và giao thức nên chiếm 40 phần trăm. SO3 và SO4 cùng kiểm chứng tạo tác đó, mỗi phần 20 phần trăm. Cách phân bổ này tránh tình trạng dồn thời gian vào huấn luyện mô hình rồi không còn thời gian trả lời câu hỏi về độ tin cậy của phép đo.
+Tỷ trọng của bốn mục tiêu phản ánh đóng góp của đề tài. \tvt{SO1}{Specific Objective 1 -- mục tiêu cụ thể thứ nhất} chỉ chuẩn bị dữ liệu nên chiếm 20 phần trăm. SO2 tạo ra chỉ số và giao thức nên chiếm 40 phần trăm. SO3 và SO4 cùng kiểm chứng tạo tác đó, mỗi phần 20 phần trăm. Cách phân bổ này tránh tình trạng dồn thời gian vào huấn luyện mô hình rồi không còn thời gian trả lời câu hỏi về độ tin cậy của phép đo.
 
 \section{Câu hỏi nghiên cứu và kiểm tra FINER}
 \label{sec:rq_finer}
@@ -104,11 +104,11 @@ RQ4 & Thao tác đọc kết quả ba bước có chặn được so sánh khôn
 
 \FloatBarrier
 
-MRQ bao quát bốn câu phụ. RQ1 giữ vai trò kiểm tra thứ hạng, RQ2 kiểm tra định nghĩa chỉ số, RQ3 kiểm tra thiên lệch, RQ4 kiểm tra cách đọc kết quả. Bốn câu này khớp trực tiếp với SO2, SO3 và SO4. RQ4 khác ba câu còn lại ở chỗ nó trả lời bằng một quy tắc, không phải bằng một con số đơn lẻ.
+\tvt{MRQ}{Main Research Question -- câu hỏi nghiên cứu chính} bao quát bốn câu phụ. \tvt{RQ1}{Research Question 1 -- câu hỏi nghiên cứu phụ thứ nhất} giữ vai trò kiểm tra thứ hạng, \tvt{RQ2}{Research Question 2 -- câu hỏi nghiên cứu phụ thứ hai} kiểm tra định nghĩa chỉ số, \tvt{RQ3}{Research Question 3 -- câu hỏi nghiên cứu phụ thứ ba} kiểm tra thiên lệch, \tvt{RQ4}{Research Question 4 -- câu hỏi nghiên cứu phụ thứ tư} kiểm tra cách đọc kết quả. Bốn câu này khớp trực tiếp với \tvt{SO2}{Specific Objective 2 -- mục tiêu cụ thể thứ hai}, \tvt{SO3}{Specific Objective 3 -- mục tiêu cụ thể thứ ba} và \tvt{SO4}{Specific Objective 4 -- mục tiêu cụ thể thứ tư}. RQ4 khác ba câu còn lại ở chỗ nó trả lời bằng một quy tắc, không phải bằng một con số đơn lẻ.
 
 Các câu hỏi được xếp theo điều kiện trả lời, không theo độ khó. RQ2 đứng trước vì phải thống nhất định nghĩa rò rỉ rồi mới đọc điểm. RQ1 và RQ3 đứng sau vì cùng dùng ba cách chia đã được kiểm bảng kiểm. RQ4 đứng cuối vì nó dùng kết quả của ba câu trước để quyết định câu kết luận nào bị chặn. Trật tự này tránh trường hợp lấy một điểm cao làm bằng chứng cho định nghĩa rò rỉ.
 
-Mỗi câu hỏi đi kèm một giả thuyết được chốt trước khi đọc kết quả. H1 cho rằng cách chia làm đổi thứ hạng của ít nhất một cặp mô hình. H2 cho rằng định nghĩa rò rỉ tương đối cho kết quả khác định nghĩa toàn cục trong ít nhất một cách chia. H3 cho rằng bộ chỉ số thiên lệch đổi theo cách chia ngay cả khi điểm xếp hạng giữ nguyên. H4 cho rằng thao tác ba bước chặn được các cặp so sánh có mẫu lệch quá ngưỡng. Bốn giả thuyết này chỉ được giữ hay bác bằng số đo; không đổi giả thuyết sau khi đã thấy kết quả tập đánh giá.
+Mỗi câu hỏi đi kèm một giả thuyết được chốt trước khi đọc kết quả. \tvt{H1}{Hypothesis 1 -- giả thuyết thứ nhất} cho rằng cách chia làm đổi thứ hạng của ít nhất một cặp mô hình. \tvt{H2}{Hypothesis 2 -- giả thuyết thứ hai} cho rằng định nghĩa rò rỉ tương đối cho kết quả khác định nghĩa toàn cục trong ít nhất một cách chia. \tvt{H3}{Hypothesis 3 -- giả thuyết thứ ba} cho rằng bộ chỉ số thiên lệch đổi theo cách chia ngay cả khi điểm xếp hạng giữ nguyên. \tvt{H4}{Hypothesis 4 -- giả thuyết thứ tư} cho rằng thao tác ba bước chặn được các cặp so sánh có mẫu lệch quá ngưỡng. Bốn giả thuyết này chỉ được giữ hay bác bằng số đo; không đổi giả thuyết sau khi đã thấy kết quả tập đánh giá.
 
 Các câu hỏi được xếp theo điều kiện trả lời, không theo độ khó. RQ2 đứng trước vì phải thống nhất định nghĩa rò rỉ rồi mới đọc điểm. RQ1 và RQ3 đứng sau vì cùng dùng ba cách chia đã được kiểm bảng kiểm. RQ4 đứng cuối vì nó dùng kết quả của ba câu trước để quyết định câu kết luận nào bị chặn. Trật tự này tránh trường hợp lấy một điểm cao làm bằng chứng cho định nghĩa rò rỉ.
 
@@ -155,7 +155,7 @@ Năm tiêu chí không đứng riêng lẻ. Tiêu chí khả thi tạo ra bảng
 
 Đề tài là nghiên cứu thực nghiệm định lượng theo khung \tvt{DSRM}{Design Science Research Methodology -- phương pháp nghiên cứu thiết kế}. Đề tài tạo ra một cách đo rò rỉ và một thao tác đọc kết quả, rồi đem cách đó thử trên ba cách chia của cùng một bộ dữ liệu. Khảo sát không trả lời được câu hỏi đảo thứ hạng; nghiên cứu trường hợp đơn lẻ không đủ để so sánh ba điều kiện. Khung thiết kế vì thế phù hợp hơn khung chỉ quan sát: nó bắt người viết nêu rõ tạo tác, cách thử tạo tác và điều kiện chấp nhận tạo tác.
 
-Thiết kế tổng thể gồm năm chặng, đi từ dữ liệu đến quyết định đọc kết quả (Hình~\ref{fig:thiet_ke_nc}). Chặng dữ liệu chịu trách nhiệm nạp và lọc lượt chấm. Chặng chia tập tạo ra ba điều kiện so sánh. Chặng chỉ số tính bảng kiểm rò rỉ trước khi có điểm. Chặng mô hình chạy năm mô hình: bốn baseline và SASRec + CE. Bốn baseline dùng Spark CPU; SASRec + CE dùng GPU và có tập đánh giá khác. Chặng cuối quyết định câu nào được phép viết: mô hình tốt hơn, hay chỉ là điểm cao hơn trên một mẫu khác. Thứ tự này không đổi để tránh dùng điểm số làm tiền đề cho bảng kiểm.
+Thiết kế tổng thể gồm năm chặng, đi từ dữ liệu đến quyết định đọc kết quả (Hình~\ref{fig:thiet_ke_nc}). Chặng dữ liệu chịu trách nhiệm nạp và lọc lượt chấm. Chặng chia tập tạo ra ba điều kiện so sánh. Chặng chỉ số tính bảng kiểm rò rỉ trước khi có điểm. Chặng mô hình chạy năm mô hình: bốn baseline và SASRec + CE. Bốn baseline dùng Spark \tvt{CPU}{Central Processing Unit -- bộ xử lý trung tâm}; SASRec + CE dùng \tvt{GPU}{Graphics Processing Unit -- bộ xử lý đồ họa} và có tập đánh giá khác. Chặng cuối quyết định câu nào được phép viết: mô hình tốt hơn, hay chỉ là điểm cao hơn trên một mẫu khác. Thứ tự này không đổi để tránh dùng điểm số làm tiền đề cho bảng kiểm.
 
 \begin{figure}[htpb]
 \centering
@@ -188,7 +188,7 @@ Biến kiểm soát gồm seed 42, ngưỡng giữ lượt chấm từ 4,0 đi�
 
 Đề tài đánh giá năm mô hình theo ba nhóm: baseline, mô hình lọc cộng tác kinh điển và SASRec + CE làm mô hình tham chiếu SOTA. Hai baseline (MostPopular, Random) không học tham số từ lịch sử, nên nếu chúng đạt điểm cao thì nguyên nhân nằm ở dữ liệu vào hoặc cách chia, không nằm ở năng lực mô hình. ALS và ItemKNN là hai mô hình lọc cộng tác kinh điển, chạy trên cùng tập đánh giá với hai baseline và được dùng để xét thứ hạng chính. SASRec + CE là mô hình tuần tự làm tham chiếu SOTA; mô hình này chạy trên GPU và chỉ làm điểm đối chiếu vì tập đánh giá của nó khác với bốn mô hình kia.
 
-Phép kiểm chứng gồm ba lớp. Lớp thứ nhất là kiểm định bắt cặp Wilcoxon và khoảng tin cậy, trả lời câu một mô hình có khác mô hình kia trên cùng người dùng hay không. Lớp thứ hai là kiểm định Friedman cho nhiều mô hình cùng lúc trong từng cách chia. Lớp thứ ba là kiểm định hậu kiểm Nemenyi so từng cặp, với khác biệt tới hạn CD đã tính bằng 0,0663 hạng trung bình. Kết quả ở ba lớp này chỉ được đọc sau khi bảng kiểm rò rỉ và số người dùng đã có; nếu thiếu hai thông tin đó thì p-value nhỏ cũng không cứu được một phép so sánh lệch mẫu.
+Phép kiểm chứng gồm ba lớp. Lớp thứ nhất là kiểm định bắt cặp Wilcoxon và khoảng tin cậy, trả lời câu một mô hình có khác mô hình kia trên cùng người dùng hay không. Lớp thứ hai là kiểm định Friedman cho nhiều mô hình cùng lúc trong từng cách chia. Lớp thứ ba là kiểm định hậu kiểm Nemenyi so từng cặp, với \tvt{CD}{Critical Difference -- khác biệt tới hạn trong kiểm định hậu kiểm} đã tính bằng 0,0663 hạng trung bình. Kết quả ở ba lớp này chỉ được đọc sau khi bảng kiểm rò rỉ và số người dùng đã có; nếu thiếu hai thông tin đó thì p-value nhỏ cũng không cứu được một phép so sánh lệch mẫu.
 
 Ba cách chia được giữ cố định trước khi đọc điểm. Cách thứ nhất lấy ngẫu nhiên 80 phần trăm lịch sử làm tập huấn luyện, 20 phần trăm còn lại làm tập đánh giá. Cách này dễ tạo ra rò rỉ vì một tương tác cũ của người này có thể đứng cạnh tương tác mới của người khác trong cùng tập huấn luyện. Cách thứ hai lấy mốc thời gian toàn cục, đưa các tương tác trước mốc vào tập huấn luyện và các tương tác sau mốc vào tập đánh giá. Cách này sạch về thời gian nhưng làm tập đánh giá co lại. Cách thứ ba để lại tương tác mới nhất của mỗi người làm tập đánh giá. Cách này đúng với câu hỏi dự đoán tương tác tiếp theo của từng người, dù phép đo rò rỉ toàn cục vẫn gán gần như toàn bộ tập đánh giá là rò rỉ.
 

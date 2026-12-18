@@ -2,7 +2,7 @@
 
 Dùng lại project `Recomendation_System` đang có (MovieLens ml-25m + Spark + audit/baseline). Báo cáo môn Big Data **không viết lại từ đầu**: chỉ đổi trọng tâm từ "đo lường/đánh giá" (PPNCKH) sang "kiến trúc dữ liệu lớn + triển khai Spark/R".
 
-Khung chương lấy từ `docs/Project/Main/report/Big_Data/figures/Report_Guide.png` (ảnh bảng trắng, viết tay), TLTK theo **IEEE**.
+Khung chương lấy từ `docs/Project/Main/Big_Data/report/Big_Data/figures/Report_Guide.png` (tham chiếu cũ; file không còn trong repo) (ảnh bảng trắng, viết tay), TLTK theo **IEEE**.
 
 ## Khung báo cáo và nội dung nên điền
 
@@ -40,7 +40,7 @@ Khung chương lấy từ `docs/Project/Main/report/Big_Data/figures/Report_Guid
 - [x] Spark — PySpark MLlib ALS có sẵn tại `src/audit/als_rec.py`
 - [x] R — `analysis.R` có sẵn: Wilcoxon cặp + Spearman + ggplot2, theo P3
 - [~] Hadoop/HDFS — giả lập bằng `/content/hdfs/...` trên Colab; winutils tại `D:\recsys_data\tools\hadoop\bin` chỉ dùng khi chạy local Windows
-- [x] Pipeline/serving — `colab_simulated_pipeline.ipynb` (14 cell): HDFS giả lập → Spark ALS/MostPopular → `metrics.json`; không cần Flask thật
+- [x] Pipeline/serving — `colab_simulated_pipeline.ipynb` (22 cell, có mount Drive + A7 cells): HDFS giả lập → Spark ALS/MostPopular → `metrics.json`; không cần Flask thật
 
 ## Đã chốt với anh (2026-12-07)
 
@@ -56,3 +56,4 @@ Khung chương lấy từ `docs/Project/Main/report/Big_Data/figures/Report_Guid
 - IEEE Xplore chặn tải tự động (418); dùng author copy arXiv cho P8, ghi rõ provenance.
 - Artifact mới: `colab_simulated_pipeline.ipynb` + `analysis.R` trong thư mục này. Notebook đã smoke-test bằng PySpark 4.2 local trên 100.001 dòng ml-25m: 2.562 dòng metrics (3 split × 2 model). Sau lần chạy phải fix 2 lỗi thật: ALS đổi `userIdCol`→`userCol` ở Spark 4.x, và join `pop` trùng cột `rel` → AMBIGUOUS_REFERENCE. Notebook đã auto-detect version và dùng `rel.select("userId")`.
 - R chưa chạy thật máy này (không có R); Colab có cell `apt-get install r-base r-cran-ggplot2` + `Rscript analysis.R`.
+- Artifact triển khai mới: `docs/Project/Main/Big_Data/report/Big_Data/TLTK_Big_Data.tex` (A1), `Provenance_and_Checks.md` (A5/A6). Notebook đã bổ sung A7 (validation/quarantine, checkpoint/journal, replica logic, fault injection, request-path, run manifest) + mount Drive; **chưa chạy Colab**.

@@ -1,0 +1,4 @@
+model,users_with_recs,coverage_pct
+ALS,3,100.0
+MostPopular,3,100.0
+TF-IDF,3,100.0

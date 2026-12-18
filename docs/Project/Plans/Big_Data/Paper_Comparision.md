@@ -8,7 +8,7 @@
 - **2 bài dự phòng**: P12, P13 — giữ trong `docs/References/Papers/BigData_Architecture/`, không đưa TLTK.
 - **Nhánh PPNCKH** (S1–S12 trong `../Research/03_Tai_lieu_tham_khao.md`, `04_Ma_tran_tong_quan_5_cot.md`): chỉ tham khảo phương pháp đo lường/chia tập/thiên lệch, **không trích lại** trong TLTK Big Data.
 
-**Nguyên tắc số:** mọi số dưới đây lấy từ PDF bản đã lưu (giải bằng `pypdf`), có DOI + sha256 trong `_manifest_bigdata_architecture.json`; số của project lấy từ `docs/Project/Main/Metrics.md` (đường **C/D/E-fix**, không trích đường A lịch sử). Không ghi "open-source" cho bài code không public.
+**Nguyên tắc số:** mọi số dưới đây lấy từ PDF bản đã lưu (giải bằng `pypdf`), có DOI + sha256 trong `_manifest_bigdata_architecture.json`; số của project lấy từ `docs/Project/Main/Research_Methods/Metrics.md` (đường **C/D/E-fix**, không trích đường A lịch sử). Không ghi "open-source" cho bài code không public.
 
 ---
 
@@ -47,8 +47,8 @@
 | Hạng mục | Bài mẫu | Project hiện có | Khoảng trống | Việc cần làm | Ưu tiên |
 |---|---|---|---|---|---|
 | Sơ đồ kiến trúc | P10 Fig.1, P8 Fig.5–8 | Notebook Colab 14 cell: `/content/hdfs/{raw,curated,gold}` → Spark → `metrics.json` | Chưa có sơ đồ riêng, dễ bị hiểu là copy ảnh bài | Vẽ lại SVG của riêng đề tài: ingest → HDFS (giả lập) → Spark SQL/ALS → metrics → serving; ghi chú thay thế Pig/Hive/Mahout bằng Spark SQL | **Cao** |
-| Rò rỉ & chia tập | P10 1 split; P11 không đo; P3 80/20 | 3 split; `temporal_violation_user` random **98,9158%**; LOO 0% nhưng tie-break theo `movieId` | LOO tie-break là tất định, **không phải thứ tự thời gian thật** (1.799.454 nhóm ties) | Viết câu giới hạn vào C3/C4; giữ seed 42, không đổi protocol | **Cao** |
-| Cold-start / domain shift | P10 ALS yếu ở Books; P11 RAM pressure 10M | `unseen_item_pct` temporal **8,7595%**; cold-start user **4.235.246** dòng; eval co lại 96,1% | Chưa có fallback content-based/TF-IDF như P10 | Thêm cell Colab: TF-IDF trên `genres`/`tags` của ml-25m làm fallback cho item chưa có factor → đây là cải tiến sát P10 nhất | Trung bình |
+| Rò rỉ & chia tập | P10 1 split; P11 không đo; P3 80/20 | 3 split; `temporal_violation_user` random **98,9158%**; LOO 0%; tie-break `movieId` đã có trong notebook Big Data và PPNCKH `src/audit/splits.py` | LOO canonical là tất định, **không phải thứ tự thời gian thật** (1.799.454 nhóm ties); cả notebook Big Data và PPNCKH dùng `timestamp.desc(), movieId.asc()` | Viết câu giới hạn vào C3/C4; giữ seed 42, không đổi protocol | **Cao** |
+| Cold-start / domain shift | P10 ALS yếu ở Books; P11 RAM pressure 10M | `unseen_item_pct` temporal **8,7595%**; cold-start user **4.235.246** dòng; eval user `158.626 / 6.214 / 95.977` | Chưa có fallback content-based/TF-IDF như P10 | Thêm cell Colab: TF-IDF trên `genres`/`tags` của ml-25m làm fallback cho item chưa có factor → đây là cải tiến sát P10 nhất | Trung bình |
 | Thiên lệch & đuôi dài | P8 diversity; P10 diversity/novelty; P11 P/R/F1 | `bias_ratio` Pop 101–165×, ALS 11–12×; Gini 0,97–0,9998; **`longtail_coverage = 0` ở cả 3 split** | Giảm skew ≠ xử lý thiên lệch; chưa có re-rank | Thêm diversity re-rank nhẹ (MMR/ε-greedy) trên cùng split, đo lại coverage; báo là cải tiến, không ghi đè số canonical | Trung bình |
 | Thống kê | P3 Spark+R | Python Wilcoxon/Friedman/Nemenyi đã chạy; `analysis.R` đã tạo nhưng **chưa chạy thật** | Chưa có output R thật trong phụ lục | Chạy notebook trên Colab (`apt install r-base r-cran-ggplot2` → `Rscript analysis.R`), dán `wilcoxon_summary.csv` + PNG vào phụ lục | **Cao** |
 | Reproducibility | P10 5 lần chạy, sd<0,005; P11 cụm 3 máy | seed 42, sha256 dataset/manifest, run id đầy đủ | 1 seed; CPU/GPU trộn trong bảng chi phí; không có cụm thật | Giữ nguyên 1 seed + ghi rõ giới hạn; **không** so sánh wall-clock GPU với CPU; không viết "3-node" | **Cao** |
@@ -101,7 +101,7 @@ Chi tiết 10 bài trích chính thức của PPNCKH: `../Research/03_Tai_lieu_t
 - PDF: `docs/References/Papers/BigData_Architecture/P3_…pdf`, `P8_…pdf`, `P9_…pdf` (dự phòng), `P10_…pdf`, `P11_…pdf`, `P12_…pdf`, `P13_…pdf`, `P14_…pdf` (TLTK). Magic `%PDF-`, bytes + sha256 + provenance trong `_manifest_bigdata_architecture.json`.
 - Trích PDF bằng `pypdf` 2026-12-08; mục đích là lấy đúng tên model/số liệu trong abstract và §4/§5, không suy diễn từ snippet web.
 - Repo: GitHub API — `monkey0head/time-to-split` 26★ MIT active (2026-12-13); RePlay 416★ Apache-2.0 (2026-12-13; hôm 07/12 là 417★); Kamae 23★ Apache-2.0 (2026-12-13). P10 "on request"; P11/P12/P3 không có repo xác nhận.
-- Số project: `docs/Project/Main/Metrics.md` §1.1–1.4, §4.3, §4.12; run canonical `20261126_134605_09_compare_and_reversal_6b0b99be`.
+- Số project: `docs/Project/Main/Research_Methods/Metrics.md` §1.1–1.4, §4.3, §4.12; run canonical `20261126_134605_09_compare_and_reversal_6b0b99be`.
 Bảng uy tín ấn phẩm CORE/ICORE + SCImago của 7 bài: `docs/References/Papers/BigData_Architecture/Exploration/06_Venue_Reputation_CORE_SCImago.md` (RecSys là A theo ICORE2026/CORE2023/CORE2021; SCImago chỉ áp dụng cho tạp chí).
 Bản phân tích chi tiết (đánh giá bài phù hợp, bóc tầng kiến trúc, gap, backlog, kiểm chứng nguồn): `docs/References/Papers/BigData_Architecture/Exploration/` (bắt đầu từ `00_README.md`).
 - Uy tín hội nghị: RecSys được CORE/ICORE xếp theo **chuỗi** (`/conf/recsys`), không theo kỳ năm; không có đợt CORE2024/2025. P14 (RecSys '25) dùng rank hiện hành **ICORE2026: A** — xem Exploration `06` §0.

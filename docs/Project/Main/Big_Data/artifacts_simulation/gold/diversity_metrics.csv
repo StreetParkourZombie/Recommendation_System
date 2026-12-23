@@ -1,4 +1,0 @@
-model,ndcg_mean,longtail_coverage_pct,gini_coefficient
-ALS,0.42,2.5,0.98
-ALS+MMR,0.4,17.5,0.72
-MostPopular,0.19,0.5,0.995

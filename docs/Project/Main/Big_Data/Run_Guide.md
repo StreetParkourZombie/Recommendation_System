@@ -1,0 +1,246 @@
+# Big Data RecSys — GCP Pilot Run Guide
+
+> **Mục đích:** dựng Dataproc từ đầu, chạy Spark + HDFS RF=3 + R, export artifact lên repo và Cloudflare R2, rồi xoá cluster.  
+> **Trạng thái:** hướng dẫn dùng cho run `bigdata_gcp_002`. Run `bigdata_gcp_001` đã chốt; không ghi đè.
+
+---
+
+## 1. Yêu cầu trước khi chạy
+
+| Thành phần | Kiểm tra |
+|---|---|
+| gcloud CLI | `gcloud version` — bản dùng ở đây: 596.0.1 |
+| Account | `alphazeroxteam@gmail.com` hoặc account có quyền Dataproc project |
+| Project | `master-degree-518211` |
+| API | `dataproc.googleapis.com`, `billingbudgets.googleapis.com`, `compute.googleapis.com` đã enabled |
+| Budget alert | `bigdata-recsys-pilot-600kVND` — alerts-only, không cap spend |
+| Python local | Python 3.x chạy `run_gcp_pilot.py` |
+| rclone | `C:/Users/PC/AppData/Local/hermes/cache/scratch/rclone_tool/rclone-v1.76.1-windows-amd64/rclone.exe` |
+| R2 config | `C:/Users/PC/AppData/Local/hermes/cache/scratch/rclone_tool/rclone.conf` — ngoài repo |
+| Dữ liệu | đã có trong `gs://dataproc-staging-asia-southeast1-98261893917-okccwev2/pilot/ratings.csv` |
+
+> ⚠️ Không gõ R2 key vào chat/notebook/code. `secrets/` đã nằm trong `.gitignore`.
+
+---
+
+## 2. Chạy nhanh (khuyên dùng)
+
+Từ bất kỳ terminal nào:
+
+```bash
+python "D:/Master Exers/Big Data/Recomendation_System/docs/Project/Plans/Big_Data/run_gcp_pilot.py" \
+  --run-id bigdata_gcp_002 \
+  --cluster bigdata-gcp-002
+```
+
+Script làm tuần tự:
+
+1. Kiểm tra auth/project; nếu cluster cùng tên còn tồn tại thì xoá trước.
+2. Tạo cluster mới ở regional `asia-southeast1` — **không truyền `--zone`** để tránh `ZONE_RESOURCE_POOL_EXHAUSTED`.
+3. Bật `JUPYTER` + Component Gateway; TTL 12h; `--delete-max-idle=0`.
+4. Lưu URL browser vào `runs/bigdata_gcp_002/browser_endpoints.json`.
+5. Upload code mới lên staging bucket.
+6. Stage `ratings.csv`, cài R nếu thiếu, đưa raw vào HDFS `/data/raw/ratings.csv`.
+7. Submit job async với `--run-id=bigdata_gcp_002`.
+8. Chờ job `DONE`.
+9. Copy artifact: GCS → local scratch → R2 → repo.
+10. Xoá cluster.
+
+Nếu muốn **giữ cluster lại để tự xem browser**, thêm:
+
+```bash
+  --skip-cleanup
+```
+
+Khi đó nhớ xoá tay:
+
+```bash
+gcloud dataproc clusters delete bigdata-gcp-002 \
+  --project=master-degree-518211 --region=asia-southeast1 --quiet
+```
+
+---
+
+## 3. Xem kết quả trên trình duyệt
+
+### 3.1 Cách dễ nhất — Cloud Console
+
+1. Mở https://console.cloud.google.com/dataproc/clusters?project=master-degree-518211
+2. Chọn cluster `bigdata-gcp-002`.
+3. Vào tab **Web interfaces**.
+4. Bấm một trong các link:
+   - **Jupyter / JupyterLab** — mở notebook, terminal, file trên master.
+   - **Spark History Server** — xem DAG, stage, executor, shuffle sau/khi job chạy.
+   - **YARN ResourceManager** — xem application đang chạy.
+   - **HDFS NameNode** — xem filesystem/DataNode.
+
+Cloud Console sẽ proxy qua Component Gateway; đăng nhập bằng cùng Google account đã dùng với gcloud. Không cần tự tunnel SSH.
+
+### 3.2 Cách lấy URL bằng CLI
+
+Trong lúc cluster còn sống:
+
+```bash
+gcloud dataproc clusters describe bigdata-gcp-002 \
+  --project=master-degree-518211 \
+  --region=asia-southeast1 \
+  --format=json
+```
+
+Tìm field:
+
+```text
+config.endpointConfig.httpPorts
+```
+
+Hoặc đọc file mà driver đã lưu:
+
+```bash
+cat "D:/Master Exers/Big Data/Recomendation_System/docs/Project/Main/Big_Data/runs/bigdata_gcp_002/browser_endpoints.json"
+```
+
+> ⚠️ Sau khi cluster bị xoá, các URL này **không còn active**. Đây là lý do driver lưu file endpoint trước cleanup.
+
+### 3.3 Notebook có phải là thứ đang chạy không?
+
+Không. Job thật được submit bằng:
+
+```bash
+gcloud dataproc jobs submit pyspark gs://.../bigdata_gcp_pipeline.py \
+  --cluster=bigdata-gcp-002 --region=asia-southeast1 --async \
+  -- --run-id=bigdata_gcp_002
+```
+
+Notebook `bigdata_gcp_pipeline.ipynb` là bản source, dùng để đọc/run tay trong Jupyter nếu cần. Spark History/YARN mới là chỗ quan sát job headless.
+
+### 3.4 Theo dõi log job từ local
+
+```bash
+gcloud dataproc jobs wait JOB_ID \
+  --project=master-degree-518211 --region=asia-southeast1
+```
+
+`JOB_ID` nằm ở:
+
+```text
+docs/Project/Main/Big_Data/runs/bigdata_gcp_002/job_id.txt
+```
+
+Driver cũng lưu toàn bộ output tại `driver_output.txt` trong cùng thư mục.
+
+---
+
+## 4. Chạy thủ công từng bước (để hiểu luồng)
+
+### Bước 0 — Auth và API
+
+```bash
+gcloud auth login
+gcloud config set project master-degree-518211
+gcloud services enable dataproc.googleapis.com billingbudgets.googleapis.com compute.googleapis.com
+```
+
+### Bước 1 — Tạo cụm
+
+```bash
+bash "D:/Master Exers/Big Data/Recomendation_System/docs/Project/Plans/Big_Data/cluster_create.sh"
+```
+
+> Script này review-only. Nếu dùng bản driver ở mục 2 thì không cần chạy tay.
+
+Cấu hình chốt:
+
+| Thành phần | Giá trị |
+|---|---|
+| Master | `e2-standard-4`, 50 GB `pd-balanced` |
+| Worker | 3 × `e2-highmem-2`, 30 GB `pd-balanced` |
+| Image | `2.2.90-debian12` |
+| HDFS | `dfs.replication=3` |
+| Extra | `JUPYTER`, Component Gateway |
+| Guardrail | TTL 12h, idle delete `0` |
+
+### Bước 2 — Stage dữ liệu + R
+
+> Zone lấy từ `config.gceClusterConfig.zoneUri` trong lệnh `clusters describe` bên trên; driver tự động dùng zone này.
+
+```bash
+gcloud compute ssh bigdata-gcp-002-m \
+  --project=master-degree-518211 --zone=<zone từ describe> --tunnel-through-iap \
+  --command='gcloud storage cp gs://dataproc-staging-asia-southeast1-98261893917-okccwev2/pilot/ratings.csv /tmp/ratings.csv && hdfs dfs -mkdir -p /data/raw && hdfs dfs -put -f /tmp/ratings.csv /data/raw/ratings.csv && Rscript --version'
+```
+
+Nếu VM chưa có R:
+
+```bash
+gcloud compute ssh bigdata-gcp-002-m \
+  --project=master-degree-518211 --zone=<zone từ describe> --tunnel-through-iap \
+  --command='gcloud storage cp gs://dataproc-staging-asia-southeast1-98261893917-okccwev2/pilot/r-base-core.deb /tmp/r-base-core.deb && sudo dpkg -i /tmp/r-base-core.deb'
+```
+
+### Bước 3 — Submit và đợi
+
+```bash
+gcloud dataproc jobs submit pyspark \
+  gs://dataproc-staging-asia-southeast1-98261893917-okccwev2/pilot/bigdata_gcp_pipeline.py \
+  --project=master-degree-518211 --region=asia-southeast1 \
+  --cluster=bigdata-gcp-002 --async \
+  -- --run-id=bigdata_gcp_002
+```
+
+### Bước 4 — Export artifact
+
+```bash
+rclone --config "C:/Users/PC/AppData/Local/hermes/cache/scratch/rclone_tool/rclone.conf" \
+  copy "C:/Users/PC/AppData/Local/hermes/cache/scratch/gcp_runs/bigdata_gcp_002/" \
+  r2:runs/bigdata_gcp_002/ \
+  --s3-chunk-size=100M --s3-upload-cutoff=100M
+```
+
+### Bước 5 — Xoá cluster
+
+```bash
+gcloud dataproc clusters delete bigdata-gcp-002 \
+  --project=master-degree-518211 --region=asia-southeast1 --quiet
+```
+
+---
+
+## 5. Output sau khi chạy
+
+| Nơi | Nội dung |
+|---|---|
+| `docs/Project/Main/Big_Data/runs/bigdata_gcp_002/` | artifact thật, kể cả `browser_endpoints.json`, `job_id.txt`, `run_summary.json` |
+| `r2:runs/bigdata_gcp_002/` | bản bền trên R2 |
+| `validation_summary.json` | số dòng raw, số dòng reject |
+| `hdfs_report.txt` | 3 DataNode, under-replicated blocks |
+| `metrics.csv` / `metrics.json` | user-level NDCG@10 cho ALS + MostPopular |
+| `R/wilcoxon_summary.csv`, `R/ndcg_by_split.png` | output R thật |
+| `journal.ndjson`, `checkpoint.json`, `replica_manifest.json`, `fault_injection_log.csv`, `request_log.csv`, `run_manifest.json` | trace A7 |
+
+## 5.1. Kết quả run `bigdata_gcp_002` đã chốt
+
+- Job `2dc100653c53481a9ff22d1b8c0f1105`: **DONE**.
+- 15 artifact job + 5 file điều khiển (`browser_endpoints.json`, `job_id.txt`, `driver_output.txt`, `r2_list.txt`, `run_summary.json`) ở repo và R2.
+- `validation_summary.json`: 25.000.095 dòng, 0 reject. `hdfs_report.txt`: 3 DataNode, 0 under-replicated.
+- Cluster `bigdata-gcp-002` đã xoá; URL trong `browser_endpoints.json` hết active.
+
+> ⚠️ ALS NDCG pilot vẫn gần 0 ở run 002 (`4e-06` / `0,000213` / `0`). Ghi là anomaly; không thay bảng canonical và không tự kết luận root cause.
+
+---
+
+## 6. Troubleshooting
+
+| Triệu chứng | Xử lý |
+|---|---|
+| `ZONE_RESOURCE_POOL_EXHAUSTED` | bỏ `--zone`, để regional placement chọn zone khác |
+| Cluster biến mất lúc stage | `--delete-max-idle=30m` đã xoá; dùng `0` trong lúc chạy |
+| `gcloud dataproc ssh: Invalid choice` | dùng `gcloud compute ssh ... --tunnel-through-iap` |
+| Bootstrap có vẻ chạy nhưng `/data/raw/ratings.csv` không tồn tại | gcloud.cmd trên Windows có thể nuốt nội dung multi-line `--command`; driver upload `bootstrap_master.sh` lên GCS rồi gọi `bash /tmp/bootstrap_master.sh` một dòng |
+| `/tmp/bootstrap_master.sh: set: -: invalid option` | file script bị ghi CRLF từ Windows; driver phải ghi LF (`newline="\n"`) |
+| apt/pip/curl timeout trên VM | VM không có outbound internet; stage deps qua GCS |
+| Cloudflare CLI chối file >300 MB | dùng rclone multipart qua S3 API |
+| GCS artifact bị nested `RUN/RUN/` | upload từng file thay vì `cp -r` cả thư mục |
+| Jupyter link không mở sau cleanup | cluster đã xoá; recreate hoặc dùng `--skip-cleanup` |
+| `run_manifest.json` thiếu | job chưa hoàn tất; không báo cáo artifact |
+| Job `DONE` nhưng artifact vẫn rơi vào prefix cũ | parser chỉ so khớp `--run-id` tách biệt; script đã sửa để nhận cả `--run-id=X` lẫn `--run-id X`. Luôn kiểm tra dòng `ARG RUN_ID` trong driver output |
+| Export fail `URLs matched no objects` với URL kết thúc `/` | `gcloud storage ls -r` trả cả dòng prefix (`.../:`). Dùng `gcloud storage rsync gs://...runs/<RUN>/ local/ --recursive` để giữ cấu trúc `fault_injection/`, `figures/`, `replica/` |

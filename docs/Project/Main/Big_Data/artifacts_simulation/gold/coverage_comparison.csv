@@ -1,3 +1,0 @@
-model,top_1pct_items,unique_items_recommended
-ALS,0.07500000000000001,5000
-ALS+MMR,0.0,8500

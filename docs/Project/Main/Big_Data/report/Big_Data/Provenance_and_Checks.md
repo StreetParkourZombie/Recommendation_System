@@ -1,6 +1,6 @@
 # Big Data — truy vết số & trạng thái triển khai (2026-12-14)
 
-Nguồn số chuẩn: `docs/Project/Main/Research_Methods/Metrics.md`, đường **C/D/E-fix**, run canonical `20261126_134605_09_compare_and_reversal_6b0b99be`. Không dùng đường A lịch sử. File `docs/Project/Main/Big_Data/Metrics.md` là nội dung Deep Learning/ConvNeXt, **không phải** nguồn số RecSys.
+Nguồn số chuẩn: `docs/Project/Main/Research_Methods/Metrics.md`, đường **C/D/E-fix**, run canonical `20261126_134605_09_compare_and_reversal_6b0b99be`. Không dùng đường A lịch sử. File `docs/Project/Main/Big_Data/Metrics.md` đã được chuẩn hoá sang nội dung Big Data/RecSys; nguồn số vẫn lấy từ Research_Methods ở trên.
 
 ## 1. Bảng nguồn số project
 
@@ -41,7 +41,7 @@ Thư mục `docs/Project/Main/Big_Data/artifacts_simulation/gold/` có sẵn cá
 
 ## 4b. Kết quả smoke run thật (2026-12-17)
 
-Run `bigdata_colab_sim_002` dùng **ml-latest-small (100.836 dòng)** để chứng minh kiến trúc chạy được; **không thay** số canonical 25M ở §1/§5. Artifact thật: `validation_summary.json` (100.836 dòng, 0 dòng loại), `metrics.csv` 2.058 dòng, `metrics.json` (mean NDCG@10 ALS: LOO `0,0`, random `0,0018`, temporal `0,0028` — số smoke, không trích vào bảng canonical), `fault_injection_log.csv` (primary corrupt → sha256 mismatch → đọc replica, status OK), `request_log.csv` (OK / OK+fallback / NOT_FOUND), `checkpoint.json`, `journal.ndjson` (8事件, gồm `finished` và `r_outputs_copied`), `run_manifest.json` (17 artifact). R output thật: `R/wilcoxon_summary.csv` (3 split; n_users 365/592/28) và `R/ndcg_by_split.png`. Bản sao local: `docs/Project/Main/Big_Data/runs/bigdata_colab_sim_002/`; bản chính trên Drive.
+Run `bigdata_colab_sim_002` dùng **ml-latest-small (100.836 dòng)** để chứng minh kiến trúc chạy được; **không thay** số canonical 25M ở §1/§5. Artifact thật: `validation_summary.json` (100.836 dòng, 0 dòng loại), `metrics.csv` 2.058 dòng, `metrics.json` (mean NDCG@10 ALS: LOO `0,0`, random `0,0018`, temporal `0,0028` — số smoke, không trích vào bảng canonical), `fault_injection_log.csv` (primary corrupt → sha256 mismatch → đọc replica, status OK), `request_log.csv` (OK / OK+fallback / NOT_FOUND), `checkpoint.json`, `journal.ndjson` (8 sự kiện, gồm `finished` và `r_outputs_copied`), `run_manifest.json` (17 artifact). R output thật: `R/wilcoxon_summary.csv` (3 split; n_users 365/592/28) và `R/ndcg_by_split.png`. Bản sao local: `docs/Project/Main/Big_Data/runs/bigdata_colab_sim_002/`; bản chính trên Drive.
 
 
 ## 5. Điều bắt buộc khi chạy Colab

@@ -1,76 +1,49 @@
-# 📑 DOCUMENT INDEX — ĐỀ TÀI 6: CONVNEXT-TINY + MULTI-SCALE FEATURE FUSION
+# 📑 DOCUMENT INDEX — BIG DATA PROJECT
 
-> **Trạng thái đã đối chiếu (2026-12-02, bổ sung G 2026-12-07):** run A/B/C/D/E/F dùng `data/processed_kaggle/images`, split 2.100/468/432; G dùng train `data/augmented_10k` và val/test MAD=1. Các mô tả `processed_kaggle` / 288-62-62 bên dưới là snapshot lịch sử, không mô tả các run này. Đối chiếu từng `runs/*/config.json` trước khi tái lập.
+> **Trạng thái đã đối chiếu (2026-12-21):** Index của docs/Project/Main/Big_Data sau khi chuẩn hoá theo style Deep Learning.
+>
+> **Quy ước nguồn số:** canonical 25M = `20261126_134605_09_compare_and_reversal_6b0b99be` (PPNCKH); smoke = `bigdata_colab_sim_002`; GCP pilot = `bigdata_gcp_001`. Không trộn ba nguồn này.
 
+**Cập nhật:** 2026-12-21 03:15 GMT+7
 
-**Cập nhật:** 2026-12-05
+---
 
-## docs/Project/Main/
+## docs/Project/Main/Big_Data/
 
 | File | Mô tả |
 |---|---|
-| [System_Context.md](System_Context.md) | Ngữ cảnh hệ thống, workflow, dataset specs, trạng thái A–F |
-| [Architecture.md](Architecture.md) | 4 lớp pipeline, shapes backbone, 6 models (A–F), training protocol, sửa lỗi nền dihedral |
-| [API.md](API.md) | CLI + module public, tham số, gotcha |
-| [Metrics.md](Metrics.md) | Giao thức đánh giá, anti-leakage audit, kết quả A–F nội bộ + Figshare MAD=1..6 |
-| [Dataset_Selection.md](Dataset_Selection.md) | Giải trình chọn dataset, sửa số liệu 2.244 → 412; Figshare là external validation |
-| [Environment.md](Environment.md) | Môi trường chạy thật (venv, GPU, versions, kernel `venv-dl`) |
-| [ConnectionInformation.md](ConnectionInformation.md) | Đường dẫn, cách chạy lại pipeline (`processed_kaggle`) |
-| [Optimization.md](Optimization.md) | Log tối ưu: dedupe 6-dihedral, split chống leak, block-vectorized MAD, fusion design |
-| [Planning.md](Planning.md) | Kế hoạch, timeline, chặn hiện tại (phải xóa split cũ + archive run leaky) |
-| [PlatformAPIs.md](PlatformAPIs.md) | timm/HF/torch API đã dùng + gotcha dihedral |
-| [Structure_Plan.md](Structure_Plan.md) | Cấu trúc thư mục + conventions |
+| [System_Context.md](System_Context.md) | Ngữ cảnh project Big Data, trục architecture-first, trạng thái canonical/smoke/GCP |
+| [Architecture.md](Architecture.md) | Kiến trúc Dataproc, 3 worker VM, HDFS RF=3, Spark/R, trace A7 |
+| [API.md](API.md) | API mô phỏng, CLI, endpoint quan sát, gotcha |
+| [Metrics.md](Metrics.md) | Giao thức đo, số canonical, smoke/GCP tách bạch |
+| [Dataset_Selection.md](Dataset_Selection.md) | Lý do chọn MovieLens ml-25m và phân biệt ba nguồn số |
+| [Environment.md](Environment.md) | Local/Colab/GCP/R2 environment, Spark/R versions, budget |
+| [ConnectionInformation.md](ConnectionInformation.md) | Đường dẫn, project/region/zone, lệnh recreate/đối chiếu |
+| [Optimization.md](Optimization.md) | Cấu hình cụm, tối ưu chi phí, giới hạn tốc độ |
+| [Planning.md](Planning.md) | Checklist triển khai, trạng thái xong/chưa xong |
+| [PlatformAPIs.md](PlatformAPIs.md) | Dataproc/Spark/HDFS/GCS/R2/gcloud API đã dùng |
+| [Structure_Plan.md](Structure_Plan.md) | Cấu trúc thư mục và conventions |
 | [Document_Indexing.md](Document_Indexing.md) | File này |
-| [Synthesis_Matrix.md](Synthesis_Matrix.md) | Ma trận prior art D+G: bài trùng cơ chế, khoảng trống được lấp, risk, reserve papers, nguồn có PDF local |
+| [Synthesis_Matrix.md](Synthesis_Matrix.md) | Ma trận prior art 5 bài, gap architecture-first |
+| [Drawbacks.md](Drawbacks.md) | Hạn chế đã quan sát |
+| [Run_Guide.md](Run_Guide.md) | Cách dựng cluster, chạy job, mở Jupyter/Spark/YARN trên browser, export artifact |
 
-## docs/Project/Main/Explaination/
-
-| File | Mô tả |
-|---|---|
-| [INDEX.md](Explaination/INDEX.md) | Chỉ mục + cách đọc |
-| [00_SETUP.md](Explaination/00_SETUP.md) | Setup môi trường (venv 3.11, torch cu128) |
-| [01_Data_Preprocessing.md](Explaination/01_Data_Preprocessing.md) | Audit + dedupe + split chống leak |
-| [02_EDA.md](Explaination/02_EDA.md) | Khám phá dữ liệu (phân bố lớp, trùng lặp, chất lượng nhãn) |
-| [03_Clustering_Analysis.md](Explaination/03_Clustering_Analysis.md) | Cluster near-duplicate → chống rò rỉ |
-| [04_Feature_Selection.md](Explaination/04_Feature_Selection.md) | "Feature selection" cho CNN: chọn stage nào để fusion |
-| [05_Prediction_Model.md](Explaination/05_Prediction_Model.md) | 3 mô hình + training protocol + so sánh |
-| [0A_Market_Insights.md](Explaination/0A_Market_Insights.md) | Insight từ dữ liệu y khoa (tỷ lệ bệnh, đặc trưng ảnh) |
-| [0B_Recommendations.md](Explaination/0B_Recommendations.md) | Khuyến nghị cải tiến + hướng phát triển |
-
-## docs/Project/Main/MetErrors/
+## docs/Project/Main/Big_Data/MetErrors/
 
 | File | Mô tả |
 |---|---|
-| [datasets.md](MetErrors/datasets.md) | Lỗi + xử lý dataset. **Mục 13 = lỗi leak dihedral, đọc trước tiên** |
-| [io.md](MetErrors/io.md) | Lỗi + xử lý I/O (encoding, path, Jupyter cwd) |
-| [python.md](MetErrors/python.md) | Lỗi Python/torch/timm. Mục 17 = chọn nhầm checkpoint; 18 = O(N²) treo; 19 = `[:, ::-1]` = rot180; 20 = assert rỗng |
-| [presentation_app.md](MetErrors/presentation_app.md) | Lỗi slide/figure/app đã sửa: output bị cắt, PPT bị khóa, checkpoint app sai, metrics path, transform, `use_container_width` |
+| [MetErrors/datasets.md](MetErrors/datasets.md) | Leakage split, cold-start, lỗi dataset/script |
+| [MetErrors/io.md](MetErrors/io.md) | Upload R2 >300MB, GCS nested prefix, artifact export |
+| [MetErrors/presentation_app.md](MetErrors/presentation_app.md) | Không có app thật; lỗi trình bày/báo cáo |
+| [MetErrors/python.md](MetErrors/python.md) | PySpark, R, gcloud, bash, fault-injection gotcha |
 
-> Đọc theo thứ tự nếu mới vào project: `datasets.md` mục 13 → `Metrics.md` mục 5 → `Planning.md` mục 0 → `python.md` mục 18–20.
+## Related plans and evidence
 
-## docs/Project/ khác
-
-| Đường dẫn | Mô tả |
+| Đường dẫn | Vai trò |
 |---|---|
-| `About/Đăng kí đề tài.xlsx` | Danh sách đăng ký đề tài của lớp |
-| `Conversations/GPT_Chat_1.md` | Trao đổi với ChatGPT |
-| `Plan/PLAN.md` | Plan chi tiết |
-| `Audit/dataset_audit.md` | Kết quả audit dataset |
-| `Report/` | Báo cáo (giữa kỳ/cuối kỳ) |
-
-| `app/README.md` | App demo Streamlit cho Model D — chạy local, chọn ảnh mẫu/upload, hiện dự đoán + xác suất + attention map |
-| `scripts/eval_figshare_mad1_all.py` | Đánh giá A–F trên Figshare tại MAD=1 |
-| `scripts/eval_figshare_all_mad_all_models.py` | Đánh giá A–F trên Figshare cho MAD=1..6 |
-| `scripts/generate_presentation_architecture_figures.py` | Sinh figure kiến trúc A–F (PNG/SVG) cho slide |
-| `scripts/generate_presentation_slides.py` | Sinh deck thuyết trình, đọc kết quả Figshare MAD=1..6 |
-| `notebooks/jupiter/test/04_demo_inference_visualization.ipynb` | Demo inference ảnh đơn và attention map Model D; visualization không phải localization đã xác thực |
-
-## Model G — tài liệu và artifact mới (2026-12-07)
-
-> **Cập nhật Model G (2026-12-14):** `g` dùng ConvNeXt-Tiny + ResNet-18 train từ đầu. Gate uncertainty thích nghi từ UAGF, kết quả của UAGF không được nêu do khác domain/dataset; JS là mở rộng riêng của project, UAGF không dùng JS. New run mặc định `js_mode='js_as_feature'` (gate 519, `js_mode` được ghi trong `config.json`). `runs/g_42_local_jupyter_g` là checkpoint cũ `js_as_modulator` (gate 518, `λ=0.25`), train dùng `data/augmented_10k/train`, val/test dùng `data/processed_kaggle/images` MAD=1. Checkpoint cũ không đủ 30 epoch do server restart/crash CUDA; best epoch 9. Có artifact Figshare MAD=1..6 cho G; chưa xác nhận ablation gate/no-JS.
-
-- Code: `src/models/model_g.py`, `src/calibrate_g.py`.
-- Scripts: `scripts/generate_jupiter_notebooks.py`, `scripts/generate_architecture_figures.py`.
-- Notebooks: `03_g_train.ipynb`, `04_g_evaluate.ipynb`; compare gồm A–G.
-- Figures: `logs/figures/architecture_g_uncertainty_fusion.png/.svg`.
-- Run: `runs/g_42_local_jupyter_g/`.
+| `docs/Project/Plans/Big_Data/Cluster_Implementation.md` | Plan GCP chi tiết |
+| `docs/Project/Plans/Big_Data/cluster_create.sh` | Script tạo cụm review-only |
+| `docs/Project/Plans/Big_Data/bigdata_gcp_pipeline.py` | Job Spark chốt |
+| `docs/Project/Plans/Big_Data/bigdata_gcp_pipeline.ipynb` | Notebook GCP variant |
+| `docs/Project/Main/Big_Data/runs/bigdata_gcp_001/` | 15 artifact GCP thật |
+| `docs/Project/Main/Big_Data/runs/bigdata_colab_sim_002/` | 17 artifact smoke |

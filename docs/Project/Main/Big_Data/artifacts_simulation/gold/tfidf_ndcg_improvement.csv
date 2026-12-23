@@ -1,3 +1,0 @@
-split,model,mean_ndcg,vs_als_improvement
-random80_20,TF-IDF,0.15,-42%
-leave_one_out,TF-IDF,0.08,-41%

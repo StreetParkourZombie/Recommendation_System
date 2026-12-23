@@ -2,6 +2,9 @@
 docs/References
 docs/Project/Main/Notes
 
+# Credentials / secrets — KHÔNG commit
+secrets/
+
 # ---- Python ----
 __pycache__/
 *.py[cod]

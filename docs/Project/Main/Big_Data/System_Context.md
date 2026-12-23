@@ -1,171 +1,69 @@
-# Big Data Project System Context
+# 🎬 SYSTEM CONTEXT — BIG DATA RECOMMENDER SYSTEM
 
-## Project Overview
+> **Trạng thái đã đối chiếu (2026-12-21):** Project Big Data architecture-first; canonical/smoke/GCP tách bạch; GCP cluster đã cleanup.
+>
+> **Quy ước nguồn số:** canonical 25M = `20261126_134605_09_compare_and_reversal_6b0b99be`; smoke = `bigdata_colab_sim_002`; GCP pilot = `bigdata_gcp_001`. Không trộn ba nguồn.
 
-Reuse existing `Recomendation_System` project (MovieLens ml-25m + Spark + audit/baseline). Big Data report focuses on big data architecture + Spark/R deployment instead of measurement/evaluation.
+**Cập nhật:** 2026-12-21 03:15 GMT+7
 
-## Current Status (2026-12-16)
+---
 
-### Dataset
+**Môn:** IT252BIDA — Big Data (Thạc sĩ CNTT HUFLIT)
+**Học viên:** Trần Khôi Nguyên (MIT26004)
+**Nguồn project:** `D:\Master Exers\Big Data\Recomendation_System` (tái dùng từ PPNCKH)
 
-- **MovieLens ml-25m**: 25,000,095 ratings, 678 MB raw CSV
-- **Location**: `D:/recsys_data/raw/ml-25m/ratings.csv`
-- **On Colab**: Download from GroupLens
+---
 
-### Architecture Simulation (Based on Paper P10)
+## 1. Tổng quan
 
-| P10 Layer                | Colab Simulation                                    |
-| ------------------------ | --------------------------------------------------- |
-| HDFS raw/curated/gold    | `/content/hdfs/{raw,curated,gold}/` Parquet files |
-| YARN + Spark cluster     | `SparkSession.builder.master("local[*]")`         |
-| Pig/Hive/Mahout batch    | Spark SQL + DataFrame (noted as "replacement")      |
-| Spark MLlib ALS + TF-IDF | `pyspark.ml.recommendation.ALS`                   |
-| Flask REST + monitoring  | Notebook cell reading `metrics.json`              |
+Đồ án gợi ý phim trên MovieLens ml-25m với trục **kiến trúc dữ liệu lớn**: Spark + HDFS + R, triển khai thử nghiệm trên Dataproc 1 master + 3 worker VM. Không đập project PPNCKH; giữ canonical run, notebook, artifact và 2 sơ đồ, chỉ đổi cách kể chuyện sang architecture-first.
 
-### Code Structure
+- **Bài toán:** gợi ý top-10 phim; đánh giá NDCG@10 trên 3 split.
+- **Dataset chính:** ml-25m, 25.000.095 tương tác, 162.541 user, 59.047 phim.
+- **Compute:** Spark SQL + ALS/MostPopular; R dùng ở bước phân tích kết quả.
+- **Storage:** local HDFS trên PD với RF=3 trong lúc chạy; artifact bền ở R2.
+- **Serving:** simulated `get_metrics`, không REST/Flask thật.
 
-```
-src/audit/
-├── als_rec.py           # ALS recommendation model
-├── itemknn.py          # ItemKNN collaborative filtering
-├── metrics.py          # Ranking metrics (NDCG, precision, recall)
-├── popularity.py       # Most popular baseline
-├── splits.py           # Data splitting strategies
-├── leakage.py          # Data leakage detection
-└── sasrec.py           # SASRec sequential model
-```
+## 2. Ba nguồn số
 
-### Notebooks
+| Nguồn | Run ID | Vai trò |
+|---|---|---|
+| PPNCKH canonical | `20261126_134605_09_compare_and_reversal_6b0b99be` | bảng hiệu năng chính |
+| Colab smoke | `bigdata_colab_sim_002` | notebook 22 cell chạy thật |
+| GCP pilot | `bigdata_gcp_001` | bằng chứng triển khai kiến trúc |
 
-- `colab_simulated_pipeline.ipynb`: 14-cell pipeline simulation (HDFS → Spark → metrics)
-- Smoke-tested with PySpark 4.2 on 100,001 lines of ml-25m
+Không trộn số. Không thay canonical bằng smoke/GCP.
 
-### R Integration
-
-- **analysis.R**: Wilcoxon paired test + Spearman correlation + ggplot2
-- **Workflow**: Spark export `metrics.csv` → R statistical analysis
-- **Colab**: `apt-get install r-base r-cran-ggplot2` + `Rscript analysis.R`
-
-### Research Papers (5 selected)
-
-1. **P3**: Spark + R integration for statistical analysis
-2. **P8**: Big Data + recommendation systems survey (4V context)
-3. **P10**: Architecture reference (HDFS + Spark + MLlib + serving)
-4. **P11**: Evaluation metrics and training time analysis
-5. **P14**: Pipeline/split methodology (replaces P9)
-
-### Google Drive Connection
-
-- **Connected**: alphazeroxteam@gmail.com
-- **Scopes**: Google Drive API access
-- **Use case**: Share artifacts, track progress, store results
-
-### Dependencies
-
-- PySpark 4.x (local Windows + Colab)
-- R with ggplot2 (Colab installation)
-- Python 3.11+ with NumPy, pandas
-
-### Constraints
-
-- **Cluster**: Not required, simulate architecture on Colab
-- **Report structure**: Follows IEEE format, 5 reference papers
-- **Running environment**: Google Colab (required by instructor)
-
-### Next Actions
-
-1. Refine colab_simulated_pipeline.ipynb for full ml-25m dataset
-2. Complete analysis.R integration
-3. Generate report chapters C1-C5
-4. Prepare appendix with configuration, commands, hash manifests
-
-### Known Issues
-
-- R not installed on local Windows machine (Colab only)
-- Need to update ALS parameter naming for Spark 4.x (`userIdCol` → `userCol`)
-- Join column ambiguity in popularity model (fixed with `rel.select("userId")`)
-
-## Project Overview
-
-Reuse existing `Recomendation_System` project (MovieLens ml-25m + Spark + audit/baseline). Big Data report focuses on big data architecture + Spark/R deployment instead of measurement/evaluation.
-
-## Current Status (2026-12-16)
-
-### Dataset
-
-- **MovieLens ml-25m**: 25,000,095 ratings, 678 MB raw CSV
-- **Location**: `D:/recsys_data/raw/ml-25m/ratings.csv`
-- **On Colab**: Download from GroupLens
-
-### Architecture Simulation (Based on Paper P10)
-
-| P10 Layer                | Colab Simulation                                    |
-| ------------------------ | --------------------------------------------------- |
-| HDFS raw/curated/gold    | `/content/hdfs/{raw,curated,gold}/` Parquet files |
-| YARN + Spark cluster     | `SparkSession.builder.master("local[*]")`         |
-| Pig/Hive/Mahout batch    | Spark SQL + DataFrame (noted as "replacement")      |
-| Spark MLlib ALS + TF-IDF | `pyspark.ml.recommendation.ALS`                   |
-| Flask REST + monitoring  | Notebook cell reading `metrics.json`              |
-
-### Code Structure
+## 3. Workflow
 
 ```
-src/audit/
-├── als_rec.py           # ALS recommendation model
-├── itemknn.py          # ItemKNN collaborative filtering
-├── metrics.py          # Ranking metrics (NDCG, precision, recall)
-├── popularity.py       # Most popular baseline
-├── splits.py           # Data splitting strategies
-├── leakage.py          # Data leakage detection
-└── sasrec.py           # SASRec sequential model
+Raw R2 / local ml-25m
+        │  gcloud compute scp / GCS staging
+        ▼
+HDFS /data/raw/ratings.csv
+        │  Spark validation + splits
+        ▼
+HDFS /data/curated/ratings, /data/gold/<split>
+        │  ALS + MostPopular, NDCG@10
+        ▼
+Artifact /tmp/runs/bigdata_gcp_001
+        │  Rscript analysis_gcp.R + trace A7
+        ▼
+GCS staging → local → r2:runs/bigdata_gcp_001/
 ```
 
-### Notebooks
+## 4. Trạng thái hiện tại
 
-- `colab_simulated_pipeline.ipynb`: 14-cell pipeline simulation (HDFS → Spark → metrics)
-- Smoke-tested with PySpark 4.2 on 100,001 lines of ml-25m
+- 2 job Dataproc `DONE`; 15 artifact chốt ở repo và R2.
+- `hdfs_report.txt`: 3 DataNode, 0 under-replicated block.
+- Cluster `bigdata-gcp-001` đã xoá; budget alert vẫn enabled nhưng không compute mới.
+- ALS pilot NDCG bất thường gần 0; không đưa vào bảng canonical, không suy luận root cause khi chưa có debug.
 
-### R Integration
+## 5. Ràng buộc báo cáo
 
-- **analysis.R**: Wilcoxon paired test + Spearman correlation + ggplot2
-- **Workflow**: Spark export `metrics.csv` → R statistical analysis
-- **Colab**: `apt-get install r-base r-cran-ggplot2` + `Rscript analysis.R`
+- R bắt buộc, đặt ở phân tích kết quả.
+- Giảng viên không yêu cầu chia cluster; Colab giả lập đúng kiến trúc là đạt. GCP pilot là phần chứng minh triển khai thêm.
+- Trích IEEE theo `TLTK_Big_Data.tex`, 5 bibitem + citation riêng.
+- Tên đề tài A2: **Thiết kế kiến trúc chịu lỗi có truy vết cho hệ gợi ý bằng mô phỏng Spark-HDFS trên MovieLens**.
 
-### Research Papers (5 selected)
-
-1. **P3**: Spark + R integration for statistical analysis
-2. **P8**: Big Data + recommendation systems survey (4V context)
-3. **P10**: Architecture reference (HDFS + Spark + MLlib + serving)
-4. **P11**: Evaluation metrics and training time analysis
-5. **P14**: Pipeline/split methodology (replaces P9)
-
-### Google Drive Connection
-
-- **Connected**: alphazeroxteam@gmail.com
-- **Scopes**: Google Drive API access
-- **Use case**: Share artifacts, track progress, store results
-
-### Dependencies
-
-- PySpark 4.x (local Windows + Colab)
-- R with ggplot2 (Colab installation)
-- Python 3.11+ with NumPy, pandas
-
-### Constraints
-
-- **Cluster**: Not required, simulate architecture on Colab
-- **Report structure**: Follows IEEE format, 5 reference papers
-- **Running environment**: Google Colab (required by instructor)
-
-### Next Actions
-
-1. Refine colab_simulated_pipeline.ipynb for full ml-25m dataset
-2. Complete analysis.R integration
-3. Generate report chapters C1-C5
-4. Prepare appendix with configuration, commands, hash manifests
-
-### Known Issues
-
-- R not installed on local Windows machine (Colab only)
-- Need to update ALS parameter naming for Spark 4.x (`userIdCol` → `userCol`)
-- Join column ambiguity in popularity model (fixed with `rel.select("userId")`)
+Xem [Architecture.md](Architecture.md), [Metrics.md](Metrics.md), [Synthesis_Matrix.md](Synthesis_Matrix.md).

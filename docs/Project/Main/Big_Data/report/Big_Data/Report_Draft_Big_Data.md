@@ -40,9 +40,34 @@ Các bài trên hoặc dùng một split cố định ([2], [5]), hoặc chỉ b
 Sơ đồ `bigdata_architecture_overview.png` gồm 6 tầng kèm control plane: ingest → schema check/quarantine → curated/replica logic → gold 3 split → Spark ALS/MostPopular → metrics + R/serving. Sơ đồ `bigdata_architecture_faults.png` mô tả replica fallback, task retry/lineage, checkpoint/journal và fault-injection log. Ghi chú bắt buộc: *"Mô phỏng kiến trúc Goyal 2026 trên Colab; không đo scalability cụm thật."*
 
 ### 3.2 Mô hình
-Spark MLlib ALS (rank 10, maxIter 10, regParam 0.1, seed 42) và MostPopular tính trên train. Tham số ALS tự detect theo phiên bản PySpark (`userIdCol/itemIdCol` cho 3.x, `userCol/itemCol` cho 4.x). Không dùng TF-IDF ở lần nộp bắt buộc; đó là hạng mục Phase B1.
+Spark MLlib ALS (rank 10, maxIter 10, regParam 0.1, seed 42) và MostPopular tính trên train. Tham số ALS tự detect theo phiên bản PySpark (`userIdCol/itemIdCol` cho 3.x, `userCol/itemCol` cho 4.x). Không dùng TF-IDF ở lần nộp bắt buộc; đó là hạng mục Phase B1. Notebook smoke chỉ chạy **ALS + MostPopular** để chứng minh luồng dữ liệu và lớp chịu lỗi chạy được; bảng kết quả §4.1 dùng **5 baseline có sẵn** từ PPNCKH, không cần thêm thuật toán mới.
 
-### 3.3 Đánh giá và kiến trúc chịu lỗi
+### 3.3 Sequence Diagram — luồng dữ liệu và luồng lỗi
+
+```mermaid
+sequenceDiagram
+    participant U as User/Notebook
+    participant R as R2/Drive raw
+    participant H as HDFS local/R2 artifact
+    participant S as Spark Driver/Executors
+    participant A as R analysis
+    participant M as run_manifest
+
+    U->>R: ratings.csv + movies.csv/tags.csv
+    U->>H: copy raw -> curated (schema check)
+    H-->>U: validation_summary.json
+    U->>S: split random/temporal/LOO (timestamp desc, movieId asc)
+    S->>S: ALS + MostPopular top-10
+    S-->>H: metrics.csv / metrics.json
+    U->>A: read metrics.csv
+    A-->>H: wilcoxon_summary.csv + ndcg_by_split.png
+    U->>M: artifact hash + run id
+    Note over H,S: fault: corrupt/kill 1 replica/executor -> retry/fallback -> fault_injection_log.csv
+```
+
+GCP pilot dùng cùng sequenceนี้, đổi `HDFS local` thành `HDFS 3-node RF=3`; xem `docs/Project/Plans/Big_Data/Cluster_Implementation.md`.
+
+### 3.4 Đánh giá và kiến trúc chịu lỗi
 NDCG@10 được định nghĩa rõ trong `Metrics.md`, relevance threshold `rating ≥ 4,0`, popularity tính trên train, top-10 có tie-break `movieId` để ổn định. LOO dùng `timestamp desc, movieId asc`; tie-break là tất định nhưng **không phải thứ tự thời gian thật** (1.799.454 nhóm cùng giây). A7 bổ sung validation_summary, replica_manifest, fault_injection_log, checkpoint/journal, request_log và run_manifest trong `project_recsys/runs/<run_id>/`; replica/request chỉ là mô phỏng file/hàm, không phải HDFS/API thật. R đọc `metrics.csv` và xuất `wilcoxon_summary.csv` + PNG — **đã chạy thật** ở run `bigdata_colab_sim_002`.
 
 Smoke run trên Colab (ml-latest-small 100.836 dòng) đã tạo artifact thật trong `project_recsys/runs/bigdata_colab_sim_002/`: `metrics.csv` 2.058 dòng (3 split × 2 model), `validation_summary.json` (0 dòng loại), `fault_injection_log.csv` (primary corrupt → đọc replica, OK), `request_log.csv` (OK / OK+fallback / NOT_FOUND), `checkpoint.json`, `journal.ndjson`, `run_manifest.json` (17 artifact), và `R/wilcoxon_summary.csv` + `R/ndcg_by_split.png`. **Đây là bằng chứng kiến trúc chạy được, không phải số canonical 25M**; bảng kết quả §4.1 vẫn dùng số C/D/E-fix.
@@ -56,7 +81,18 @@ Smoke run trên Colab (ml-latest-small 100.836 dòng) đã tạo artifact thật
 - Dataset: 25.000.095 tương tác; 162.541 user; 59.047 phim; 1995-01-09 → 2019-11-21.
 - Rò rỉ user-relative: random 98,9158%; temporal 0%; LOO 0%. Rò rỉ toàn cục LOO 99,9988%.
 - Hệ quả đổi split: unseen item temporal 8,7595%; cold-start user 4.235.246 dòng; eval user ALS 158.626 / 6.214 / 95.977.
-- NDCG@10 ALS: 0,2581 (random) / 0,1332 (temporal) / 0,0469 (LOO). Không so trực tiếp hai quần thể khác nhau.
+- **5 baseline đã có từ PPNCKH** (không tìm thêm thuật toán):
+
+| Model | `random80_20` | `temporal_global` | `leave_one_out` |
+|---|---:|---:|---:|
+| Random | 0,0003 | 0,0009 | 0,0001 |
+| MostPopular | 0,0852 | 0,0455 | 0,0183 |
+| ALS (implicit) | 0,2581 | 0,1332 | 0,0469 |
+| ItemKNN (cosine, `min_co=2`) | 0,2679 | 0,1409 | 0,0461 |
+| SASRec+CE (sửa target) | 0,1570 | 0,1596 | 0,0904 |
+
+- SASRec dùng **subset user** (`val_fraction_users = 0,1`) và GPU RTX 4050; 4 baseline kia CPU Spark `local[4]`. Không so chi phí chéo phần cứng. Nguồn `Metrics.md` §4.7/§4.10b, run `20261126_134605_09_compare_and_reversal_6b0b99be` và `20261126_122314_13_sasrec_ce_9ff61016`. Không so trực tiếp hai quần thể user khác nhau.
+- Độ đo trình bày: NDCG@10, MRR@10, Hit/Recall@10, novelty/diversity@10, `catalog_coverage`, `bias_ratio`, `fit/total_seconds`. So ≥3 model dùng Friedman + Nemenyi; so cặp dùng Wilcoxon (`wilcoxon_summary.csv` thật từ run smoke).
 - Bias/coverage: bias_ratio Pop 101–165×, ALS 11–12×; Gini 0,97–0,9998; longtail_coverage = 0 ở cả 3 split. Không viết "ALS đã xử lý popularity bias".
 
 ### 4.2 Chi phí / thời gian

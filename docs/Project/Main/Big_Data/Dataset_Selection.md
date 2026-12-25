@@ -42,3 +42,7 @@ Không đổi sang Amazon vì P10 dùng Amazon >40M review; project đã có Mov
 - Không nói "25M chạy nhanh hơn trên cluster" khi chưa đo cùng workload.
 
 Xem [Metrics.md](Metrics.md), [Architecture.md](Architecture.md).
+
+## 5. Fault test full 25M
+
+Fault test dùng **chính `ratings.csv` full 25.000.095 dòng** trên HDFS `/data/raw/ratings.csv`, tạo `/data/curated/ratings` full 25M trước khi inject lỗi. Đọc full 25M trong lúc mất 1 DataNode và shuffle full 25M khi mất NodeManager đều `DONE`. Không lấy sample; không trộn số fault test với bảng canonical.

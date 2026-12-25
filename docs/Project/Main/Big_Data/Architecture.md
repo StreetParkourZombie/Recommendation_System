@@ -59,3 +59,30 @@ Artifact bắt buộc: `validation_summary.json`, `checkpoint.json`, `journal.nd
 - R2: `r2:runs/bigdata_gcp_001/`.
 
 Không có bằng chứng speedup cluster/local; không tuyên bố cụm nhanh hơn PPNCKH.
+
+### 5. Mức độ kiểm chứng chịu lỗi
+
+| Cơ chế | Trạng thái | Bằng chứng / giới hạn |
+|---|---|---|
+| HDFS RF=3 trên 3 DataNode | **Đã cấu hình và kiểm tra** | `runs/bigdata_gcp_002/hdfs_report.txt`: 3 live DataNode, 0 under-replicated; `fsck` có `Live_repl=3` |
+| Chịu 1 DataNode lỗi (đọc replica) | **Đã chạy thật full 25M** | 2 DataNode, 1023 under-replicated, 0 missing, read 25.000.095 dòng `DONE`; không đo re-replicate khi node vẫn down |
+| Artifact corrupt → fallback replica | **Đã chạy thật** | `fault_injection_log.csv`: sha256 mismatch → đọc replica, `OK`; `request_log.csv` fallback `True` |
+| YARN retry / Spark lineage | **Đã quan sát full 25M** | `Lost|Retrying|FetchFailed` trong driver log; shuffle job `DONE` |
+| Checkpoint/journal | **Đã sinh** | `checkpoint.json`, `journal.ndjson`; chưa test replay/resume sau lỗi |
+| Master/NameNode failure | **Không có HA, chưa test** | Single master; không có standby NameNode/failover được kiểm chứng |
+
+> Đã inject **DataNode daemon** và **NodeManager** trên full 25M; **chưa thử NameNode/master failure**, không có HA. Không tuyên bố NameNode failover.
+
+## 6. Fault test full 25M (DONE)
+
+- Plan: `docs/Project/Plans/Big_Data/Fault_Tolerance_Test_Plan.md`.
+- Topology **1 master + 3 worker** khớp báo cáo, RF=3, workload **full 25.000.095 dòng**, không sample.
+- Phát hiện hạ tầng: `gcloud compute instances stop <worker>` bị Dataproc MIG **auto-repair** (thay worker mới, `Live datanodes 3 → 4`); muốn test DataNode phải tắt daemon nội bộ.
+- `systemctl stop hadoop-hdfs-datanode.service` bị tự start lại → dùng `systemctl mask && stop`; tương tự NodeManager.
+- Không có NameNode HA; scenario C chỉ negative test tùy chọn.
+- Kết quả thật:
+  - **A OK:** `mask && stop hadoop-hdfs-datanode.service` trên `w-0` → 2 DataNode, 1023 under-replicated, 0 missing; đọc full 25M `DONE`; `unmask && start` → 3 DataNode, 0 under-replicated.
+  - **B OK:** `mask && stop hadoop-yarn-nodemanager.service` trên `w-1` trong app `application_1798123258270_0003`; log có `Lost|Retrying|FetchFailed`; shuffle full 25M `DONE`.
+  - **C:** `NOT_RUN_NO_HA`.
+- Artifact: `runs/bigdata_gcp_fault_001/` (repo + R2), `fault_injection_scenarios.csv`, `reports/*.txt`.
+Hình bằng chứng trực quan (vẽ từ artifact thật, **không phải screenshot UI**): [fault_tolerance_timeline.png](runs/bigdata_gcp_fault_001/figures/fault_tolerance_timeline.png). Bảng hash: [fault_tolerance_evidence.md](runs/bigdata_gcp_fault_001/fault_tolerance_evidence.md).

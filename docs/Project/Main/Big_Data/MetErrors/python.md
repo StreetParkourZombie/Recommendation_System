@@ -56,3 +56,14 @@
 - **Triệu chứng:** ALS NDCG@10 gần 0 trên cả 3 split; MostPopular hợp lý.
 - **Đã loại:** giả thuyết `itemId` vs `movieId` (Spark docs xác nhận field = itemCol).
 - **Chưa kết luận:** cần debug mẫu `recs` vs `rel`. Không sửa canonical table, không đoán root cause trong báo cáo.
+
+## 10. Dataproc tự khởi động lại daemon & MIG auto-repair
+
+- `gcloud compute instances stop bigdata-gcp-fault-001-w-0` → Dataproc tạo worker thay thế, `Live datanodes 3 → 4`. Đây là VM-level auto-repair, không phải DataNode failure.
+- `sudo systemctl stop hadoop-hdfs-datanode.service` → daemon tự active lại, `w-0` vẫn trong `Live datanodes`.
+- Sửa: tự discovery unit bằng `systemctl list-units`, rồi `systemctl mask <unit> && systemctl stop <unit>`; xác nhận `ACTIVE=inactive`; hồi phục `unmask && start`. Áp dụng cả `hadoop-yarn-nodemanager.service`.
+
+## 11. Plink rc=3221225477 intermittently trên Windows
+
+- `gcloud compute ssh` qua `gcloud.cmd`/Plink có thể crash `rc=3221225477` dù stdout remote đúng (`ACTIVE=failed`).
+- Cách sửa: retry ssh tối đa 3 lần; chỉ fail nếu `ACTIVE=active`. `pgrep -fc` với pattern đầy đủ có thể match cả shell, không dùng làm tiêu chí chặn.

@@ -58,3 +58,15 @@ gcloud compute ssh bigdata-gcp-001-m \
 - Budget alert `bigdata-recsys-pilot-600kVND` chỉ báo chi phí, không cap.
 
 Xem thêm [Environment.md](Environment.md), [PlatformAPIs.md](PlatformAPIs.md).
+
+## 5. Fault test cluster (đã cleanup)
+
+| Thành phần | Giá trị |
+|---|---|
+| Cluster riêng | `bigdata-gcp-fault-001` |
+| Run ID | `bigdata_gcp_fault_001` |
+| Zone ép | `asia-southeast1-c` (tránh `asia-southeast1-a` stockout) |
+| SSH worker | `gcloud compute ssh <cluster>-w-0 --project=master-degree-518211 --zone=asia-southeast1-c --tunnel-through-iap` |
+| Endpoint browser | lấy động từ `clusters describe` / lưu `browser_endpoints.json`; hết active sau cleanup |
+
+> `bigdata-gcp-fault-001` cũng đã xoá sau export. Artifact tại `runs/bigdata_gcp_fault_001/` và `r2:runs/bigdata_gcp_fault_001/`.

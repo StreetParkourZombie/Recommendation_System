@@ -35,7 +35,7 @@ Citation riêng: Harper & Konstan cho MovieLens; R Core Team/ggplot2 cho R layer
 | C1/C2 PDF + hash | verified |
 | Manifest/README/TLTK/Exploration 00--07 | đã propagate bộ 5 bài |
 | Notebook smoke 22 cell | RUN_ID 002, chạy thật |
-| GCP pilot | 2 job DONE, 15 artifact, cluster deleted |
+| GCP pilot + fault test | `bigdata_gcp_001/002` DONE; `bigdata_gcp_fault_001` full 25M A/B OK, C not run no HA; cluster deleted |
 | ALS pilot | anomaly gần 0; chưa đưa vào bảng so sánh |
 
 > Không viết `CORE 2024 A` / `CORE 2025 A`. CORE/ICORE xếp theo chuỗi hội nghị.

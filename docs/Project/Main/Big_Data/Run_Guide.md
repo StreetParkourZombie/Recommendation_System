@@ -21,6 +21,22 @@
 
 > ⚠️ Không gõ R2 key vào chat/notebook/code. `secrets/` đã nằm trong `.gitignore`.
 
+**Kiểm tra rclone trước khi chạy:**
+
+```bash
+R="C:/Users/PC/AppData/Local/hermes/cache/scratch/rclone_tool/rclone-v1.76.1-windows-amd64/rclone.exe"
+C="C:/Users/PC/AppData/Local/hermes/cache/scratch/rclone_tool/rclone.conf"
+test -f "$R" && test -f "$C" && "$R" --config "$C" lsd r2:
+```
+
+**Preflight read-only (không tạo/xoá resource):**
+
+```bash
+python "D:/Master Exers/Big Data/Recomendation_System/docs/Project/Plans/Big_Data/run_gcp_pilot.py"   --run-id bigdata_gcp_003 --cluster bigdata-gcp-003 --force --preflight-only
+```
+
+> Mặc định driver **từ chối** nếu cluster/scratch/repo cùng `run_id` đã tồn tại. Chỉ thêm `--force` khi chắc chắn muốn ghi đè. Nếu driver lỗi giữa chừng, `atexit` tự xoá cluster trừ khi có `--skip-cleanup`; vẫn phải kiểm tra tay: `gcloud dataproc clusters list --project=master-degree-518211 --region=asia-southeast1`. Budget alert chỉ cảnh báo, không cap spend.
+
 ---
 
 ## 2. Chạy nhanh (khuyên dùng)
@@ -209,7 +225,7 @@ gcloud dataproc clusters delete bigdata-gcp-002 \
 
 | Nơi | Nội dung |
 |---|---|
-| `docs/Project/Main/Big_Data/runs/bigdata_gcp_002/` | artifact thật, kể cả `browser_endpoints.json`, `job_id.txt`, `run_summary.json` |
+| `docs/Project/Main/Big_Data/runs/bigdata_gcp_002/` | 20 file: 15 job artifact + 5 control (`browser_endpoints.json`, `job_id.txt`, `driver_output.txt`, `r2_list.txt`, `run_summary.json`). `run_summary.json` chỉ có ở run 002 |
 | `r2:runs/bigdata_gcp_002/` | bản bền trên R2 |
 | `validation_summary.json` | số dòng raw, số dòng reject |
 | `hdfs_report.txt` | 3 DataNode, under-replicated blocks |
@@ -241,6 +257,22 @@ gcloud dataproc clusters delete bigdata-gcp-002 \
 | Cloudflare CLI chối file >300 MB | dùng rclone multipart qua S3 API |
 | GCS artifact bị nested `RUN/RUN/` | upload từng file thay vì `cp -r` cả thư mục |
 | Jupyter link không mở sau cleanup | cluster đã xoá; recreate hoặc dùng `--skip-cleanup` |
+| NameNode/master failure | **Chưa chạy**, không có HA. Đã inject DataNode daemon + NodeManager ở `bigdata_gcp_fault_001`; không kết luận NameNode failover |
 | `run_manifest.json` thiếu | job chưa hoàn tất; không báo cáo artifact |
 | Job `DONE` nhưng artifact vẫn rơi vào prefix cũ | parser chỉ so khớp `--run-id` tách biệt; script đã sửa để nhận cả `--run-id=X` lẫn `--run-id X`. Luôn kiểm tra dòng `ARG RUN_ID` trong driver output |
 | Export fail `URLs matched no objects` với URL kết thúc `/` | `gcloud storage ls -r` trả cả dòng prefix (`.../:`). Dùng `gcloud storage rsync gs://...runs/<RUN>/ local/ --recursive` để giữ cấu trúc `fault_injection/`, `figures/`, `replica/` |
+
+## 6.1. Fault test full 25M (article riêng)
+
+Xem `docs/Project/Plans/Big_Data/Fault_Tolerance_Test_Plan.md`. Lệnh khi đã duyệt:
+
+```bash
+python "D:/Master Exers/Big Data/Recomendation_System/docs/Project/Plans/Big_Data/fault_injection_run.py"   --run-id bigdata_gcp_fault_001 --cluster bigdata-gcp-fault-001   --workers 3 --zone asia-southeast1-c --force
+```
+
+| Triệu chứng | Xử lý |
+|---|---|
+| Stop VM nhưng vẫn `Live datanodes (3→4)` | Dataproc MIG auto-repair; dùng `mask && stop` DataNode daemon thay vì stop VM |
+| `hadoop-hdfs-datanode.service` tự active lại | `systemctl mask <unit> && systemctl stop <unit>`, recovery `unmask && start` |
+| `rc=3221225477` khi `hdfs fsck / -files -blocks -locations` | output quá lớn; dùng `fsck /` + `fsck <1 part file>` |
+> Để có **screenshot UI thật** (Spark History / YARN RM), dựng lại fault cluster với `--skip-cleanup`, mở link từ `browser_endpoints.json`, chụp rồi mới xoá tay. Hiện tại có [sơ đồ bằng chứng từ artifact thật](runs/bigdata_gcp_fault_001/figures/fault_tolerance_timeline.png) và [bảng SHA256](runs/bigdata_gcp_fault_001/fault_tolerance_evidence.md).

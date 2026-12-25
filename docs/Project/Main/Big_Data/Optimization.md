@@ -43,3 +43,10 @@
 - Không đổi hyperparameters canonical để "sửa" ALS pilot anomaly.
 
 Xem [Drawbacks.md](Drawbacks.md), [Environment.md](Environment.md).
+
+## 5. Tối ưu cho fault injection
+
+- Ép zone `asia-southeast1-c` khi regional placement rơi vào `asia-southeast1-a` stockout.
+- Dùng `systemctl mask && stop` thay vì `stop` đơn thuần để tránh Dataproc tự khởi động daemon.
+- Dùng `hdfs fsck /` + `fsck <1 file>` thay vì full `fsck / -files -blocks -locations` để tránh crash stdout Plink.
+- Poll `dfsadmin -report` tới trạng thái `Live datanodes (2)` + `Under replicated > 0` trước khi chạy read test.

@@ -9,13 +9,13 @@
 
 ### 1.2 Nội dung / công việc
 - Tái dùng dataset, baseline và protocol của project PPNCKH, không viết lại từ đầu.
-- Mô phỏng kiến trúc của [2] trên Colab: HDFS/YARN → thư mục local + `master("local[*]")`; Pig/Hive/Mahout → Spark SQL/DataFrame; Flask → cell notebook đọc `metrics.json`.
+- Mô phỏng kiến trúc của [2] trên Colab (baseline A2): HDFS/YARN → thư mục local + `master("local[*]")`; Pig/Hive/Mahout → Spark SQL/DataFrame; Flask → cell notebook đọc `metrics.json`. Ngoài ra đã dựng pilot Dataproc thật (`bigdata_gcp_001`, `bigdata_gcp_002`) để chứng minh triển khai.
 - So sánh ba chiến lược chia tập: random 80/20, temporal global, leave-one-out có tie-break `movieId`.
 - Dùng R sau Spark để kiểm định Wilcoxon cặp, Spearman và vẽ boxplot NDCG theo kiểu [5].
-- Bổ sung mô phỏng chịu lỗi ở mức file: replica logic, checksum, fault injection, checkpoint/journal, request-path (A7).
+- Bổ sung lớp truy vết/chịu lỗi A7: `validation_summary`, `checkpoint`, `journal`, `replica_manifest`, `fault_injection_log`, `request_log`, `run_manifest`; trên pilot GCP có thêm bằng chứng HDFS RF=3 từ `hdfs dfsadmin -report` và `hdfs fsck`.
 
 ### 1.3 Giới hạn / phạm vi
-Không dựng cụm HDFS thật, không đo scalability đa node, không triển khai API production. Mọi replica/node/rack là **logic giả lập bằng file**; không gán `RF=3` hay "fault tolerance thật" cho project. Số của [2] (3 node, RF=3, RMSE≈0,94, P@10≈0,74) chỉ là số công bố của bài, không phải kết quả project.
+Đã dựng pilot Dataproc 1 master + 3 worker VM với HDFS RF=3, đã inject **DataNode daemon** và **NodeManager** trên full 25M (`bigdata_gcp_fault_001`: A/B OK), nhưng **chưa inject NameNode/master**, không đo scalability hay speedup, không triển khai API production. `replica_manifest.json` và `fault_injection_log.csv` là kiểm tra artifact-level; `node_logic/rack_logic` trong manifest là nhãn logic, không phải topology rack thật. Không có NameNode HA. Số của [2] (3 node, RF=3, RMSE≈0,94, P@10≈0,74) chỉ là số công bố của bài.
 
 ### 1.4 Phương pháp
 Pipeline gồm năm tầng: ingest (`ratings.csv`) → curated Parquet → gold (3 split) → Spark ALS/MostPopular → `metrics.csv/json` → R + serving simulation. Kiến trúc được vẽ lại bằng SVG/LaTeX của đề tài, không chụp ảnh bản quyền [1], [2]. Dataset được trích theo license GroupLens (Harper & Konstan, citation riêng).
@@ -40,7 +40,7 @@ Các bài trên hoặc dùng một split cố định ([2], [5]), hoặc chỉ b
 Sơ đồ `bigdata_architecture_overview.png` gồm 6 tầng kèm control plane: ingest → schema check/quarantine → curated/replica logic → gold 3 split → Spark ALS/MostPopular → metrics + R/serving. Sơ đồ `bigdata_architecture_faults.png` mô tả replica fallback, task retry/lineage, checkpoint/journal và fault-injection log. Ghi chú bắt buộc: *"Mô phỏng kiến trúc Goyal 2026 trên Colab; không đo scalability cụm thật."*
 
 ### 3.2 Mô hình
-Spark MLlib ALS (rank 10, maxIter 10, regParam 0.1, seed 42) và MostPopular tính trên train. Tham số ALS tự detect theo phiên bản PySpark (`userIdCol/itemIdCol` cho 3.x, `userCol/itemCol` cho 4.x). Không dùng TF-IDF ở lần nộp bắt buộc; đó là hạng mục Phase B1. Notebook smoke chỉ chạy **ALS + MostPopular** để chứng minh luồng dữ liệu và lớp chịu lỗi chạy được; bảng kết quả §4.1 dùng **5 baseline có sẵn** từ PPNCKH, không cần thêm thuật toán mới.
+Spark MLlib ALS (rank 10, maxIter 10, regParam 0.1, seed 42) và MostPopular tính trên train. Spark 3.5.3 và 4.x dùng `userCol="userId", itemCol="movieId"`; bản Colab cũ ghi sai `userIdCol` cho 3.x đã được sửa trong script GCP. Không dùng TF-IDF ở lần nộp bắt buộc; đó là hạng mục Phase B1. Notebook smoke chỉ chạy **ALS + MostPopular** để chứng minh luồng dữ liệu và lớp chịu lỗi chạy được; bảng kết quả §4.1 dùng **5 baseline có sẵn** từ PPNCKH, không cần thêm thuật toán mới.
 
 ### 3.3 Sequence Diagram — luồng dữ liệu và luồng lỗi
 
@@ -65,12 +65,12 @@ sequenceDiagram
     Note over H,S: fault: corrupt/kill 1 replica/executor -> retry/fallback -> fault_injection_log.csv
 ```
 
-GCP pilot dùng cùng sequenceนี้, đổi `HDFS local` thành `HDFS 3-node RF=3`; xem `docs/Project/Plans/Big_Data/Cluster_Implementation.md`.
+GCP pilot dùng cùng sequence này, đổi `HDFS local` thành `HDFS 3 worker DataNode, RF=3`; bằng chứng `runs/bigdata_gcp_002/hdfs_report.txt` (3 DataNode, 0 under-replicated, `Live_repl=3`). Xem `docs/Project/Plans/Big_Data/Cluster_Implementation.md` và `Run_Guide.md`.
 
 ### 3.4 Đánh giá và kiến trúc chịu lỗi
-NDCG@10 được định nghĩa rõ trong `Metrics.md`, relevance threshold `rating ≥ 4,0`, popularity tính trên train, top-10 có tie-break `movieId` để ổn định. LOO dùng `timestamp desc, movieId asc`; tie-break là tất định nhưng **không phải thứ tự thời gian thật** (1.799.454 nhóm cùng giây). A7 bổ sung validation_summary, replica_manifest, fault_injection_log, checkpoint/journal, request_log và run_manifest trong `project_recsys/runs/<run_id>/`; replica/request chỉ là mô phỏng file/hàm, không phải HDFS/API thật. R đọc `metrics.csv` và xuất `wilcoxon_summary.csv` + PNG — **đã chạy thật** ở run `bigdata_colab_sim_002`.
+NDCG@10 được định nghĩa rõ trong `Metrics.md`, relevance threshold `rating ≥ 4,0`, popularity tính trên train, top-10 có tie-break `movieId` để ổn định. LOO dùng `timestamp desc, movieId asc`; tie-break là tất định nhưng **không phải thứ tự thời gian thật** (1.799.454 nhóm cùng giây). A7 bổ sung validation_summary, replica_manifest, fault_injection_log, checkpoint/journal, request_log và run_manifest trong `project_recsys/runs/<run_id>/`; replica/request chỉ là mô phỏng file/hàm, không phải HDFS/API thật. R đọc `metrics.csv` và xuất `wilcoxon_summary.csv` + PNG — **đã chạy thật** ở `bigdata_colab_sim_002` và `bigdata_gcp_001/002` (GCP dùng R 4.2.2 base graphics).
 
-Smoke run trên Colab (ml-latest-small 100.836 dòng) đã tạo artifact thật trong `project_recsys/runs/bigdata_colab_sim_002/`: `metrics.csv` 2.058 dòng (3 split × 2 model), `validation_summary.json` (0 dòng loại), `fault_injection_log.csv` (primary corrupt → đọc replica, OK), `request_log.csv` (OK / OK+fallback / NOT_FOUND), `checkpoint.json`, `journal.ndjson`, `run_manifest.json` (17 artifact), và `R/wilcoxon_summary.csv` + `R/ndcg_by_split.png`. **Đây là bằng chứng kiến trúc chạy được, không phải số canonical 25M**; bảng kết quả §4.1 vẫn dùng số C/D/E-fix.
+Smoke run trên Colab (ml-latest-small 100.836 dòng) đã tạo artifact thật trong `project_recsys/runs/bigdata_colab_sim_002/`: `metrics.csv` 2.058 dòng (3 split × 2 model), `validation_summary.json` (0 dòng loại), `fault_injection_log.csv` (primary corrupt → đọc replica, OK), `request_log.csv` (OK / OK+fallback / NOT_FOUND), `checkpoint.json`, `journal.ndjson`, `run_manifest.json` (17 artifact), và `R/wilcoxon_summary.csv` + `R/ndcg_by_split.png`. **Đây là bằng chứng kiến trúc chạy được, không phải số canonical 25M**; bảng kết quả §4.1 vẫn dùng số C/D/E-fix. Pilot GCP `bigdata_gcp_002` chứng minh triển khai Dataproc/HDFS RF=3/R/export artifact nhưng ALS ndcg anomaly gần 0; không dùng số pilot để kết luận chất lượng mô hình.
 
 
 ## C4. Thực nghiệm
@@ -99,7 +99,7 @@ Smoke run trên Colab (ml-latest-small 100.836 dòng) đã tạo artifact thật
 ALS fit 35–39 s/split trên CPU; SASRec+CE >1000 s/split trên GPU. Hai nhóm thiết bị phải đứng riêng; không kết luận "GPU đắt hơn CPU bao nhiêu lần" từ bảng trộn.
 
 ### 4.3 Mô phỏng kiến trúc và chịu lỗi
-Notebook 22 cell chạy trên Colab, mount Drive, ghi artifact vào `project_recsys/runs/<run_id>/`. Các tình huống mô phỏng: primary corrupt → đọc replica qua manifest; task/stuck → retry cùng input, seed cố định, artifact cũ không bị ghi đè; dòng malformed/null → quarantine. Request-path gồm OK, primary broken/fallback, missing/NOT_FOUND — tất cả ghi `request_log.csv`. Chưa có số latency P99 hay API production.
+Notebook 22 cell chạy trên Colab, mount Drive, ghi artifact vào `project_recsys/runs/<run_id>/`; script GCP `bigdata_gcp_pipeline.py` chạy cùng logic trên Dataproc. Các tình huống mô phỏng đã chạy: primary corrupt → đọc replica qua manifest; task/stuck → retry cùng input, seed cố định, artifact cũ không bị ghi đè; dòng malformed/null → quarantine. Request-path gồm OK, primary broken/fallback, missing/NOT_FOUND — tất cả ghi `request_log.csv`. Chưa có số latency P99, API production, hay fault injection kill DataNode/NameNode thật. Chưa đánh giá khôi phục sau chết master/NameNode; không có NameNode HA.
 
 ### 4.4 So sánh với bài báo
 Đối chiếu xu hướng với [4] và kiến trúc với [2]; đối chiếu định nghĩa split với [3]; đối chiếu vai trò R với [5]. Số của bài luôn gắn tên bài, không trộn vào bảng project.
@@ -107,7 +107,7 @@ Notebook 22 cell chạy trên Colab, mount Drive, ghi artifact vào `project_rec
 ## C5. Kết luận
 
 ### 5.1 Kết luận
-Pipeline Big Data cho gợi ý phim chạy được trên Colab với Spark ALS/MostPopular, 3 split và xuất metrics; kiến trúc [2] được mô phỏng đúng lớp nhưng không có cụm thật. Đo được hiện tượng đổi split làm NDCG ALS giảm 0,2581 → 0,0469 và tập user đánh giá co từ 158.626 xuống 95.977 — minh chứng cho cảnh báo của [3]. R đảm nhiệm kiểm định thống kê như [5].
+Pipeline Big Data cho gợi ý phim chạy được trên Colab với Spark ALS/MostPopular, 3 split và xuất metrics; kiến trúc [2] được mô phỏng đúng lớp trên Colab và có pilot Dataproc 3 worker/HDFS RF=3 để chứng minh triển khai; chưa có fault injection node/master thật hay speedup đo được. Đo được hiện tượng đổi split làm NDCG ALS giảm 0,2581 → 0,0469 và tập user đánh giá co từ 158.626 xuống 95.977 — minh chứng cho cảnh báo của [3]. R đảm nhiệm kiểm định thống kê như [5].
 
 ### 5.2 Hướng mở rộng
 Phase B: TF-IDF fallback từ `genres`/`tags`, re-rank MMR/ε-greedy, đo chi phí cùng thiết bị. Phase C (môn Hệ thống gợi ý): RePlay đối soát metric, Kamae Spark→Keras, Flask REST thật và convergent validity offline↔online. Không hứa cụm thật hay API thật trong báo cáo Big Data này.
@@ -117,3 +117,6 @@ Phase B: TF-IDF fallback từ `genres`/`tags`, re-rank MMR/ε-greedy, đo chi ph
 - TLTK IEEE 5 bài + Harper & Konstan: `TLTK_Big_Data.tex`.
 - Truy vết số + cảnh báo artifact simulation: `Provenance_and_Checks.md`.
 - Output A3/A4 sẽ dán vào phụ lục sau khi chạy Colab: `metrics.csv/json`, `wilcoxon_summary.csv`, `ndcg_by_split.png`, `fault_injection_log.csv`, `replica_manifest.json`, `request_log.csv`, `run_manifest.json`.
+![Bằng chứng fault tolerance full 25M](../../runs/bigdata_gcp_fault_001/figures/fault_tolerance_timeline.png)
+
+> Hình trên được vẽ từ artifact thật trong `runs/bigdata_gcp_fault_001/`, không phải ảnh chụp UI. Bảng SHA256: [fault_tolerance_evidence.md](../../runs/bigdata_gcp_fault_001/fault_tolerance_evidence.md).

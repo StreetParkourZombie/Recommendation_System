@@ -46,3 +46,9 @@
 
 ## Ghi chú rerun 002
 Rerun dựng cluster từ đầu cho cùng anomaly ALS. Không có bằng chứng root cause; không đổi kết luận báo cáo. Một số bước export từng bị lỗi nested prefix/missing manifest; driver và Run_Guide đã sửa (`rsync`, `upload_list` có manifest).
+
+## 5. Phát hiện khi chuẩn bị fault test
+
+- `gcloud compute instances stop <worker>` không cô lập được lỗi DataNode: Dataproc MIG tự tạo worker thay thế (`Live datanodes 3 → 4`). Đây là VM-level auto-repair, không phải HDFS DataNode failover.
+- `systemctl stop hadoop-hdfs-datanode.service` bị tự start lại; cần `systemctl mask && stop` rồi `unmask && start`.
+- `hdfs fsck / -files -blocks -locations` trên full 25M trả output quá lớn làm Plink/gcloud crash `rc=3221225477`; dùng `fsck /` + `fsck <1 file>`.

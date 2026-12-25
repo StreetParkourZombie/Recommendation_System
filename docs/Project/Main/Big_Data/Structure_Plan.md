@@ -58,3 +58,13 @@ D:\Master Exers\Big Data\Recomendation_System\
 4. Luồng chạy + trace A7.
 5. Kết quả canonical; smoke/GCP làm phụ lục triển khai.
 6. Drawbacks + cleanup.
+
+## 4. Fault test scripts
+
+```
+docs/Project/Plans/Big_Data/
+├── Fault_Tolerance_Test_Plan.md
+├── fault_injection_run.py       driver A/B, export, cleanup
+├── fault_read_25m.py            đọc full /data/curated/ratings khi mất DataNode
+└── fault_shuffle_25m.py         shuffle full 25M cho NodeManager failure
+```

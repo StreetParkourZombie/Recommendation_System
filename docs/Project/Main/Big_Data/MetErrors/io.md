@@ -48,3 +48,9 @@ rclone copyto src r2:raw/ratings.csv \
 
 - `secrets/R2_Info.md` local, đã thêm `secrets/` vào `.gitignore`.
 - Kiểm tra: `git check-ignore -v secrets/R2_Info.md` sạch.
+
+## 7. `hdfs fsck / -files -blocks -locations` crash Plink
+
+- **Triệu chứng:** `gcloud compute ssh` thoát `rc=3221225477` sau khi in hàng ngàn dòng block location của full 25M.
+- **Nguyên nhân:** stdout quá lớn qua Plink/gcloud.cmd trên Windows.
+- **Cách sửa:** `hdfs dfsadmin -report` + `hdfs fsck /` + `hdfs fsck <1 file part-00000...> -files -blocks -locations`.

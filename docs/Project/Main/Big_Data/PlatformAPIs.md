@@ -48,3 +48,16 @@ Tài liệu ghi lại nền tảng thực tế đã dùng để không phải m�
 - `gcloud dataproc ssh` không tồn tại trong SDK 596; dùng `gcloud compute ssh ... --tunnel-through-iap`.
 - `gcloud dataproc jobs cancel` không có; dùng `jobs kill`.
 - Bash script chứa đường dẫn gcloud có dấu cách có thể fail; dùng Python `subprocess` list args.
+
+## 5. Systemd / HDFS admin đã dùng trong fault test
+
+| Lệnh | Mục đích |
+|---|---|
+| `systemctl list-units --type=service --all` | tự discovery unit DataNode/NodeManager |
+| `systemctl mask && systemctl stop <unit>` | cô lập daemon, tránh Dataproc tự start lại |
+| `systemctl unmask && systemctl start <unit>` | khôi phục |
+| `hdfs dfsadmin -report` | poll live DataNode / under-replicated |
+| `hdfs fsck /` | summary nhẹ, không crash stdout |
+| `gcloud compute instances stop/start` | dùng để quan sát MIG auto-repair, **không** làm DataNode failure test |
+
+Nguồn unit NodeManager: [31] https://cloud.google.com/dataproc/docs/support/spark-job-tuning

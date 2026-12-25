@@ -52,3 +52,15 @@
 | Repo | `docs/Project/Main/Big_Data/runs/bigdata_gcp_001/` |
 
 > ⚠️ Không ghi credential vào env/repo. `secrets/` đã ignore; `git check-ignore secrets/R2_Info.md` sạch.
+
+## 5. Fault test environment (đã cleanup)
+
+| Thành phần | Giá trị |
+|---|---|
+| Cluster | `bigdata-gcp-fault-001`, zone `asia-southeast1-c`, 3 worker |
+| Unit DataNode | `hadoop-hdfs-datanode.service` (tự discovery, mask/unmask) |
+| Unit NodeManager | `hadoop-yarn-nodemanager.service` (tự discovery, mask/unmask) |
+| Workload | full `ratings.csv` 25.000.095 dòng |
+| Guardrail | TTL 12h, idle=0, `--force`, `atexit` cleanup |
+
+> Không có outbound internet; mọi code/deps vẫn đi GCS staging. Cluster `bigdata-gcp-fault-001` đã xoá sau khi export artifact.

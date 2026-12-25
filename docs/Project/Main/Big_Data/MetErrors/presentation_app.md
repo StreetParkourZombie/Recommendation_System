@@ -39,3 +39,8 @@ Big Data không có app thật; phần này ghi lỗi trình bày/slide/báo cá
 
 - Không chạy script sinh slide bị lock PowerPoint trong project này.
 - Figure R: `figures/ndcg_by_split.png` thật, sinh bằng base graphics trên GCP; smoke có bản ggplot2 riêng. Không trộn hai PNG.
+
+## 7. Không nhầm VM auto-repair với DataNode failover
+
+- Khi stop worker VM, Dataproc thay worker mới (`Live datanodes 3 → 4`); không được gọi là "HDFS chịu lỗi DataNode".
+- Muốn nói DataNode failure phải tắt **daemon** (`hadoop-hdfs-datanode.service` đã mask) và capture `Live datanodes (2)` + `Under replicated > 0` + read full 25M OK.

@@ -38,3 +38,12 @@
 - Trục architecture-first: hệ thống → dữ liệu → Spark/HDFS/R → fault trace → artifact → rủi ro.
 - Độ đo đặt sau kiến trúc; canonical là số chính.
 - Không viết "cluster tăng tốc", "REST API thật", "NameNode HA" khi chưa có bằng chứng.
+
+## 3. Fault test full 25M
+
+- [x] Anh duyệt full 25M + topology 3 worker bám gap `Synthesis_Matrix.md` §2.
+- [x] Plan `Fault_Tolerance_Test_Plan.md`, script driver + helper, preflight.
+- [x] Chạy fault test `bigdata_gcp_fault_001`: baseline full 25M → stop DataNode daemon → read full 25M → recover → stop NodeManager → shuffle → export repo/R2 → xoá cluster.
+- [x] Verify C1–C5, C7–C8: **OK**. C6 (NameNode negative test) `NOT_RUN_NO_HA`. Không đổi canonical.
+
+> Không chạy 4 worker / NameNode stop khi chưa có duyệt riêng.

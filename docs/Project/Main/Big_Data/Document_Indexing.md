@@ -47,3 +47,13 @@
 | `docs/Project/Plans/Big_Data/bigdata_gcp_pipeline.ipynb` | Notebook GCP variant |
 | `docs/Project/Main/Big_Data/runs/bigdata_gcp_001/` | 15 artifact GCP thật |
 | `docs/Project/Main/Big_Data/runs/bigdata_colab_sim_002/` | 17 artifact smoke |
+
+## Related fault-tolerance test files
+
+| Đường dẫn | Vai trò |
+|---|---|
+| `docs/Project/Plans/Big_Data/Fault_Tolerance_Test_Plan.md` | Plan full 25M, scenario A/B/C, C1–C8, auto-repair/mask notes |
+| `docs/Project/Plans/Big_Data/fault_injection_run.py` | Driver dựng cluster, inject, export, cleanup |
+| `docs/Project/Plans/Big_Data/fault_read_25m.py` | Đọc full 25M trong lúc mất DataNode |
+| `docs/Project/Plans/Big_Data/fault_shuffle_25m.py` | Shuffle full 25M cho scenario NodeManager |
+| `docs/Project/Main/Big_Data/runs/bigdata_gcp_fault_001/` | Artifact fault test full 25M đã chốt (A/B OK, C not run) |

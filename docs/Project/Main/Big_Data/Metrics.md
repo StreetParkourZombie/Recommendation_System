@@ -81,3 +81,7 @@
 
 ## GCP rerun 002
 `runs/bigdata_gcp_002/`: 546.660 dòng metric, 25.000.095 dòng validate, 0 reject, 3 DataNode, 0 under-replicated, R output thật. ALS NDCG vẫn gần 0; không dùng làm số hiệu năng.
+
+## 6. Fault test full 25M (chưa có số)
+
+`bigdata_gcp_fault_001` **DONE**: A/B OK. Bằng chứng: 2 DataNode / 1023 under-replicated / 0 missing; đọc full 25M `DONE`; NodeManager stop + shuffle full 25M `DONE` có `Lost|Retrying|FetchFailed`. Đây là số kiểm chứng chịu lỗi, **không phải số hiệu năng** và không thay canonical table.

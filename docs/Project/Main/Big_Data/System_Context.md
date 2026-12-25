@@ -67,3 +67,10 @@ GCS staging → local → r2:runs/bigdata_gcp_001/
 - Tên đề tài A2: **Thiết kế kiến trúc chịu lỗi có truy vết cho hệ gợi ý bằng mô phỏng Spark-HDFS trên MovieLens**.
 
 Xem [Architecture.md](Architecture.md), [Metrics.md](Metrics.md), [Synthesis_Matrix.md](Synthesis_Matrix.md).
+
+## 6. Fault test full 25M (DONE)
+
+- Anh duyệt chạy fault test **full 25M** để trả lời trực tiếp câu hỏi DataNode/NodeManager/NameNode xử lý lỗi thế nào, vẫn bám gap `Synthesis_Matrix.md` §2.
+- Cluster riêng `bigdata-gcp-fault-001`, 3 worker, zone c, run `bigdata_gcp_fault_001`.
+- Phát hiện quan trọng: Dataproc MIG tự sửa VM (`stop w-0` → worker mới); vì vậy inject phải nhắm vào daemon HDFS/YARN với `mask && stop`.
+- Kết quả: A OK (2 DataNode, 1023 under-rep, read 25.000.095 dòng OK, hồi phục 3/0); B OK (NodeManager stop, shuffle full 25M DONE có Lost/Retrying/FetchFailed); C `NOT_RUN_NO_HA`. Artifact + cleanup xong.

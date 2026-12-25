@@ -5,6 +5,7 @@ Dựng cluster mới, stage dữ liệu, submit job, export artifact lên R2/rep
 Không in secret. Mọi credential R2 nằm ở local rclone config.
 """
 import argparse
+import atexit
 import json
 import shutil
 import subprocess
@@ -27,9 +28,10 @@ PROPERTIES = ("hdfs:dfs.replication=3,hdfs:dfs.blocksize=134217728,"
               "spark:spark.network.timeout=300s,spark:spark.executor.heartbeatInterval=30s")
 
 
-def sh(args, timeout=1800, check=True, stdin_data=None):
-    printable = " ".join(a if " " not in a else repr(a) for a in args)
-    print(f"$ {printable}", flush=True)
+def sh(args, timeout=1800, check=True, stdin_data=None, log=True):
+    if log:
+        printable = " ".join(a if " " not in a else repr(a) for a in args)
+        print(f"$ {printable}", flush=True)
     p = subprocess.run(args, input=stdin_data, capture_output=True, text=True, timeout=timeout)
     if check and p.returncode != 0:
         raise RuntimeError(f"FAILED rc={p.returncode}\nSTDOUT:\n{p.stdout[-2000:]}\nSTDERR:\n{p.stderr[-2000:]}")
@@ -45,27 +47,66 @@ def main():
     ap.add_argument("--run-id", default="bigdata_gcp_002")
     ap.add_argument("--cluster", default="bigdata-gcp-002")
     ap.add_argument("--skip-cleanup", action="store_true", help="Giữ cluster để debug tay")
+    ap.add_argument("--force", action="store_true",
+                    help="Cho phép ghi đè local scratch/repo artifact và xoá cluster cùng tên")
+    ap.add_argument("--preflight-only", action="store_true",
+                    help="Chỉ kiểm tra read-only; không tạo/xoá resource")
     args = ap.parse_args()
     RUN, CLUSTER = args.run_id, args.cluster
     master = f"{CLUSTER}-m"
     local_run = SCRATCH / "gcp_runs" / RUN
-    if local_run.exists():
-        shutil.rmtree(local_run)
-    local_run.mkdir(parents=True, exist_ok=True)
+    repo_dst = REPO / "docs/Project/Main/Big_Data/runs" / RUN
+    py = REPO / "docs/Project/Plans/Big_Data/bigdata_gcp_pipeline.py"
+    nb = REPO / "docs/Project/Plans/Big_Data/bigdata_gcp_pipeline.ipynb"
+    rscript = REPO / "docs/Project/Plans/Big_Data/analysis_gcp.R"
 
     print(f"RUN_ID={RUN} CLUSTER={CLUSTER} BUCKET={BUCKET}", flush=True)
 
-    # 0. Preflight
-    sh([GC, "auth", "print-access-token"], timeout=120)  # chỉ verify, không print token
-    sh([GC, "dataproc", "clusters", "list", f"--project={PROJECT}", f"--region={REGION}",
-        "--format=value(clusterName,status.state)"], timeout=120)
-
-    # 1. Recreate cluster from scratch
+    # 0. Read-only preflight
+    sh([GC, "auth", "print-access-token"], timeout=120)  # verify, không print token
+    proj = sh([GC, "config", "get-value", "project"], timeout=120).stdout.strip()
+    if proj != PROJECT:
+        raise RuntimeError(f"Sai project: {proj}; cần {PROJECT}")
+    apis = sh([GC, "services", "list", "--enabled", f"--project={PROJECT}",
+               "--format=value(config.name)"], timeout=120).stdout.splitlines()
+    for api in ("dataproc.googleapis.com", "billingbudgets.googleapis.com", "compute.googleapis.com"):
+        if api not in apis:
+            raise RuntimeError(f"API chưa enabled: {api}")
+    quotas = sh([GC, "compute", "regions", "describe", REGION, f"--project={PROJECT}",
+                 "--format=json"], timeout=120).stdout
+    qd = json.loads(quotas)
+    for q in qd.get("quotas", []):
+        if q.get("metric") in ("CPUS", "INSTANCES"):
+            print(f"QUOTA {q['metric']} limit={q.get('limit')} usage={q.get('usage')}", flush=True)
+    ba = sh([GC, "billing", "accounts", "list", "--format=value(name)"], timeout=120, log=False).stdout.strip().splitlines()
+    if not ba:
+        raise RuntimeError("Không thấy billing account")
+    budgets = sh([GC, "billing", "budgets", "list", f"--billing-account={ba[0]}",
+                  "--format=value(displayName)"], timeout=120, log=False).stdout
+    if "bigdata-recsys-pilot-600kVND" not in budgets:
+        raise RuntimeError("Budget alert chưa tồn tại")
+    for f in (RCLONE, RCONF, py, nb, rscript):
+        if not Path(f).is_file():
+            raise RuntimeError(f"Thiếu file cần thiết: {f}")
+    sh([RCLONE, "--config", RCONF, "lsd", "r2:"], timeout=120)
+    for obj in ("pilot/ratings.csv", "pilot/r-base-core.deb",
+                "pilot/bigdata_gcp_pipeline.py", "pilot/analysis_gcp.R"):
+        sh([GC, "storage", "ls", f"gs://{BUCKET}/{obj}"], timeout=120)
     existing = sh([GC, "dataproc", "clusters", "describe", CLUSTER, f"--project={PROJECT}",
                    f"--region={REGION}", "--format=value(status.state)"], check=False, timeout=120)
-    if existing.returncode == 0:
-        state = existing.stdout.strip().splitlines()[-1] if existing.stdout.strip() else "UNKNOWN"
-        print(f"Existing cluster state={state}; deleting before fresh create", flush=True)
+    exists = existing.returncode == 0
+    if (exists or local_run.exists() or repo_dst.exists()) and not args.force:
+        raise RuntimeError("Resource/artifact cùng tên đã tồn tại. Dùng --force nếu chắc chắn muốn ghi đè/xoá.")
+    print("PREFLIGHT_OK", flush=True)
+    if args.preflight_only:
+        print("PREFLIGHT_ONLY_DONE", flush=True)
+        return
+
+    if local_run.exists():
+        shutil.rmtree(local_run)
+    local_run.mkdir(parents=True, exist_ok=True)
+    if exists:
+        print(f"Existing cluster state={existing.stdout.strip()}; --force → deleting", flush=True)
         sh([GC, "dataproc", "clusters", "delete", CLUSTER, f"--project={PROJECT}",
             f"--region={REGION}", "--quiet"], timeout=900)
 
@@ -93,6 +134,15 @@ def main():
     else:
         raise RuntimeError("cluster not RUNNING after wait loop")
 
+    active = {"cluster": CLUSTER}
+    def emergency_cleanup():
+        if not active["cluster"] or args.skip_cleanup:
+            return
+        print("EMERGENCY_CLEANUP deleting cluster after failure", flush=True)
+        sh([GC, "dataproc", "clusters", "delete", active["cluster"],
+            f"--project={PROJECT}", f"--region={REGION}", "--quiet"], check=False, timeout=900)
+    atexit.register(emergency_cleanup)
+
     # 2. Capture browser endpoints while cluster is alive
     desc = jout(sh([GC, "dataproc", "clusters", "describe", CLUSTER, f"--project={PROJECT}",
                     f"--region={REGION}", "--format=json"], timeout=120))
@@ -108,9 +158,6 @@ def main():
     print(f"  saved -> {ep_file}", flush=True)
 
     # 3. Upload latest code/R script to staging bucket
-    py = REPO / "docs/Project/Plans/Big_Data/bigdata_gcp_pipeline.py"
-    nb = REPO / "docs/Project/Plans/Big_Data/bigdata_gcp_pipeline.ipynb"
-    rscript = REPO / "docs/Project/Plans/Big_Data/analysis_gcp.R"
     for src, name in [(py, "bigdata_gcp_pipeline.py"), (nb, "bigdata_gcp_pipeline.ipynb"),
                       (rscript, "analysis_gcp.R")]:
         sh([GC, "storage", "cp", str(src), f"gs://{BUCKET}/pilot/{name}"], timeout=300)
@@ -178,19 +225,24 @@ hdfs dfsadmin -report | head -25
         "--s3-chunk-size=100M", "--s3-upload-cutoff=100M"], timeout=900)
     r2list = sh([RCLONE, "--config", RCONF, "ls", f"r2:runs/{RUN}/"], timeout=300)
     (local_run / "r2_list.txt").write_text(r2list.stdout, encoding="utf-8")
-    repo_dst = REPO / "docs/Project/Main/Big_Data/runs" / RUN
     if repo_dst.exists():
         shutil.rmtree(repo_dst)
     shutil.copytree(local_run, repo_dst)
+    controls = {"browser_endpoints.json", "driver_output.txt", "job_id.txt", "r2_list.txt"}
     files = [p for p in repo_dst.rglob("*") if p.is_file()]
-    print("REPO_ARTIFACTS", len(files), "BYTES", sum(p.stat().st_size for p in files), flush=True)
-
+    job_files = [p for p in files if p.name not in controls]
+    mf = json.loads((repo_dst / "run_manifest.json").read_text(encoding="utf-8"))
     summary = {
         "run_id": RUN, "cluster": CLUSTER, "job_id": jid, "job_state": jstate,
-        "browser_endpoints": ports, "repo_artifacts": len(files),
+        "browser_endpoints": ports,
+        "job_artifacts": len(job_files),
+        "manifest_artifacts": len(mf.get("artifacts", [])),
+        "control_files": len(controls) + 1,  # + run_summary.json
+        "repo_files": len(files) + 1,        # + run_summary.json
         "repo_bytes": sum(p.stat().st_size for p in files),
         "r2_prefix": f"r2:runs/{RUN}/", "cluster_deleted": False,
     }
+    print("REPO_FILES", summary["repo_files"], "JOB_ARTIFACTS", summary["job_artifacts"], flush=True)
     (local_run / "run_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
 
     # 7. Cleanup
@@ -202,6 +254,7 @@ hdfs dfsadmin -report | head -25
         shutil.copy2(local_run / "run_summary.json", repo_dst / "run_summary.json")
         sh([RCLONE, "--config", RCONF, "copyto", str(local_run / "run_summary.json"),
             f"r2:runs/{RUN}/run_summary.json"], timeout=120)
+        active["cluster"] = None
         print("CLUSTER_DELETED", flush=True)
     print("DONE", flush=True)
 

@@ -50,3 +50,8 @@ Các lỗi dữ liệu/đường split gặp khi tái dùng project PPNCKH cho b
 | GCP | ml-25m | deployment proof |
 
 Không đưa số smoke 100k vào bảng canonical 25M.
+
+## 7. Fault test full 25M không dùng sample
+
+- Plan cũ từng đề xuất sample ~1M; anh duyệt **full 25M** để phù hợp yêu cầu kiểm chứng chặt.
+- Fault test dùng `/data/raw/ratings.csv` full 25.000.095 dòng, `/data/curated/ratings` full 25M; không trộn với số canonical/smoke/GCP 001/002.

@@ -160,6 +160,12 @@ Budget alert là **alerts-only**, không cap chi phí [5][6]; guardrail thật v
 
 Kết luận: lệnh tạo cluster đã dựng **nền tảng chịu lỗi thật** (3 DataNode + RF=3 + retry mặc định), nhưng **artifact A7 vẫn do notebook/run sinh**. Hai lớp phải ghi riêng trong báo cáo: "HDFS replication thật" vs "mô phỏng file-level".
 
+## 1g-0. Plan kiểm chứng chịu lỗi (chưa chạy)
+
+Chi tiết scenario stop DataNode, kill NodeManager/executor, negative test NameNode, tiêu chí C1–C8, chi phí và guardrail: [Fault_Tolerance_Test_Plan.md](Fault_Tolerance_Test_Plan.md).
+
+Tóm tắt giới hạn hiện tại: `bigdata_gcp_002` mới kiểm chứng cấu hình HDFS RF=3 (3 DataNode, 0 under-replicated, `Live_repl=3`) và artifact-level fallback; **chưa kill DataNode/executor/NameNode thật**, không có NameNode HA. Không chạy fault test khi chưa có duyệt riêng.
+
 ## 1g. Cách chạy gọn hơn: Jupyter trên cluster, xem từ local browser
 
 > Cách chạy end-to-end, cách mở Jupyter/Spark History/YARN trên browser và export artifact: [Run_Guide.md](../../Main/Big_Data/Run_Guide.md). Driver một lệnh: `docs/Project/Plans/Big_Data/run_gcp_pilot.py`.

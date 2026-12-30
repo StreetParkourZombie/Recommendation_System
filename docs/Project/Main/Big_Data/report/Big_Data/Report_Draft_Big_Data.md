@@ -120,3 +120,7 @@ Phase B: TF-IDF fallback từ `genres`/`tags`, re-rank MMR/ε-greedy, đo chi ph
 ![Bằng chứng fault tolerance full 25M](../../runs/bigdata_gcp_fault_001/figures/fault_tolerance_timeline.png)
 
 > Hình trên được vẽ từ artifact thật trong `runs/bigdata_gcp_fault_001/`, không phải ảnh chụp UI. Bảng SHA256: [fault_tolerance_evidence.md](../../runs/bigdata_gcp_fault_001/fault_tolerance_evidence.md).
+
+## Bằng chứng UI thật từ LIVE notebook 01 (`bigdata_gcp_003`, 2026-12-25)
+
+Chạy full `notebooks/Big_Data/01_Cluster_Pipeline.ipynb` LIVE (`DRY_RUN=False`, `CONFIRM_CLUSTER=True`, `BIGDATA_LIVE_STREAM=1`): **8/8 cell OK**, cluster `asia-southeast1-c`, Spark `application_1798194564146_0001` (`17:34:03 → 18:02:33`), 86 completed jobs / 155 completed stages, validation 25.000.095 dòng / 0 reject, manifest **14/14 khớp**. **9 ảnh UI thật** tại `runs/bigdata_gcp_003/screenshots/` (NameNode 3 Live Nodes / 0 under-rep, Spark History, YARN RM, GCP cluster detail, JupyterLab, Billing) + `screenshots/_redaction_check.md`. Không đổi canonical; ALS pilot anomaly không đưa vào §4.1.

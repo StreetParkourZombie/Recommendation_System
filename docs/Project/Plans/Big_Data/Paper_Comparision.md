@@ -64,7 +64,7 @@
 1. Dán 5 chuỗi IEEE trong `docs/References/Papers/BigData_Architecture/README.md` §2 vào mục `TLTK`. Dataset: Harper & Konstan, TIST 5(4), 2015, `10.1145/2827872`.
 2. Vẽ sơ đồ kiến trúc riêng (P10 Fig.1 + P8 Fig.5–8 làm nền), đưa vào C3.1.
 3. C2: viết CSLT từ P8 §2.5 + P10 §1; C3: pipeline + Spark/R từ C1, C2, P10 + sequence diagram; C4: số thật canonical từ `Metrics.md` §4 + P11 đối chiếu; luôn kèm "mô phỏng trên Colab, không đo scalability cụm thật" trừ khi có pilot GCP.
-4. Chạy `docs/Project/Plans/Big_Data/colab_simulated_pipeline.ipynb` (Run all) → `metrics.csv` → `analysis.R` → phụ lục.
+4. Chạy `scripts/Big_Data/colab_simulated_pipeline.ipynb` (Run all) → `metrics.csv` → `analysis.R` → phụ lục.
 5. Kiểm tra chéo: mọi số trong báo cáo truy về `runs/<run_id>/manifest.json` hoặc `reports/*.json`; không trích đường A.
 
 ### Phase B — cải tiến để sát bài hơn (nếu còn thời gian)

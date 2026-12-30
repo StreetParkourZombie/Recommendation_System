@@ -44,3 +44,8 @@ Big Data không có app thật; phần này ghi lỗi trình bày/slide/báo cá
 
 - Khi stop worker VM, Dataproc thay worker mới (`Live datanodes 3 → 4`); không được gọi là "HDFS chịu lỗi DataNode".
 - Muốn nói DataNode failure phải tắt **daemon** (`hadoop-hdfs-datanode.service` đã mask) và capture `Live datanodes (2)` + `Under replicated > 0` + read full 25M OK.
+
+## Cập nhật cấu trúc code & notebook (2026-12-25)
+
+- Script Dataproc/fault đã chuyển từ `docs/Project/Plans/Big_Data/` sang `scripts/Big_Data/`; thư mục plan chỉ giữ `.md`. Thư viện dùng chung ở `src/bigdata/`; giao diện thống nhất ở `notebooks/Big_Data/` (`00_Big_Data_Overview`, `01_Cluster_Pipeline`, `02_Fault_Tolerance`, mặc định `DRY_RUN=True`).
+- **Đã test full notebook 01 (6/6 cell `OK`)** trên artifact thật `bigdata_gcp_002` ở chế độ DRY-RUN replay: 113 dòng log real-time, `metrics.csv` 546.660 dòng, 4 biểu đồ SVG inline, R PNG pilot gắn nhãn *không đưa vào §4.1*, 0 lỗi. **Không tạo cluster**, không đổi bảng canonical.

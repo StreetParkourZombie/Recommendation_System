@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<rect width="100%" height="100%" fill="#121826"/>
+<text x="28" y="42" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="24" font-weight="bold">Sự kiện A7 journal</text>
+<text x="28" y="68" fill="#a0b2cd" font-family="Segoe UI,Arial" font-size="14">journal.ndjson</text>
+<rect x="180.0" y="315.0" width="47.4" height="45.0" rx="6" fill="rgb(80, 200, 140)"/>
+<text x="203.7" y="307.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">1</text>
+<text x="203.7" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">start</text>
+<rect x="239.4" y="315.0" width="47.4" height="45.0" rx="6" fill="rgb(245, 160, 70)"/>
+<text x="263.1" y="307.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">1</text>
+<text x="263.1" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">spark_started</text>
+<rect x="298.8" y="315.0" width="47.4" height="45.0" rx="6" fill="rgb(110, 170, 250)"/>
+<text x="322.5" y="307.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">1</text>
+<text x="322.5" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">curated_written</text>
+<rect x="358.2" y="315.0" width="47.4" height="45.0" rx="6" fill="rgb(220, 110, 150)"/>
+<text x="381.8" y="307.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">1</text>
+<text x="381.8" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">validation_written</text>
+<rect x="417.5" y="315.0" width="47.4" height="45.0" rx="6" fill="rgb(160, 140, 240)"/>
+<text x="441.2" y="307.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">1</text>
+<text x="441.2" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">splits_written</text>
+<rect x="476.9" y="90.0" width="47.4" height="270.0" rx="6" fill="rgb(120, 210, 210)"/>
+<text x="500.6" y="82.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">6</text>
+<text x="500.6" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">model_scored</text>
+<rect x="536.3" y="315.0" width="47.4" height="45.0" rx="6" fill="rgb(80, 200, 140)"/>
+<text x="560.0" y="307.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">1</text>
+<text x="560.0" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">metrics_exported</text>
+<rect x="595.7" y="315.0" width="47.4" height="45.0" rx="6" fill="rgb(245, 160, 70)"/>
+<text x="619.4" y="307.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">1</text>
+<text x="619.4" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">checkpoint_written</text>
+<rect x="655.1" y="315.0" width="47.4" height="45.0" rx="6" fill="rgb(110, 170, 250)"/>
+<text x="678.8" y="307.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">1</text>
+<text x="678.8" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">fault_injected</text>
+<rect x="714.5" y="225.0" width="47.4" height="135.0" rx="6" fill="rgb(220, 110, 150)"/>
+<text x="738.2" y="217.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">3</text>
+<text x="738.2" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">request_served</text>
+<rect x="773.8" y="315.0" width="47.4" height="45.0" rx="6" fill="rgb(160, 140, 240)"/>
+<text x="797.5" y="307.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">1</text>
+<text x="797.5" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">hdfs_report_written</text>
+<rect x="833.2" y="315.0" width="47.4" height="45.0" rx="6" fill="rgb(120, 210, 210)"/>
+<text x="856.9" y="307.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">1</text>
+<text x="856.9" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">r_finished</text>
+<rect x="892.6" y="315.0" width="47.4" height="45.0" rx="6" fill="rgb(80, 200, 140)"/>
+<text x="916.3" y="307.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">1</text>
+<text x="916.3" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">finished</text>
+<line x1="180" y1="360" x2="940" y2="360" stroke="#7896c8" stroke-width="2"/>
+</svg>

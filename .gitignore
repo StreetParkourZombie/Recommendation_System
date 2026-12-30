@@ -1,9 +1,13 @@
 # Tài liệu riêng
 docs/References
 docs/Project/Main/Notes
+docs/Project/Main/Big_Data/report/References
 
 # Credentials / secrets — KHÔNG commit
 secrets/
+
+# Skills directory (managed separately)
+skills/
 
 # ---- Python ----
 __pycache__/

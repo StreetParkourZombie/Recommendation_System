@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="430" viewBox="0 0 1400 430">
+<rect width="100%" height="100%" fill="#121826"/>
+<text x="40" y="42" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="24" font-weight="bold">Fault tolerance timeline — full MovieLens 25M</text>
+<text x="40" y="68" fill="#a0b2cd" font-family="Segoe UI,Arial" font-size="14">nguồn bigdata_gcp_fault_002 | số thực tế từ reports/*.txt</text>
+<rect x="40.0" y="120" width="424.0" height="240" rx="16" fill="#1e283e" stroke="rgb(80, 200, 140)" stroke-width="3"/>
+<text x="58.0" y="156" fill="rgb(80, 200, 140)" font-family="Segoe UI,Arial" font-size="18" font-weight="bold">BASELINE</text>
+<text x="58.0" y="194" fill="#e1e8f5" font-family="Segoe UI,Arial" font-size="15">Live: None</text>
+<text x="58.0" y="224" fill="#e1e8f5" font-family="Segoe UI,Arial" font-size="15">Under: None</text>
+<text x="58.0" y="254" fill="#e1e8f5" font-family="Segoe UI,Arial" font-size="15">Missing: None</text>
+<line x1="468.0" y1="240.0" x2="484.0" y2="240.0" stroke="#7896c8" stroke-width="4"/>
+<polygon points="488.0,240.0 476.0,232.0 476.0,248.0" fill="#7896c8"/>
+<rect x="488.0" y="120" width="424.0" height="240" rx="16" fill="#1e283e" stroke="rgb(245, 160, 70)" stroke-width="3"/>
+<text x="506.0" y="156" fill="rgb(245, 160, 70)" font-family="Segoe UI,Arial" font-size="18" font-weight="bold">A: DATANODE STOP</text>
+<text x="506.0" y="194" fill="#e1e8f5" font-family="Segoe UI,Arial" font-size="15">Live: None</text>
+<text x="506.0" y="224" fill="#e1e8f5" font-family="Segoe UI,Arial" font-size="15">Under: None</text>
+<text x="506.0" y="254" fill="#e1e8f5" font-family="Segoe UI,Arial" font-size="15">Missing: None</text>
+<text x="506.0" y="284" fill="#e1e8f5" font-family="Segoe UI,Arial" font-size="15">Read full 25M: DONE</text>
+<line x1="916.0" y1="240.0" x2="932.0" y2="240.0" stroke="#7896c8" stroke-width="4"/>
+<polygon points="936.0,240.0 924.0,232.0 924.0,248.0" fill="#7896c8"/>
+<rect x="936.0" y="120" width="424.0" height="240" rx="16" fill="#1e283e" stroke="rgb(110, 170, 250)" stroke-width="3"/>
+<text x="954.0" y="156" fill="rgb(110, 170, 250)" font-family="Segoe UI,Arial" font-size="18" font-weight="bold">A: RECOVERED</text>
+<text x="954.0" y="194" fill="#e1e8f5" font-family="Segoe UI,Arial" font-size="15">Live: None</text>
+<text x="954.0" y="224" fill="#e1e8f5" font-family="Segoe UI,Arial" font-size="15">Under: None</text>
+</svg>

@@ -22,7 +22,7 @@
 
 | Thành phần | Giá trị |
 |---|---|
-| Notebook | `docs/Project/Plans/Big_Data/colab_simulated_pipeline.ipynb` |
+| Notebook | `scripts/Big_Data/colab_simulated_pipeline.ipynb` |
 | Drive copy | v25, 22 cell |
 | Run ID | `bigdata_colab_sim_002` |
 | Dataset | `ml-latest-small`, 100.836 dòng |
@@ -64,3 +64,12 @@
 | Guardrail | TTL 12h, idle=0, `--force`, `atexit` cleanup |
 
 > Không có outbound internet; mọi code/deps vẫn đi GCS staging. Cluster `bigdata-gcp-fault-001` đã xoá sau khi export artifact.
+
+## Cập nhật cấu trúc code & notebook (2026-12-25)
+
+- Script Dataproc/fault đã chuyển từ `docs/Project/Plans/Big_Data/` sang `scripts/Big_Data/`; thư mục plan chỉ giữ `.md`. Thư viện dùng chung ở `src/bigdata/`; giao diện thống nhất ở `notebooks/Big_Data/` (`00_Big_Data_Overview`, `01_Cluster_Pipeline`, `02_Fault_Tolerance`, mặc định `DRY_RUN=True`).
+- **Đã test full notebook 01 (6/6 cell `OK`)** trên artifact thật `bigdata_gcp_002` ở chế độ DRY-RUN replay: 113 dòng log real-time, `metrics.csv` 546.660 dòng, 4 biểu đồ SVG inline, R PNG pilot gắn nhãn *không đưa vào §4.1*, 0 lỗi. **Không tạo cluster**, không đổi bảng canonical.
+
+## Bằng chứng UI thật từ LIVE notebook 01 (`bigdata_gcp_003`, 2026-12-25)
+
+Chạy full `notebooks/Big_Data/01_Cluster_Pipeline.ipynb` LIVE (`DRY_RUN=False`, `CONFIRM_CLUSTER=True`, `BIGDATA_LIVE_STREAM=1`): **8/8 cell OK**, cluster `asia-southeast1-c`, Spark `application_1798194564146_0001` (`17:34:03 → 18:02:33`), 86 completed jobs / 155 completed stages, validation 25.000.095 dòng / 0 reject, manifest **14/14 khớp**. **9 ảnh UI thật** tại `runs/bigdata_gcp_003/screenshots/` (NameNode 3 Live Nodes / 0 under-rep, Spark History, YARN RM, GCP cluster detail, JupyterLab, Billing) + `screenshots/_redaction_check.md`. Không đổi canonical; ALS pilot anomaly không đưa vào §4.1.

@@ -32,7 +32,7 @@ test -f "$R" && test -f "$C" && "$R" --config "$C" lsd r2:
 **Preflight read-only (không tạo/xoá resource):**
 
 ```bash
-python "D:/Master Exers/Big Data/Recomendation_System/docs/Project/Plans/Big_Data/run_gcp_pilot.py"   --run-id bigdata_gcp_003 --cluster bigdata-gcp-003 --force --preflight-only
+python "D:/Master Exers/Big Data/Recomendation_System/scripts/Big_Data/run_gcp_pilot.py"   --run-id bigdata_gcp_003 --cluster bigdata-gcp-003 --force --preflight-only
 ```
 
 > Mặc định driver **từ chối** nếu cluster/scratch/repo cùng `run_id` đã tồn tại. Chỉ thêm `--force` khi chắc chắn muốn ghi đè. Nếu driver lỗi giữa chừng, `atexit` tự xoá cluster trừ khi có `--skip-cleanup`; vẫn phải kiểm tra tay: `gcloud dataproc clusters list --project=master-degree-518211 --region=asia-southeast1`. Budget alert chỉ cảnh báo, không cap spend.
@@ -44,7 +44,7 @@ python "D:/Master Exers/Big Data/Recomendation_System/docs/Project/Plans/Big_Dat
 Từ bất kỳ terminal nào:
 
 ```bash
-python "D:/Master Exers/Big Data/Recomendation_System/docs/Project/Plans/Big_Data/run_gcp_pilot.py" \
+python "D:/Master Exers/Big Data/Recomendation_System/scripts/Big_Data/run_gcp_pilot.py" \
   --run-id bigdata_gcp_002 \
   --cluster bigdata-gcp-002
 ```
@@ -159,7 +159,7 @@ gcloud services enable dataproc.googleapis.com billingbudgets.googleapis.com com
 ### Bước 1 — Tạo cụm
 
 ```bash
-bash "D:/Master Exers/Big Data/Recomendation_System/docs/Project/Plans/Big_Data/cluster_create.sh"
+bash "D:/Master Exers/Big Data/Recomendation_System/scripts/Big_Data/cluster_create.sh"
 ```
 
 > Script này review-only. Nếu dùng bản driver ở mục 2 thì không cần chạy tay.
@@ -267,7 +267,7 @@ gcloud dataproc clusters delete bigdata-gcp-002 \
 Xem `docs/Project/Plans/Big_Data/Fault_Tolerance_Test_Plan.md`. Lệnh khi đã duyệt:
 
 ```bash
-python "D:/Master Exers/Big Data/Recomendation_System/docs/Project/Plans/Big_Data/fault_injection_run.py"   --run-id bigdata_gcp_fault_001 --cluster bigdata-gcp-fault-001   --workers 3 --zone asia-southeast1-c --force
+python "D:/Master Exers/Big Data/Recomendation_System/scripts/Big_Data/fault_injection_run.py"   --run-id bigdata_gcp_fault_001 --cluster bigdata-gcp-fault-001   --workers 3 --zone asia-southeast1-c --force
 ```
 
 | Triệu chứng | Xử lý |
@@ -276,3 +276,19 @@ python "D:/Master Exers/Big Data/Recomendation_System/docs/Project/Plans/Big_Dat
 | `hadoop-hdfs-datanode.service` tự active lại | `systemctl mask <unit> && systemctl stop <unit>`, recovery `unmask && start` |
 | `rc=3221225477` khi `hdfs fsck / -files -blocks -locations` | output quá lớn; dùng `fsck /` + `fsck <1 part file>` |
 > Để có **screenshot UI thật** (Spark History / YARN RM), dựng lại fault cluster với `--skip-cleanup`, mở link từ `browser_endpoints.json`, chụp rồi mới xoá tay. Hiện tại có [sơ đồ bằng chứng từ artifact thật](runs/bigdata_gcp_fault_001/figures/fault_tolerance_timeline.png) và [bảng SHA256](runs/bigdata_gcp_fault_001/fault_tolerance_evidence.md).
+
+## Bằng chứng UI thật từ LIVE notebook 01 (`bigdata_gcp_003`, 2026-12-25)
+
+Chạy full `notebooks/Big_Data/01_Cluster_Pipeline.ipynb` LIVE (`DRY_RUN=False`, `CONFIRM_CLUSTER=True`, `BIGDATA_LIVE_STREAM=1`): **8/8 cell OK**, cluster `asia-southeast1-c`, Spark `application_1798194564146_0001` (`17:34:03 → 18:02:33`), 86 completed jobs / 155 completed stages, validation 25.000.095 dòng / 0 reject, manifest **14/14 khớp**. **9 ảnh UI thật** tại `runs/bigdata_gcp_003/screenshots/` (NameNode 3 Live Nodes / 0 under-rep, Spark History, YARN RM, GCP cluster detail, JupyterLab, Billing) + `screenshots/_redaction_check.md`. Không đổi canonical; ALS pilot anomaly không đưa vào §4.1.
+
+## 5. Dùng thử hệ thống gợi ý (Web UI local, không cloud)
+Sau khi có artifact (`bigdata_gcp_fault_002` hoặc `bigdata_gcp_003`), chạy:
+```bash
+python scripts/Big_Data/serve_recsys.py --run bigdata_gcp_fault_002 --port 8765
+# mở http://127.0.0.1:8765/?run=bigdata_gcp_fault_002
+```
+- Nhập `userId` (1..162541, gợi ý thử `1`, `148`, `243`, `392`, `6109`) → 10 phim **MostPopular chưa đánh giá** + số lượt đánh giá trên 25M + NDCG@10 của chính user từ `metrics.csv`.
+- Nút **So sánh model** → mean NDCG@10, có ghi chú tách canonical ALS 0,2581 vs pilot anomaly.
+- Nút **A7: Simulate lỗi → Replica** → đọc `replica/metrics.json` đối chiếu `replica_manifest.json`, ghi `ui_request_log.csv`.
+- Tạo lại cache nếu cần: `python scripts/Big_Data/serving/build_serving_cache.py`.
+- **Không train lại, không tạo VM, không bloom/filter online**; UI là lớp phục vụ tối giản trên batch artifact. Ảnh chứng minh: `runs/bigdata_gcp_fault_002/screenshots/09_recsys_web_ui.png`.

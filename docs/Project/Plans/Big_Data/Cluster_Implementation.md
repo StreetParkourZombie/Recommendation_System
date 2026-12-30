@@ -168,7 +168,7 @@ Tóm tắt giới hạn hiện tại: `bigdata_gcp_002` mới kiểm chứng c�
 
 ## 1g. Cách chạy gọn hơn: Jupyter trên cluster, xem từ local browser
 
-> Cách chạy end-to-end, cách mở Jupyter/Spark History/YARN trên browser và export artifact: [Run_Guide.md](../../Main/Big_Data/Run_Guide.md). Driver một lệnh: `docs/Project/Plans/Big_Data/run_gcp_pilot.py`.
+> Cách chạy end-to-end, cách mở Jupyter/Spark History/YARN trên browser và export artifact: [Run_Guide.md](../../Main/Big_Data/Run_Guide.md). Driver một lệnh: `scripts/Big_Data/run_gcp_pilot.py`.
 
 **Khuyên dùng (đường ngắn):** cài optional component `JUPYTER` + bật Component Gateway ngay lúc tạo cluster [23][24]. Anh mở link Jupyter/JupyterLab trong Cloud Console bằng browser local, chạy từng cell và nhìn output/Spark UI trực tiếp — không cần submit script riêng, không scp notebook mỗi lần. Notebook được lưu trong staging bucket của Dataproc (chỉ vài MB) [23]; raw data vẫn staging 1 lần bằng `gcloud compute scp` vào HDFS.
 

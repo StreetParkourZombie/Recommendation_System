@@ -1,65 +1,64 @@
 \begin{thebibliography}{10}
 
-\bibitem{ji2023leakage}
-Y.~Ji, A.~Sun, J.~Zhang, and C.~Li, ``A critical study on data leakage in
-  recommender system offline evaluation,'' {\em ACM Transactions on Information
-  Systems}, vol.~41, pp.~1--31, May 2023.
+\bibitem{liu2022convnet}
+Z.~Liu, H.~Mao, C.-Y. Wu, C.~Feichtenhofer, T.~Darrell, and S.~Xie, ``A
+  {ConvNet} for the 2020s,'' in {\em Proceedings of the IEEE/CVF Conference on
+  Computer Vision and Pattern Recognition (CVPR)}, pp.~11976--11986, IEEE, June
+  2022.
 
-\bibitem{daniil2024bias}
-S.~Daniil {\em et~al.}, ``Reproducing popularity bias in recommendation: The
-  effect of evaluation strategies,'' {\em ACM Transactions on Recommender
-  Systems}, vol.~2, pp.~1--24, Mar. 2024.
+\bibitem{amff2026}
+W.~Zhang {\em et~al.}, ``Adaptive multi-layer feature fusion network based on
+  {ConvNeXtV2-B} for medical image classification,'' {\em Bioengineering},
+  vol.~13, no.~9, p.~983, 2026.
 
-\bibitem{gusak2025split}
-D.~Gusak, A.~Volodkevich, A.~Klenitskiy, A.~Vasilev, and E.~Frolov, ``Time to
-  split: Exploring data splitting strategies for offline evaluation of
-  sequential recommenders,'' in {\em Proceedings of the 19th ACM Conference on
-  Recommender Systems}, RecSys '25, (Vienna, Austria), pp.~874--883,
-  Association for Computing Machinery, Sept. 2025.
+\bibitem{samc2026}
+C.~Li {\em et~al.}, ``A spatial adaptive multi-scale {ConvNeXt} framework for
+  retinal {OCT} classification,'' {\em Frontiers in Artificial Intelligence},
+  vol.~9, p.~1898978, 2026.
 
-\bibitem{parajuli2026validity}
-S.~Parajuli, S.~V. Barenji, and M.~D. Ekstrand, ``On the convergent validity of
-  offline evaluation designs for recommender systems,'' in {\em Proceedings of
-  the 20th ACM Conference on Recommender Systems}, RecSys '26, pp.~410--418,
-  Association for Computing Machinery, Sept. 2026.
+\bibitem{ctrlf2024}
+H.~Sherif {\em et~al.}, ``Pairing convolution with transformer: Multi-level
+  feature cross-attention and representation learning fusion,'' {\em arXiv
+  preprint arXiv:2407.06673}, 2024.
 
-\bibitem{harper2015movielens}
-F.~M. Harper and J.~A. Konstan, ``The {MovieLens} datasets: History and
-  context,'' {\em ACM Transactions on Interactive Intelligent Systems}, vol.~5,
-  pp.~1--19, Dec. 2015.
+\bibitem{hconvnext2026}
+A.~M. Gaber {\em et~al.}, ``A novel hybrid transformer-based framework for
+  multi-class brain tumor classification using {MRI},'' {\em Scientific
+  Reports}, vol.~16, p.~63915, 2026.
 
-\bibitem{chen2023bias}
-J.~Chen, H.~Dong, X.~Wang, F.~Feng, M.~Wang, and X.~He, ``Bias and debias in
-  recommender system: A survey and future directions,'' {\em ACM Transactions
-  on Information Systems}, vol.~41, no.~3, pp.~1--39, 2023.
+\bibitem{fpt2020}
+D.~Zhang {\em et~al.}, ``Feature pyramid transformer,'' in {\em Proceedings of
+  the European Conference on Computer Vision (ECCV)}, pp.~323--339, Springer,
+  2020.
 
-\bibitem{klimashevskaia2024survey}
-A.~Klimashevskaia, D.~Jannach, M.~Elahi, and C.~Trattner, ``A survey on
-  popularity bias in recommender systems,'' {\em User Modeling and User-Adapted
-  Interaction}, vol.~34, no.~5, pp.~1777--1834, 2024.
+\bibitem{uagf2026}
+D.-T. Le {\em et~al.}, ``Enhancing skin lesion classification via
+  uncertainty-guided adaptive gated fusion of multiple backbones,'' {\em Expert
+  Systems with Applications}, vol.~261, p.~133657, 2026.
 
-\bibitem{meehan2025coldstart}
-G.~Meehan and J.~Pauwels, ``On inherited popularity bias in cold-start item
-  recommendation,'' in {\em Proceedings of the 19th ACM Conference on
-  Recommender Systems}, RecSys '25, (Vienna, Austria), pp.~1--6, Association
-  for Computing Machinery, Sept. 2025.
+\bibitem{panicker2026}
+A.~Panicker {\em et~al.}, ``Adaptive dual backbone feature fusion with compact
+  latent representation learning,'' {\em Discover Applied Sciences}, vol.~8,
+  p.~1989, 2026.
 
-\bibitem{shi2023relieving}
-X.~Shi, Q.~Liu, H.~Xie, D.~Wu, B.~Peng, M.~Shang, and D.~Lian, ``Relieving
-  popularity bias in interactive recommendation: A diversity-novelty-aware
-  reinforcement learning approach,'' {\em ACM Transactions on Information
-  Systems}, vol.~42, no.~2, pp.~1--30, 2023.
+\bibitem{dbcanet2026}
+K.~Zhang {\em et~al.}, ``{DBCANet}: A dual-branch cross-attention network for
+  classification of tympanic membrane conditions,'' {\em Scientific Reports},
+  vol.~16, p.~70158, 2026.
 
-\bibitem{tamm2021quality}
-Y.-M. Tamm, R.~Damdinov, and A.~Vasilev, ``Quality metrics in recommender
-  systems: Do we calculate metrics consistently?,'' in {\em Proceedings of the
-  15th ACM Conference on Recommender Systems}, RecSys '21, pp.~708--713,
-  Association for Computing Machinery, Sept. 2021.
+\bibitem{vidu_tapchi}
+T.~H. Nguyen, Q.~T. Minh, and V.~H. Tran, ``Demand forecasting using {LSTM}
+  networks with seasonal decomposition in retail supply chains,'' {\em IEEE
+  Access}, vol.~9, pp.~45678--45689, Apr. 2021.
 
-\bibitem{meng2020splitting}
-Z.~Meng, R.~McCreadie, C.~Macdonald, and I.~Ounis, ``Exploring data splitting
-  strategies for the evaluation of recommendation models,'' in {\em Proceedings
-  of the 14th ACM Conference on Recommender Systems}, RecSys '20, pp.~681--686,
-  Association for Computing Machinery, Sept. 2020.
+\bibitem{vidu_website}
+{Google LLC}, ``{TensorFlow} documentation: Core {API} and tutorials.''
+  [Online]. Available: \url{https://www.tensorflow.org/}, Dec. 2023.
+\newblock [Accessed: Jan. 10, 2026].
+
+\bibitem{vidu_baocao}
+J.~Achiam, S.~Adler, S.~Agarwal, L.~Ahmad, I.~Akkaya, {\em et~al.}, ``{GPT-4}
+  technical report,'' Research Technical Report arXiv:2303.08774 [cs.CL],
+  OpenAI Inc., San Francisco, CA, USA, Mar. 2023.
 
 \end{thebibliography}

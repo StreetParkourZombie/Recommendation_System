@@ -47,7 +47,7 @@ Báo cáo Big Data gồm C1--C5 theo `docs/Project/Main/Big_Data/report/Big_Data
 | `Exploration/06_Venue_Reputation_CORE_SCImago.md`                                                                           | CORE/ICORE vs SCImago; cách trình bày an toàn.                                                                                                                                                                                              |
 | `Exploration/07_RePlay_Replacement.md`                                                                                      | Bằng chứng đổi P9 → P14, phương án dự phòng.                                                                                                                                                                                          |
 | `docs/Project/Main/Research_Methods/Metrics.md`                                                                             | Số thật của project, run canonical, C/D/E-fix.                                                                                                                                                                                               |
-| `docs/Project/Plans/Big_Data/colab_simulated_pipeline.ipynb` → `notebooks/Big_Data/colab/colab_simulated_pipeline.ipynb` | 22 cell, HDFS giả lập → Spark ALS/MostPopular → `metrics.json`. File hiện còn ở `docs/Project/Plans/Big_Data`; cần dời vào thư mục Colab và tạo generator `scripts/Big_Data/generate_notebook_colab_simulated_pipeline.py`. |
+| `scripts/Big_Data/colab_simulated_pipeline.ipynb` → `notebooks/Big_Data/colab/colab_simulated_pipeline.ipynb` | 22 cell, HDFS giả lập → Spark ALS/MostPopular → `metrics.json`. File hiện còn ở `docs/Project/Plans/Big_Data`; cần dời vào thư mục Colab và tạo generator `scripts/Big_Data/generate_notebook_colab_simulated_pipeline.py`. |
 | `scripts/Research_Methods/generate_notebook_00.py` ... `generate_notebook_13.py`                                          | Mẫu generator 14 notebook PPNCKH; dùng làm chuẩn để tạo generator Big Data.                                                                                                                                                              |
 | `notebooks/Research_Methods/`, `scripts/Research_Methods/`                                                                | Artifact PPNCKH; giữ nguyên trong phần riêng.                                                                                                                                                                                               |
 
@@ -70,7 +70,7 @@ scripts/
 ```
 
 Quy ước sinh notebook: generator tự tạo thư mục đích, ghi JSON notebook, không đọc file `.ipynb` cũ; mỗi thay đổi cell phải sửa generator rồi chạy lại; kiểm tra output bằng `json.load` và số cell.
-| `docs/Project/Plans/Big_Data/analysis.R` | Wilcoxon cặp + Spearman + ggplot2; chờ chạy thật. |
+| `scripts/Big_Data/analysis.R` | Wilcoxon cặp + Spearman + ggplot2; chờ chạy thật. |
 | `docs/Project/Main/Big_Data/report/Big_Data/figures/Report_Guide.png` (tham chiếu cũ; file không còn trong repo) | Khung chương báo cáo. |
 | `docs/References/HUFLIT/Big Data/Master_Degree/1.Itroduction_VTHT.pdf` | Reliability, high fault tolerance, RDD chịu lỗi. |
 | `docs/References/HUFLIT/Big Data/Master_Degree/2.BasicHadoop_VTHT.pdf` | NameNode/DataNode/Secondary NameNode; JobTracker retry; TaskTracker reschedule. |

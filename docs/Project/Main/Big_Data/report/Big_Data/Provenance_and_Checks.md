@@ -51,3 +51,8 @@ Run `bigdata_colab_sim_002` dùng **ml-latest-small (100.836 dòng)** để ch�
 3. Mọi artifact A7 ghi vào `project_recsys/runs/<run_id>/`; replica/node/rack là **logic giả lập bằng file**, không HDFS thật; request simulation không phải HTTP/API thật.
 4. Sau R, cell cuối copy `wilcoxon_summary.csv` + `ndcg_by_split.png` vào `runs/<run_id>/R/` và refresh `run_manifest.json`.
 5. Không viết "đã chạy", "fault tolerance thật", "API thật" khi mới chỉ có code/mô phỏng.
+
+## Bổ sung kiểm tra manifest 2026-12-25
+
+- Khi chạy full `01_Cluster_Pipeline.ipynb` (DRY-RUN replay), cell manifest phát hiện `runs/bigdata_gcp_002/run_manifest.json` lệch hash `journal.ndjson` — cùng cơ chế với `bigdata_gcp_fault_001`: manifest hash 19 dòng đầu, dòng `finished` append sau.
+- Đã cập nhật hash thực `21fb794b...` cho 002 (repo + R2); 14/14 artifact khớp. Sửa `scripts/Big_Data/bigdata_gcp_pipeline.py` gọi `log_event("finished")` **trước** khi dựng `arts`/manifest để các run sau không lệch.

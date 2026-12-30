@@ -54,3 +54,13 @@ rclone copyto src r2:raw/ratings.csv \
 - **Triệu chứng:** `gcloud compute ssh` thoát `rc=3221225477` sau khi in hàng ngàn dòng block location của full 25M.
 - **Nguyên nhân:** stdout quá lớn qua Plink/gcloud.cmd trên Windows.
 - **Cách sửa:** `hdfs dfsadmin -report` + `hdfs fsck /` + `hdfs fsck <1 file part-00000...> -files -blocks -locations`.
+
+## Cập nhật cấu trúc code & notebook (2026-12-25)
+
+- Script Dataproc/fault đã chuyển từ `docs/Project/Plans/Big_Data/` sang `scripts/Big_Data/`; thư mục plan chỉ giữ `.md`. Thư viện dùng chung ở `src/bigdata/`; giao diện thống nhất ở `notebooks/Big_Data/` (`00_Big_Data_Overview`, `01_Cluster_Pipeline`, `02_Fault_Tolerance`, mặc định `DRY_RUN=True`).
+- **Đã test full notebook 01 (6/6 cell `OK`)** trên artifact thật `bigdata_gcp_002` ở chế độ DRY-RUN replay: 113 dòng log real-time, `metrics.csv` 546.660 dòng, 4 biểu đồ SVG inline, R PNG pilot gắn nhãn *không đưa vào §4.1*, 0 lỗi. **Không tạo cluster**, không đổi bảng canonical.
+
+## 13. ZONE_RESOURCE_POOL_EXHAUSTED ở asia-southeast1-a khi tạo cluster qua notebook (2026-12-25)
+- Lần LIVE thứ 2: regional placement chọn `asia-southeast1-a`, cả 3 worker lỗi `ZONE_RESOURCE_POOL_EXHAUSTED`; cluster `bigdata-gcp-003` rơi state `ERROR` và không tự xoá vì `atexit` đăng ký **sau** lệnh create.
+- Sửa `scripts/Big_Data/run_gcp_pilot.py`: thêm `--zone` (mặc định `asia-southeast1-c`, `auto` = regional), chuyển đăng ký `atexit` + `active` **trước** lệnh `clusters create` để mọi lỗi tạo cluster tự cleanup. Đã xoá cluster ERROR tay, `clusters list` rỗng.
+- Notebook 01 truyền `--zone asia-southeast1-c` (không truyền `--workers`; topology vẫn chốt cứng 3 worker trong driver).

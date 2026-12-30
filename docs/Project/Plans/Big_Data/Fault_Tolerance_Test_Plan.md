@@ -27,7 +27,7 @@
 | Thành phần | Giá trị |
 |---|---|
 | Cluster | `bigdata-gcp-fault-001` (mới, không tái dùng `bigdata-gcp-001/002`) |
-| Run IDs | `bigdata_gcp_fault_001` (DataNode), `bigdata_gcp_fault_002` (executor), `bigdata_gcp_fault_003` (NameNode, tùy chọn) |
+| Run IDs | `bigdata_gcp_fault_001` (DataNode), `bigdata_gcp_003` (executor), `bigdata_gcp_fault_003` (NameNode, tùy chọn) |
 | Project / region | `master-degree-518211` / `asia-southeast1`, regional placement |
 | Master | `e2-standard-4`, 50 GB `pd-balanced` |
 | Worker | 3 × `e2-highmem-2`, 30 GB `pd-balanced` |
@@ -43,23 +43,25 @@
 
 ## 2. Preflight bắt buộc (read-only)
 
+> `--force` chỉ bỏ guard ghi đè/xoá khi runtime; **không dùng cho `--preflight-only`** vì preflight không tạo/xoá resource.
+
 Chạy trước khi tạo resource:
 
 ```bash
-python "D:/Master Exers/Big Data/Recomendation_System/docs/Project/Plans/Big_Data/run_gcp_pilot.py" \
+python "D:/Master Exers/Big Data/Recomendation_System/scripts/Big_Data/run_gcp_pilot.py" \
   --run-id bigdata_gcp_fault_001 \
   --cluster bigdata-gcp-fault-001 \
-  --force --preflight-only
+  --preflight-only
 ```
 
 Checklist:
-- [ ] Auth đúng project `master-degree-518211`.
-- [ ] API `dataproc`, `billingbudgets`, `compute` enabled.
-- [ ] Quota `CPUS`, `INSTANCES` đủ 10 vCPU / 4 VM.
-- [ ] Budget alert vẫn tồn tại.
-- [ ] rclone binary + config local OK, không lưu key trong repo.
-- [ ] GCS staging có `pilot/ratings.csv`, `pilot/r-base-core.deb`, code pilot.
-- [ ] Không có cluster `bigdata-gcp-fault-001` đang sống.
+- [x] Auth đúng project `master-degree-518211`.
+- [x] API `dataproc`, `billingbudgets`, `compute` enabled.
+- [x] Quota `CPUS=32/0`, `INSTANCES=8/0` đủ 10 vCPU / 4 VM.
+- [x] Budget alert `bigdata-recsys-pilot-600kVND` vẫn tồn tại.
+- [x] rclone binary + config local OK, không lưu key trong repo.
+- [x] GCS staging có `pilot/ratings.csv`, `pilot/r-base-core.deb`, code pilot.
+- [x] Không có cluster `bigdata-gcp-fault-001` đang sống.
 
 ---
 
@@ -84,31 +86,28 @@ sample = (spark.read.option("header", "true").option("inferSchema", "true")
 
 ```bash
 hdfs dfsadmin -report
-hdfs fsck / -files -blocks -locations
+hdfs fsck /
+hdfs fsck <1 part file> -files -blocks -locations
 ```
 
-Lưu thành `reports/pre_report.txt`, `reports/fsck_before.txt`.
+Lưu thành `reports/pre_report.txt`, `reports/fsck_before.txt`. (`hdfs fsck / -files -blocks -locations` trên full 25M quá lớn làm Plink crash; Hadoop 3.x không nhận `-summary` — xem mục 16–17.)
 
 **Baseline pass:** `Live datanodes (3)`, `Under replicated blocks: 0`, `Missing blocks: 0`, curated/gold blocks có `Live_repl=3`.
 
 ---
 
-## 4. Scenario A — DataNode / worker VM failure (chính)
+## 4. Scenario A — DataNode daemon failure (chính; chạy thực tế)
 
 **Mục tiêu:** chứng minh RF=3 cho phép đọc dữ liệu khi mất 1 DataNode; đo under-replicated và hồi phục khi worker về.
 
-### A1. Stop một worker VM (KHÔNG delete)
+### A1. Tắt DataNode daemon trên `w-0` (KHÔNG stop VM, KHÔNG delete)
 
 ```bash
-ZONE=$(gcloud dataproc clusters describe bigdata-gcp-fault-001 \
-  --project=master-degree-518211 --region=asia-southeast1 \
-  --format=value(config.gceClusterConfig.zoneUri) | awk -F/ '{print $NF}')
-
-gcloud compute instances stop bigdata-gcp-fault-001-w-0 \
-  --project=master-degree-518211 --zone="$ZONE" --quiet
+sudo systemctl mask hadoop-hdfs-datanode.service && sudo systemctl stop hadoop-hdfs-datanode.service
+# Xác nhận ACTIVE=failed/inactive; Dataproc tự restart daemon nên phải mask
 ```
 
-> Dùng `stop`, **không dùng `delete`**: giữ đĩa PD để worker quay lại với dữ liệu cũ.
+> Bản plan cũ dùng `gcloud compute instances stop`; Dataproc managed instance group tự tạo VM thay thế (mục 15). Quy trình chốt là **mask + stop daemon**, khôi phục bằng `unmask && start`.
 
 ### A2. Quan sát ngay sau stop
 
@@ -137,11 +136,10 @@ print("FULL25M_ROWS_DURING_FAILURE", df.count())
 
 Ghi stdout vào `reports/read_during_failure.txt`.
 
-### A4. Khôi phục worker
+### A4. Khôi phục DataNode daemon
 
 ```bash
-gcloud compute instances start bigdata-gcp-fault-001-w-0 \
-  --project=master-degree-518211 --zone="$ZONE" --quiet
+sudo systemctl unmask hadoop-hdfs-datanode.service && sudo systemctl start hadoop-hdfs-datanode.service
 ```
 
 Đợi DataNode re-register, rồi capture:
@@ -157,7 +155,7 @@ Lưu `reports/post_restart_report.txt`, `reports/fsck_after.txt`.
 
 ---
 
-## 5. Scenario B — YARN NodeManager / executor failure (tùy chọn nhưng khuyên làm)
+## 5. Scenario B — YARN NodeManager / executor failure (đã chạy, OK)
 
 **Mục tiêu:** quan sát YARN retry / Spark lineage khi mất executor trên 1 worker, **không tắt DataNode**.
 
@@ -185,7 +183,7 @@ sudo systemctl stop hadoop-yarn-nodemanager.service
 sudo systemctl start hadoop-yarn-nodemanager.service
 ```
 
-**Pass:** có bản ghi container/task fail + retry và job hoàn tất `DONE`. Nếu job fail, ghi `FAILED` kèm log; không nhận "YARN retry đã chứng minh".
+**Pass thực tế:** `Lost` (7), `Retrying` (24), `FetchFailed` (18) trong driver log + YARN `FINISHED / SUCCEEDED` + 25.000.095 dòng. **Giới hạn:** chưa có log attempt-level `reschedule`/Spark UI event log; chỉ khẳng định "executor loss + shuffle fetch failure, job hoàn tất", không khẳng định từng task retry thành công.
 
 ---
 
@@ -217,20 +215,23 @@ hdfs dfsadmin -report
 **Pass:** sau restart, `Live datanodes (3)`, `Under replicated blocks: 0`.  
 **Không được viết:** "NameNode tự failover" hay "master HA".
 
+> **Làm rõ "có mất hết dữ liệu không?" (2026-12-25):** KHÔNG. NameNode chỉ giữ **metadata** (`fsimage` + `edits` trên `dfs.namenode.name.dir` = PD của master); block dữ liệu nằm trên 3 DataNode (RF=3). Khi `systemctl stop` (graceful) rồi `start`, NameNode nạp lại `fsimage`, replay `edits`, DataNode re-register → `/data/curated/ratings` và `/data/gold` vẫn còn. `hdfs dfsadmin -fetchImage` là **backup bổ sung**, không phải cơ chế tự recover; `checkpoint.json` của A7 là checkpoint ứng dụng, **không phải** HDFS checkpoint. Mất dữ liệu chỉ xảy ra nếu xoá VM/disk master hoặc hỏng `name.dir`; vì vậy plan **chỉ stop daemon, không delete VM/disk**. Điều mất đi trong lúc NameNode down là **tính sẵn sàng (HDFS unavailable)** và job đang chạy có thể fail cần retry, không phải dữ liệu [32][33][34].
+
 > Nếu dừng cả master VM thì Spark driver/YARN RM cũng mất; đây là recovery bằng restart VM, không phải HA.
 
 ---
 
 ## 7. Biên bản bắt buộc
 
-Mỗi scenario ghi một dòng vào `runs/bigdata_gcp_fault_001/fault_injection_log.csv`:
+Scenario A/B ghi vào `runs/bigdata_gcp_fault_001/fault_injection_scenarios.csv` (schema thực, union fieldnames); A7 baseline `fault_injection_log.csv` giữ riêng, không ghi đè:
 
 ```csv
-case,target,command,before_live_datanodes,after_live_datanodes,before_under_rep,after_under_rep,missing_blocks,read_status,recovery_status,elapsed_sec,status
-datanode_stop,bigdata-gcp-fault-001-w-0,gcloud compute instances stop ...,3,2,0,>0,0,OK,OK,...,OK
-nodemanager_stop,bigdata-gcp-fault-001-w-1,sudo systemctl stop hadoop-yarn-nodemanager.service,...,...,...,...,...,...,DONE,...,OK
-namenode_stop,bigdata-gcp-fault-001-m,sudo systemctl stop hadoop-namenode,...,...,...,...,...,UNAVAILABLE,RESTART_OK,...,EXPECTED_LIMITATION
+after_live_datanodes,after_under_rep,before_live_datanodes,before_under_rep,case,command,job_state,missing_blocks,read_rows,read_status,recovery_live_datanodes,recovery_under_rep,retry_evidence,status,target,yarn_app
+2,1023,3,0,datanode_stop_full25m,sudo systemctl mask/start hadoop-hdfs-datanode.service,,0,25000095,DONE,3,0,,OK,bigdata-gcp-fault-001-w-0,
+,,,,nodemanager_stop_full25m,sudo systemctl mask/start hadoop-yarn-nodemanager.service,DONE,,,,,,Lost|Retrying|FetchFailed in driver log,OK,bigdata-gcp-fault-001-w-1,application_1798123258270_0003
 ```
+
+> Scenario C nếu chạy recovery drill thêm dòng `namenode_restart_drill` với `status=EXPECTED_LIMITATION`, không viết `HA_OK`.
 
 Artifact export về:
 
@@ -249,7 +250,7 @@ Bao gồm: `reports/*.txt`, `fault_injection_log.csv`, `browser_endpoints.json`,
 | C2 | Sau stop 1 worker: 2 live DataNode, under-replicated > 0, missing = 0 | ✅ |
 | C3 | Đọc **full 25M curated** vẫn thành công khi mất 1 DataNode | ✅ |
 | C4 | Sau start worker: 3 live DataNode, under-replicated về 0 | ✅ |
-| C5 | NodeManager/executor fail có log retry và job DONE | khuyến nghị |
+| C5 | NodeManager/executor fail có `Lost|Retrying|FetchFailed` + job DONE (chưa có attempt-level reschedule) | ✅ (mức pilot) |
 | C6 | NameNode stop → unavailable, restart → recover; ghi rõ không HA | tùy chọn |
 | C7 | Artifact đã export repo + R2; cluster đã xoá | ✅ |
 | C8 | Không đổi canonical table, không dùng số fault test làm hiệu năng | ✅ |
@@ -287,13 +288,11 @@ Không tự áp dụng; chỉ làm nếu anh chọn phương án 4 worker.
 
 - [x] Lập plan này.
 - [x] Anh duyệt **full 25M** và bám gap `Synthesis_Matrix.md` §2.
-- [ ] Chốt 3 worker (mặc định, khớp báo cáo); 4 worker chỉ làm extension nếu anh đổi ý.
+- [x] Chốt 3 worker (mặc định, khớp báo cáo); 4 worker chỉ làm extension nếu anh đổi ý.
 - [x] Sinh `fault_injection_run.py`, `fault_read_25m.py`, `fault_shuffle_25m.py`.
 - [x] Preflight-only RC0.
-- [ ] Sáng chạy: ưu tiên ép `--zone=asia-southeast1-c` (zone đã chạy ổn cho run 001/002) để tránh stockout `asia-southeast1-a`:
-  `python docs/Project/Plans/Big_Data/fault_injection_run.py --run-id bigdata_gcp_fault_001 --cluster bigdata-gcp-fault-001 --workers 3 --zone asia-southeast1-c`
-- [ ] Chạy preflight read-only.
-- [x] Triển khai sáng, capture evidence, export artifact, xoá cluster.
+- [x] Chạy `fault_injection_run.py --run-id bigdata_gcp_fault_001 --cluster bigdata-gcp-fault-001 --workers 3 --zone asia-southeast1-c --force` (A/B OK, C `NOT_RUN_NO_HA`).
+- [x] Triển khai sáng, capture evidence, export artifact repo/R2 (`rclone ls` remote xác nhận), xoá cluster.
 
 ## 12. Liên kết gap Synthesis_Matrix.md §2
 
@@ -353,3 +352,7 @@ Hadoop 3.x `hdfs fsck` **không nhận `-summary`** (in usage, rc=255). Dùng `h
 | C — NameNode/master | **NOT_RUN_NO_HA** | Không có HA; không tuyên bố failover |
 
 Artifact: `docs/Project/Main/Big_Data/runs/bigdata_gcp_fault_001/` và `r2:runs/bigdata_gcp_fault_001/` (`fault_injection_scenarios.csv`, `reports/*.txt`, `fault_read_result.json`, `fault_shuffle_result.json`, `run_manifest.json`, `run_summary.json`). Cluster đã xoá; không đổi canonical table, không tuyên bố speedup.
+
+## 21. Plan thu thập bằng chứng trực quan A/B/C + UI (2026-12-25)
+
+Khi anh muốn chạy lại A/B từ đầu + C recovery drill để chụp UI GCP/Spark/YARN/HDFS và biểu đồ cho `docs/About/Report_Structure.md`, xem [Evidence_Capture_Plan.md](Evidence_Capture_Plan.md). Run mới `bigdata_gcp_003` / cluster `bigdata-gcp-003`, `--skip-cleanup`, **không HA**, không đổi canonical; `bigdata_gcp_fault_001` giữ nguyên. **Chưa chạy**, chờ anh duyệt.

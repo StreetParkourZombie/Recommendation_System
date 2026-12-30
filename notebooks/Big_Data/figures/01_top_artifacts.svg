@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<rect width="100%" height="100%" fill="#121826"/>
+<text x="28" y="42" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="24" font-weight="bold">Top 12 artifact lớn nhất (MB)</text>
+<text x="28" y="68" fill="#a0b2cd" font-family="Segoe UI,Arial" font-size="14">run bigdata_gcp_003</text>
+<rect x="180.0" y="90.0" width="52.3" height="270.0" rx="6" fill="rgb(80, 200, 140)"/>
+<text x="206.2" y="82.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">17.86</text>
+<text x="206.2" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">metrics.csv</text>
+<rect x="244.3" y="352.4" width="52.3" height="7.6" rx="6" fill="rgb(245, 160, 70)"/>
+<text x="270.5" y="344.4" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">0.5</text>
+<text x="270.5" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">hdfs_report.txt</text>
+<rect x="308.7" y="359.5" width="52.3" height="0.5" rx="6" fill="rgb(110, 170, 250)"/>
+<text x="334.8" y="351.5" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">0.03</text>
+<text x="334.8" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">figures\ndcg_by_split.png</text>
+<rect x="373.0" y="359.8" width="52.3" height="0.2" rx="6" fill="rgb(220, 110, 150)"/>
+<text x="399.2" y="351.8" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">0.01</text>
+<text x="399.2" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">driver_output.txt</text>
+<rect x="437.3" y="360.0" width="52.3" height="0.0" rx="6" fill="rgb(160, 140, 240)"/>
+<text x="463.5" y="352.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">0.0</text>
+<text x="463.5" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">run_manifest.json</text>
+<rect x="501.7" y="360.0" width="52.3" height="0.0" rx="6" fill="rgb(120, 210, 210)"/>
+<text x="527.8" y="352.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">0.0</text>
+<text x="527.8" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">journal.ndjson</text>
+<rect x="566.0" y="360.0" width="52.3" height="0.0" rx="6" fill="rgb(80, 200, 140)"/>
+<text x="592.2" y="352.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">0.0</text>
+<text x="592.2" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">run_summary.json</text>
+<rect x="630.3" y="360.0" width="52.3" height="0.0" rx="6" fill="rgb(245, 160, 70)"/>
+<text x="656.5" y="352.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">0.0</text>
+<text x="656.5" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">r2_list.txt</text>
+<rect x="694.7" y="360.0" width="52.3" height="0.0" rx="6" fill="rgb(110, 170, 250)"/>
+<text x="720.8" y="352.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">0.0</text>
+<text x="720.8" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">browser_endpoints.json</text>
+<rect x="759.0" y="360.0" width="52.3" height="0.0" rx="6" fill="rgb(220, 110, 150)"/>
+<text x="785.2" y="352.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">0.0</text>
+<text x="785.2" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">fault_injection\metrics_primary_corrupt.json</text>
+<rect x="823.3" y="360.0" width="52.3" height="0.0" rx="6" fill="rgb(160, 140, 240)"/>
+<text x="849.5" y="352.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">0.0</text>
+<text x="849.5" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">metrics.json</text>
+<rect x="887.7" y="360.0" width="52.3" height="0.0" rx="6" fill="rgb(120, 210, 210)"/>
+<text x="913.8" y="352.0" fill="#ebf2ff" font-family="Segoe UI,Arial" font-size="13" text-anchor="middle">0.0</text>
+<text x="913.8" y="384.0" fill="#c8d4ea" font-family="Segoe UI,Arial" font-size="12" text-anchor="middle">replica\metrics.json</text>
+<line x1="180" y1="360" x2="940" y2="360" stroke="#7896c8" stroke-width="2"/>
+</svg>

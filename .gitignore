@@ -95,7 +95,17 @@ logs/
 
 # ---- LaTeX build artifacts ----
 *.aux
+*.blg
+*.lof
+*.lot
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
 *.synctex.gz
+
+# ---- Local tool settings ----
+.claude/settings.local.json
 
 # ---- Hệ thống / services ----
 # ---- Notebook run artifacts ----
@@ -106,3 +116,14 @@ results/
 mongod.lock
 *.pid
 environments/01_TOIS2022_DataLeakage_RS_OfflineEvaluation/dataLeakageRec/BPR/checkpoints/movielens_5_0-0.data-00000-of-00001
+# ---- LaTeX generated files ----
+*.blg
+*.lof
+*.lot
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+
+# ---- Local tool settings ----
+.claude/settings.local.json

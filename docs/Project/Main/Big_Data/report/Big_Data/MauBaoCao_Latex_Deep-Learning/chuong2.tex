@@ -1,0 +1,301 @@
+% !TEX root = main.tex
+% Chương 2: Cơ sở lý thuyết
+
+\chapter{Cơ sở lý thuyết}
+\label{ch:chuong2}
+
+\begin{spacing}{1.2}
+
+Chương này cung cấp kiến thức nền cần thiết để hiểu bài toán phân loại ảnh nội soi tai, các kiến trúc mạng nơ-ron tích chập được khảo sát, và cơ chế hợp nhất đặc trưng đa tầng. Nội dung được tổ chức thành ba phần chính: Mục~\ref{sec:cong_nghe_nen} giới thiệu công nghệ nền bao gồm ảnh nội soi tai, mạng CNN, kiến trúc ConvNeXt và các cơ chế fusion; Mục~\ref{sec:nghien_cuu_lq} tổng hợp các nghiên cứu liên quan theo chủ đề; Mục~\ref{sec:van_de_ton_tai} phân tích khoảng trống nghiên cứu dựa trên bằng chứng đã đối chiếu.
+
+\section{Công nghệ và kiến thức nền tảng}
+\label{sec:cong_nghe_nen}
+
+\subsection{Ảnh nội soi tai và bài toán phân loại}
+\label{subsec:otoscopy}
+
+Ảnh nội soi tai (otoscopy) là hình ảnh được thu thập bằng thiết bị nội soi để quan sát cấu trúc bên trong ống tai ngoài và màng nhĩ. Nhiệm vụ của đề tài là gán nhãn lớp bệnh cho từng ảnh, thuộc dạng bài toán phân loại ảnh (image classification), không phải phát hiện vị trí tổn thương (detection) hay phân đoạn vùng bệnh (segmentation).
+
+Thách thức chính trong phân loại ảnh nội soi tai bao gồm:
+\begin{itemize}
+    \item \textbf{Biến thiên ánh sáng và chất lượng:} ảnh được chụp từ nhiều thiết bị khác nhau, trong điều kiện ánh sáng không đồng nhất.
+    \item \textbf{Dấu hiệu bệnh nhỏ và khó phân biệt:} các tổn thương như vôi hóa màng nhĩ (myringosclerosis) thường có diện tích nhỏ, dễ bị nhầm lẫn với màng nhĩ bình thường do cả hai đều có màu sáng.
+    \item \textbf{Mất cân bằng giữa các lớp:} một số lớp bệnh có số lượng mẫu ít hơn đáng kể so với các lớp khác.
+\end{itemize}
+
+Dữ liệu được sử dụng trong đề tài bao gồm 5 lớp bệnh: viêm tai giữa cấp (\tvt{AOM}{Acute Otitis Media}), ráy tai (Cerumen), viêm tai giữa mạn tính (\tvt{COM}{Chronic Otitis Media}), vôi hóa màng nhĩ (Myringosclerosis) và màng nhĩ bình thường (Normal). Mô tả chi tiết về nguồn dữ liệu và quy trình chọn mẫu sẽ được trình bày ở Chương~3.
+
+\subsection{Mạng nơ-ron tích chập (CNN)}
+\label{subsec:cnn}
+
+Mạng nơ-ron tích chập (\tvt{CNN}{Convolutional Neural Network}) là một họ kiến trúc học sâu chuyên dụng cho xử lý dữ liệu dạng lưới như ảnh. Thành phần cốt lõi của CNN là phép tích chập (convolution), sử dụng các bộ lọc (kernel) có kích thước nhỏ trượt trên ảnh đầu vào để trích xuất các đặc trưng cục bộ.
+
+\subsubsection{Các thành phần chính}
+
+\textbf{Lớp tích chập (Convolutional Layer):} thực hiện phép nhân tích chập giữa kernel kích thước $k \times k$ và vùng tương ứng trên ảnh đầu vào, tạo ra feature map (bản đồ đặc trưng). Với ảnh đầu vào $I$ và kernel $K$, giá trị tại vị trí $(i,j)$ của feature map được tính:
+\[
+O(i,j) = \sum_{m}\sum_{n} I(i+m, j+n) \cdot K(m,n)
+\]
+
+\textbf{Hàm kích hoạt (Activation):} thêm tính phi tuyến vào mô hình. Các hàm thường dùng bao gồm \tvt{ReLU}{Rectified Linear Unit} ($f(x) = \max(0, x)$) và \tvt{GELU}{Gaussian Error Linear Unit}.
+
+\textbf{Pooling:} giảm kích thước không gian của feature map, thường dùng Max Pooling (lấy giá trị lớn nhất trong vùng) hoặc Average Pooling (lấy trung bình).
+
+\textbf{Downsampling:} giảm độ phân giải ảnh giữa các giai đoạn, thường thực hiện bằng convolution với stride = 2.
+
+\subsubsection{Học đặc trưng phân cấp}
+
+CNN học các đặc trưng theo thứ bậc: các tầng đầu học các đặc trưng đơn giản như cạnh, góc, kết cấu; các tầng sâu hơn học các đặc trưng phức tạp hơn như hình dạng, bộ phận của đối tượng. Điều này phù hợp với cách thức nhận diện hình ảnh tự nhiên, giải thích tại sao CNN hoạt động tốt trên bài toán thị giác máy tính.
+
+Hạn chế của CNN truyền thống bao gồm:
+\begin{itemize}
+    \item Phụ thuộc vào lượng dữ liệu huấn luyện lớn
+    \item Receptive field (vùng nhìn) có thể không đủ rộng để nắm bắt ngữ cảnh toàn cục
+    \item Mất thông tin chi tiết khi áp dụng pooling hoặc downsampling nhiều lần
+\end{itemize}
+
+\subsection{ConvNeXt và ConvNeXt-Tiny}
+\label{subsec:convnext}
+
+ConvNeXt~\cite{liu2022convnet} là kiến trúc CNN hiện đại được giới thiệu năm 2022, kết hợp các ưu điểm của mạng tích chập truyền thống với các kỹ thuật thiết kế từ Vision Transformer. Mục tiêu của ConvNeXt là chứng minh rằng CNN vẫn có thể cạnh tranh với Transformer khi được thiết kế hợp lý.
+
+\subsubsection{Cấu trúc ConvNeXt-Tiny}
+
+ConvNeXt-Tiny bao gồm 5 thành phần chính:
+
+\textbf{1. Stem:} chia ảnh đầu vào thành các patch $4 \times 4$ bằng convolution với stride = 4, giảm độ phân giải từ $224 \times 224$ xuống $56 \times 56$ và tăng số kênh lên 96.
+
+\textbf{2. Bốn giai đoạn (stages):} xử lý đặc trưng ở các độ phân giải khác nhau:
+\begin{itemize}
+    \item Stage 1: $56 \times 56 \times 96$, gồm 3 ConvNeXt blocks
+    \item Stage 2: $28 \times 28 \times 192$, gồm 3 ConvNeXt blocks
+    \item Stage 3: $14 \times 14 \times 384$, gồm 9 ConvNeXt blocks
+    \item Stage 4: $7 \times 7 \times 768$, gồm 3 ConvNeXt blocks
+\end{itemize}
+
+Stage 3 có số lượng block nhiều nhất (9 blocks) vì đây là giai đoạn cân bằng giữa độ phân giải không gian (vẫn còn $14 \times 14 = 196$ vị trí) và khả năng học các đặc trưng có ý nghĩa (semantic features).
+
+\textbf{3. ConvNeXt Block:} là đơn vị xử lý cơ bản, gồm:
+\begin{itemize}
+    \item Depthwise Convolution $7 \times 7$: mỗi kênh được xử lý riêng biệt, giúp mở rộng receptive field mà vẫn giữ chi phí tính toán thấp
+    \item LayerNorm: chuẩn hóa dữ liệu, phù hợp hơn BatchNorm khi làm việc với tập dữ liệu nhỏ
+    \item Inverted Bottleneck: mở rộng số kênh lên 4 lần qua MLP, sau đó thu hẹp về số kênh ban đầu
+    \item GELU: hàm kích hoạt mượt hơn ReLU
+    \item Residual connection: kết nối tắt giúp gradient truyền tốt hơn
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/image_04.png}
+\caption{Cấu trúc ConvNeXt Block}
+\label{fig:convnext_block}
+\end{figure}
+
+\textbf{4. Downsampling:} giữa các stage, sử dụng LayerNorm và Convolution $2 \times 2$ với stride = 2 để giảm độ phân giải xuống một nửa và tăng số kênh lên gấp đôi.
+
+\textbf{5. Classification Head:} áp dụng \tvt{GAP}{Global Average Pooling} để chuyển feature map $7 \times 7 \times 768$ thành vector 768 chiều, sau đó qua LayerNorm và một lớp Linear để phân loại.
+
+\subsubsection{Ưu điểm của ConvNeXt}
+
+So với các kiến trúc CNN truyền thống như ResNet, ConvNeXt có những cải tiến:
+\begin{itemize}
+    \item Receptive field lớn hơn nhờ depthwise convolution $7 \times 7$
+    \item Hiệu quả tính toán cao hơn với inverted bottleneck
+    \item Ổn định huấn luyện hơn với LayerNorm
+    \item Có thể huấn luyện từ đầu (from scratch) trên tập dữ liệu nhỏ
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/image_01.png}
+\caption{Pipeline ConvNeXt-Tiny tổng quan}
+\label{fig:convnext_pipeline}
+\end{figure}
+
+\subsection{Đặc trưng đa tầng và đa tỉ lệ}
+\label{subsec:multiscale}
+
+\subsubsection{Khái niệm đặc trưng đa tầng}
+
+Trong kiến trúc CNN nhiều tầng, các stage khác nhau học các loại đặc trưng khác nhau:
+\begin{itemize}
+    \item \textbf{Đặc trưng tầng nông (shallow features):} từ stage 2-3, có độ phân giải không gian cao ($28 \times 28$, $14 \times 14$), giữ được thông tin chi tiết về vị trí và kết cấu cục bộ
+    \item \textbf{Đặc trưng tầng sâu (deep features):} từ stage 4, có độ phân giải thấp ($7 \times 7$) nhưng mang thông tin ngữ nghĩa (semantic) cao, trừu tượng hóa toàn cục
+\end{itemize}
+
+\subsubsection{Tại sao cần hợp nhất đa tầng}
+
+Trong bài toán phân loại ảnh y tế, đặc biệt là ảnh nội soi tai, các tổn thương có thể:
+\begin{itemize}
+    \item Có kích thước nhỏ, cần thông tin vị trí chính xác từ feature map độ phân giải cao
+    \item Cần ngữ cảnh toàn cục để phân biệt với các cấu trúc bình thường có hình dạng tương tự
+\end{itemize}
+
+Nếu chỉ dùng đặc trưng từ stage cuối (như baseline ConvNeXt-Tiny), thông tin vị trí chi tiết đã bị mất qua các lần downsampling. Ngược lại, nếu chỉ dùng đặc trưng tầng nông, thiếu khả năng trừu tượng hóa toàn cục. Do đó, việc hợp nhất (fusion) đặc trưng từ nhiều tầng có thể giúp cân bằng giữa thông tin chi tiết và ngữ cảnh toàn cục.
+
+\subsection{Các cơ chế hợp nhất đặc trưng}
+\label{subsec:fusion}
+
+\subsubsection{Fusion sau Global Average Pooling}
+
+Cách đơn giản nhất là áp dụng GAP cho từng stage để chuyển feature map về vector, sau đó nối (concatenation) hoặc tính tổng có trọng số (weighted sum). Ưu điểm là đơn giản và nhanh; nhược điểm là mất hoàn toàn thông tin không gian sau GAP, không phù hợp với tổn thương nhỏ.
+
+\subsubsection{Cross-Attention giữa các tầng}
+
+Cross-attention cho phép đặc trưng từ một tầng "hỏi" thông tin từ tầng khác một cách có chọn lọc. Với query $Q$, key $K$ và value $V$, cơ chế attention được tính:
+\[
+\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d}}\right) V
+\]
+trong đó $d$ là số chiều của mỗi head.
+
+Khi áp dụng cho hợp nhất đa tầng, có thể dùng:
+\begin{itemize}
+    \item Query từ đặc trưng tầng sâu (mang thông tin toàn cục)
+    \item Key và Value từ đặc trưng tầng nông (giữ thông tin không gian)
+\end{itemize}
+
+Cơ chế này giúp mô hình tập trung vào các vùng có liên quan trong feature map độ phân giải cao, dựa trên ngữ cảnh từ feature map toàn cục.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/image_13.png}
+\caption{Cơ chế cross-attention giữa các tầng}
+\label{fig:cross_attention}
+\end{figure}
+
+\subsubsection{Gated Fusion}
+
+Gated fusion sử dụng một cơ chế cổng (gate) để kiểm soát mức độ đóng góp của từng nguồn thông tin. Công thức tổng quát:
+\[
+\text{fused} = \text{feature}_{\text{main}} + \sigma(g) \cdot \text{feature}_{\text{auxiliary}}
+\]
+trong đó $g$ là tham số cổng và $\sigma$ là hàm sigmoid. Giá trị cổng được khởi tạo gần 0, cho phép mô hình học dần việc kết hợp thông tin bổ sung.
+
+\subsection{Các độ đo đánh giá}
+\label{subsec:metrics}
+
+\subsubsection{Độ chính xác (Accuracy)}
+Tỷ lệ dự đoán đúng trên tổng số mẫu:
+\[
+\text{Accuracy} = \frac{\text{Số dự đoán đúng}}{\text{Tổng số mẫu}}
+\]
+
+\subsubsection{Precision, Recall và F1-score}
+
+Với mỗi lớp $c$:
+\begin{itemize}
+    \item \textbf{Precision:} trong số mẫu được dự đoán là lớp $c$, có bao nhiêu thực sự là lớp $c$
+    \[
+    \text{Precision}_c = \frac{TP_c}{TP_c + FP_c}
+    \]
+    \item \textbf{Recall:} trong số mẫu thực sự là lớp $c$, có bao nhiêu được dự đoán đúng
+    \[
+    \text{Recall}_c = \frac{TP_c}{TP_c + FN_c}
+    \]
+    \item \textbf{F1-score:} trung bình điều hòa của Precision và Recall
+    \[
+    \text{F1}_c = 2 \cdot \frac{\text{Precision}_c \cdot \text{Recall}_c}{\text{Precision}_c + \text{Recall}_c}
+    \]
+\end{itemize}
+
+\subsubsection{Macro-F1}
+
+Macro-F1 là trung bình cộng F1-score của tất cả các lớp, đối xử bình đẳng với mọi lớp bất kể kích thước:
+\[
+\text{Macro-F1} = \frac{1}{C} \sum_{c=1}^{C} \text{F1}_c
+\]
+trong đó $C$ là số lớp. Đây là độ đo chính được sử dụng trong đề tài vì phù hợp với bài toán có các lớp không cân bằng.
+
+\section{Các nghiên cứu liên quan}
+\label{sec:nghien_cuu_lq}
+
+Phần này tổng hợp các nghiên cứu liên quan theo ba chủ đề chính: hợp nhất đặc trưng đa tầng trong ConvNeXt, cross-attention cho fusion đa tỉ lệ, và fusion dựa trên uncertainty. Mỗi công trình được phân tích về phương pháp, kết quả và hạn chế.
+
+\subsection{Hợp nhất đặc trưng đa tầng trong ConvNeXt}
+\label{subsec:rw_multiscale_convnext}
+
+\textbf{AMFF-Net (2026)~\cite{amff2026}} đề xuất Adaptive Multi-Layer Feature Fusion Network dựa trên ConvNeXtV2-B. Nghiên cứu này chiếu 4 stage về không gian 256 chiều tại độ phân giải $H/32 \times W/32$, sau đó tính trọng số phụ thuộc input cho từng stage thông qua ECA (Efficient Channel Attention). Kết quả trên Kvasir-v2 đạt accuracy 96,72\% và F1 96,47\%, cao hơn ConvNeXtV2-B baseline +2,01\% accuracy và +1,83\% F1. Hạn chế: sử dụng pretrained weights từ ImageNet, chưa đánh giá khả năng huấn luyện từ đầu trên tập dữ liệu nhỏ.
+
+\textbf{ConvNeXt-SAMC (2026)~\cite{samc2026}} áp dụng spatial adaptive multi-scale cho phân loại ảnh OCT võng mạc. Khác với fusion sau các stage, SAMC sửa đổi bên trong backbone bằng cách thêm parallel dilated depthwise convolution với các dilation rate khác nhau tại mỗi block. Kết quả trên OCT-C8 đạt accuracy 98,39\% và macro-F1 0,9839. Nghiên cứu này còn đánh giá calibration thông qua ECE (Expected Calibration Error) và Brier score, áp dụng temperature scaling và MC-dropout. Hạn chế: thay đổi kiến trúc backbone, tăng độ phức tạp triển khai.
+
+\textbf{So sánh với đề tài:} Các nghiên cứu trên cho thấy fusion đa tầng có thể cải thiện hiệu năng, nhưng đều dựa trên pretrained weights hoặc sửa đổi sâu vào backbone. Đề tài này khảo sát fusion sau các stage mà không thay đổi backbone, phù hợp với huấn luyện từ đầu trên tập dữ liệu nhỏ.
+
+\subsection{Cross-Attention cho fusion đa tỉ lệ}
+\label{subsec:rw_cross_attention}
+
+\textbf{CTRL-F (2024)~\cite{ctrlf2024}} giới thiệu Multi-Level Feature Cross-Attention. Kiến trúc gồm hai nhánh: MBConv+SE 5 stage với patch/positional embedding và 2 branch transformer encoder. Các branch trao đổi thông tin qua cross-attention hai chiều ở nhiều lớp, với CLS token làm query và tokens từ branch khác làm key/value. Công thức fusion: $X^{l+1}_{\text{cls}} = \text{Linear}(\text{MCA}(X_{\text{fused}}) + X_{\text{cls}})$. Đánh giá trên Oxford-102, CUB-200 và PlantVillage. Hạn chế: hai backbone, nhiều lớp cross-attention, chi phí tính toán cao.
+
+\textbf{H-ConvNeXt--Swin (2026)~\cite{hconvnext2026}} là nghiên cứu gần nhất về ConvNeXt + cross-attention cho ảnh y tế. Kiến trúc kết hợp ConvNeXt-Tiny (block 1--2) và Swin-Tiny, với parallel fusion từ stage 2 bằng MHCA 4 head tại $14 \times 14$. Hai backbone được pretrained trên ImageNet-22K. Kết quả trên MRI u não 4 lớp: accuracy 95,37\%, precision/F1 95,36\%, cao hơn ConvNeXt đơn +1,53\% và Swin đơn +1,10\%. Huấn luyện 120 epoch, 5-fold, ensemble top-3 checkpoint. Hạn chế: hai backbone (~59,4M params), cần pretrained weights, chưa kiểm tra ảnh trùng lặp do xoay/lật, chưa đánh giá trên nguồn dữ liệu độc lập.
+
+\textbf{Feature Pyramid Transformer (FPT, ECCV 2020)~\cite{fpt2020}} là prior art tổng quát cho interaction qua scale và space. FPT transform toàn bộ feature pyramid thông qua ba họ transformer: self-level, top-down (grounding) và bottom-up (rendering). Output vẫn là pyramid dense dùng cho detection/segmentation. Kết quả cải thiện +6,4 AP detection và +6,9 mask AP so với baseline BFP.
+
+\textbf{So sánh với đề tài:} CTRL-F và H-ConvNeXt--Swin dùng hai backbone và cross-attention nhiều lớp hoặc hai chiều; FPT transform toàn bộ pyramid cho dense prediction. Đề tài này rút gọn thành một backbone, một lớp cross-attention một chiều (stage 4 $\to$ stage 3), phù hợp với bài toán phân loại ảnh và tài nguyên hạn chế.
+
+\subsection{Fusion dựa trên Uncertainty}
+\label{subsec:rw_uncertainty}
+
+\textbf{UAGF (2026)~\cite{uagf2026}} đề xuất Uncertainty-guided Adaptive Gated Fusion cho phân loại tổn thương da. Kiến trúc gồm 3 backbone (ConvNeXt-Base, Swin-Tiny, EfficientNet-B3) pretrained trên ImageNet-1K. Mỗi nhánh qua SE, z-score normalization, branch head với temperature riêng. Ba đại lượng uncertainty (entropy, max probability, top-2 margin) được tính từ xác suất đầu ra của mỗi nhánh. MLP gate nhận input $[z_k, U]$ (embedding chuẩn hóa và uncertainty) để sinh trọng số fusion qua softmax với gating temperature. Feature được weighted reweight rồi concat, đưa vào XGBoost. Kết quả trên ISIC2018/2019: accuracy 95,39\%/94,49\%, F1 94,50\%/91,77\%. Hạn chế: ba backbone lớn, cần pretrained, dùng meta-classifier XGBoost, chưa đánh giá trên ảnh nội soi tai.
+
+\textbf{Panicker (2026)~\cite{panicker2026}} đề xuất Adaptive Dual Backbone Feature Fusion với ResNet-50 + ConvNeXt-Base, sử dụng Dual Attention Fusion gán importance theo từng mẫu, kết hợp hierarchical autoencoder nén latent. Kết quả trên pap smear cytology: ADAF F1 0,9945, cao hơn concat 0,9905 (+0,40\%), add/avg 0,9850 (+0,95\%), global learnable gate 0,9863 (+0,82\%). Hạn chế: pretrained backbone, chưa có uncertainty/calibration, chưa kiểm tra ảnh trùng lặp do xoay/lật.
+
+\textbf{DBCANet (2026)~\cite{dbcanet2026}} là nghiên cứu gần nhất về dual-branch cho ảnh nội soi tai. Kiến trúc dùng EfficientNet-B4 + Swin-T pretrained, bidirectional MHCA + CWFL (Class-Weighted Focal Loss), patient-level split, 3 seed. Kết quả: macro-F1 92,99 $\pm$ 0,27\%, cao hơn HiFuse +1,41\%, MedViT +1,90\%, TransFuse +2,22\%. ECE sau temperature scaling: 1,86\%. Code ablation cho thấy CA+CWFL hơn concat +1,85\%, hơn bidirectional CA không CWFL +0,58\%. Hạn chế: pretrained weights, chưa kiểm tra ảnh trùng lặp theo nhóm, chưa báo cáo đánh giá trên nguồn dữ liệu độc lập.
+
+\textbf{So sánh với đề tài:} UAGF và Panicker chứng minh sample-specific fusion và uncertainty gate có hiệu quả; DBCANet là baseline cùng domain. Đề tài này thích nghi uncertainty gate từ UAGF cho dual-branch ConvNeXt-Tiny + ResNet-18, huấn luyện từ đầu, bổ sung JS divergence (phần mở rộng riêng, không có trong UAGF), và áp dụng group-aware split cùng external validation.
+
+\section{Các vấn đề tồn tại và khoảng trống nghiên cứu}
+\label{sec:van_de_ton_tai}
+
+\subsection{Hạn chế của các nghiên cứu hiện có}
+
+Qua tổng hợp các nghiên cứu liên quan, một số hạn chế được nhận diện:
+
+\textbf{1. Phụ thuộc vào pretrained weights:} Hầu hết các nghiên cứu về fusion đa tầng (AMFF-Net, ConvNeXt-SAMC, H-ConvNeXt--Swin, UAGF, Panicker, DBCANet) đều sử dụng backbone được huấn luyện trước trên ImageNet hoặc ImageNet-22K. Khả năng hoạt động khi huấn luyện từ đầu trên tập dữ liệu nhỏ chưa được khảo sát đầy đủ.
+
+\textbf{2. Chi phí tính toán cao:} Các kiến trúc hybrid như CTRL-F, H-ConvNeXt--Swin dùng hai backbone lớn với cross-attention nhiều lớp hoặc hai chiều, dẫn đến số lượng tham số cao (>50M) và latency lớn. Điều này gây khó khăn khi triển khai trên thiết bị có tài nguyên hạn chế.
+
+\textbf{3. Thiếu kiểm soát rò rỉ dữ liệu:} Các nghiên cứu về ảnh y tế thường không báo cáo việc kiểm soát ảnh gần trùng và các phép biến đổi hình học. Với ảnh nội soi tai, việc một ảnh có nhiều bản sao xoay/lật có thể dẫn đến rò rỉ nghiêm trọng giữa tập train và test nếu không được xử lý đúng.
+
+\textbf{4. Thiếu đánh giá external validation:} Hầu hết các nghiên cứu chỉ báo cáo kết quả trên một nguồn dữ liệu duy nhất, chưa kiểm chứng khả năng tổng quát hóa sang nguồn dữ liệu khác cùng domain.
+
+\subsection{Khoảng trống nghiên cứu}
+
+Dựa trên phân tích trên, đề tài xác định các khoảng trống sau:
+
+\textbf{1. Fusion đa tầng gọn nhẹ cho huấn luyện từ đầu:} Chưa có nghiên cứu nào khảo sát một cách có hệ thống các cơ chế fusion đa tầng (concat, weighted, cross-attention) trên một backbone ConvNeXt-Tiny duy nhất, huấn luyện từ đầu trên tập dữ liệu nhỏ. Điều này quan trọng với bài toán ảnh y tế hiếm khi có sẵn pretrained weights phù hợp.
+
+\textbf{2. Spatial-guided cross-attention một chiều:} Các kiến trúc cross-attention hiện có (CTRL-F, H-ConvNeXt--Swin) dùng hai backbone và attention nhiều lớp/hai chiều. Chưa có bằng chứng về hiệu quả của cấu hình đơn giản hóa: một backbone, một lớp attention một chiều từ stage sâu đến stage nông, kết hợp gated residual.
+
+\textbf{3. Uncertainty fusion với JS divergence cho dual-branch from scratch:} UAGF chứng minh hiệu quả của uncertainty gate nhưng dùng ba backbone lớn pretrained và meta-classifier. Chưa có nghiên cứu nào thích nghi cơ chế này cho cấu hình gọn hơn (hai backbone nhỏ, from scratch, không meta-classifier) và bổ sung JS divergence làm tín hiệu disagreement giữa hai nhánh.
+
+\textbf{4. Protocol nghiêm ngặt cho ảnh nội soi tai:} Chưa có nghiên cứu nào kết hợp đầy đủ: (a) kiểm tra và loại bỏ ảnh trùng lặp do xoay/lật, đảm bảo các ảnh tương tự không xuất hiện đồng thời trong tập huấn luyện và kiểm tra, (b) đánh giá trên nguồn dữ liệu độc lập, (c) hiệu chỉnh độ tin cậy dự đoán, (d) khoảng tin cậy bootstrap cho tập test nhỏ.
+
+\subsection{Đóng góp dự kiến của đề tài}
+
+Đề tài này không tuyên bố phát minh kiến trúc mới hay operator attention mới. Thay vào đó, đề tài tập trung vào:
+
+\begin{itemize}
+    \item \textbf{Khảo sát có kiểm soát:} So sánh các cơ chế fusion (concat, weighted, cross-attention, uncertainty gate) trên cùng một backbone ConvNeXt-Tiny, huấn luyện từ đầu, với protocol thống nhất.
+    
+    \item \textbf{Rút gọn có căn cứ:} Áp dụng spatial-guided cross-attention (SGA-Fusion) rút gọn từ CTRL-F và FPT, thích nghi cho một backbone; thích nghi uncertainty gate từ UAGF cho dual-branch gọn hơn, bổ sung JS divergence.
+    
+    \item \textbf{Protocol nghiêm ngặt:} Kiểm tra và loại bỏ ảnh trùng lặp do xoay/lật, đảm bảo các ảnh tương tự không xuất hiện đồng thời ở tập huấn luyện và kiểm tra, đánh giá trên Figshare, hiệu chỉnh độ tin cậy, khoảng tin cậy bootstrap.
+    
+    \item \textbf{Phạm vi áp dụng:} Phân loại ảnh nội soi tai 5 lớp, tập dữ liệu nhỏ, không có ground-truth vị trí tổn thương. Attention map chỉ là trực quan hóa, không phải bằng chứng định vị lâm sàng.
+\end{itemize}
+
+\section{Tiểu kết chương}
+\label{sec:tieu_ket_c2}
+
+Chương này đã trình bày nền tảng lý thuyết cần thiết cho đề tài:
+
+\begin{itemize}
+    \item Giới thiệu bài toán phân loại ảnh nội soi tai và các thách thức đặc trưng
+    \item Trình bày kiến trúc CNN và ConvNeXt-Tiny, các thành phần cốt lõi và cách học đặc trưng phân cấp
+    \item Giải thích khái niệm đặc trưng đa tầng và các cơ chế hợp nhất: fusion sau GAP, cross-attention, gated fusion
+    \item Tổng hợp các nghiên cứu liên quan theo ba chủ đề: fusion đa tầng trong ConvNeXt, cross-attention đa tỉ lệ, và fusion dựa trên uncertainty
+    \item Phân tích hạn chế của các nghiên cứu hiện có và xác định khoảng trống: fusion gọn nhẹ cho huấn luyện từ đầu, protocol nghiêm ngặt cho ảnh nội soi tai
+\end{itemize}
+
+Chương tiếp theo sẽ trình bày chi tiết phương pháp đề xuất, bao gồm pipeline xử lý dữ liệu, kiến trúc các mô hình fusion được khảo sát, và giao thức huấn luyện/đánh giá.
+
+\end{spacing}

@@ -1,4 +1,4 @@
-% !TEX root = main.tex
+﻿% !TEX root = main.tex
 % Chương 2: Cơ sở lý thuyết
 
 \chapter{Cơ sở lý thuyết}
@@ -41,7 +41,7 @@ HDFS chia file thành các khối (block) có kích thước cố định (mặc
 
 Đề tài cấu hình RF=3, có nghĩa là mỗi block dữ liệu được lưu trên 3 DataNode khác nhau. Khi một DataNode gặp sự cố, hệ thống vẫn có thể đọc dữ liệu từ 2 DataNode còn lại mà không bị gián đoạn. Sau khi DataNode lỗi được khôi phục, HDFS tự động sao chép lại các block thiếu để đảm bảo đủ 3 bản sao.
 
-Trong thử nghiệm chịu lỗi của đề tài, khi tắt một DataNode trong lúc đọc 25 triệu dòng dữ liệu, hệ thống chuyển sang đọc từ 2 DataNode còn lại và hoàn thành công việc không có lỗi. Kết quả này được ghi lại trong artifact \texttt{hdfs\_report.txt} và \texttt{fault\_injection\_log.csv}.
+Trong thử nghiệm chịu lỗi của đề tài, khi tắt một DataNode trong lúc đọc 25 triệu dòng dữ liệu, hệ thống chuyển sang đọc từ 2 DataNode còn lại và hoàn thành công việc không có lỗi. Kết quả này được ghi lại trong các artifact của GCP pilot run.
 
 \subsection{ALS và MostPopular}
 \label{subsec:als_mostpopular}
@@ -51,9 +51,10 @@ Trong thử nghiệm chịu lỗi của đề tài, khi tắt một DataNode tro
 ALS là thuật toán collaborative filtering, dự đoán sở thích của người dùng dựa trên hành vi của những người dùng tương tự. ALS mô hình hóa ma trận đánh giá (rating matrix) dưới dạng tích của hai ma trận nhỏ hơn: ma trận người dùng (user matrix) và ma trận phim (item matrix).
 
 Giả sử có $m$ người dùng và $n$ phim, ma trận đánh giá $R$ kích thước $m \times n$ được xấp xỉ bởi:
-\[
+\begin{equation}
 R \approx U \times V^T
-\]
+\label{eq:als_factorization}
+\end{equation}
 trong đó $U$ kích thước $m \times k$ và $V$ kích thước $n \times k$, với $k$ là số chiều ẩn (latent dimension). Mỗi dòng của $U$ là vector đặc trưng của một người dùng, mỗi dòng của $V$ là vector đặc trưng của một phim.
 
 Thuật toán tối ưu hóa $U$ và $V$ bằng cách luân phiên: giữ $U$ cố định để tính $V$, sau đó giữ $V$ cố định để tính $U$, lặp lại cho đến khi hội tụ.
@@ -74,17 +75,19 @@ Normalized Discounted Cumulative Gain (NDCG) là độ đo chất lượng danh 
 \subsubsection{Công thức NDCG}
 
 Với danh sách gợi ý top-K, Discounted Cumulative Gain (DCG) được tính:
-\[
+\begin{equation}
 \text{DCG}@K = \sum_{i=1}^{K} \frac{2^{\text{rel}_i} - 1}{\log_2(i + 1)}
-\]
+\label{eq:dcg}
+\end{equation}
 trong đó $\text{rel}_i$ là độ liên quan của item ở vị trí $i$. Trong đề tài, $\text{rel}_i = 1$ nếu người dùng đã đánh giá phim đó (có tương tác thực tế), và $\text{rel}_i = 0$ nếu không.
 
 Hệ số $\log_2(i+1)$ là discount factor: item ở vị trí cao hơn (nhỏ hơn $i$) có trọng số lớn hơn. Điều này phản ánh thực tế rằng người dùng thường chỉ xem vài item đầu tiên trong danh sách gợi ý.
 
 NDCG chuẩn hóa DCG theo Ideal DCG (IDCG), là DCG tốt nhất có thể đạt được khi sắp xếp hoàn hảo:
-\[
+\begin{equation}
 \text{NDCG}@K = \frac{\text{DCG}@K}{\text{IDCG}@K}
-\]
+\label{eq:ndcg}
+\end{equation}
 
 NDCG có giá trị từ 0 đến 1, với 1 là danh sách gợi ý hoàn hảo.
 
@@ -111,7 +114,7 @@ Spearman correlation đo mức độ tương quan monotonic (tăng/giảm đồn
 
 \subsubsection{Vai trò trong đề tài}
 
-Script R đọc file \texttt{metrics.csv} chứa NDCG của từng người dùng trên 3 chiến lược chia dữ liệu và 2 mô hình (ALS, MostPopular). Script thực hiện Wilcoxon test để so sánh ALS vs MostPopular trên từng chiến lược, tính Spearman correlation giữa các chiến lược, và sinh ra file \texttt{wilcoxon\_summary.csv} cùng các biểu đồ PNG. Kết quả này được lưu trong artifact của GCP pilot run.
+Script R đọc file chứa NDCG của từng người dùng trên 3 chiến lược chia dữ liệu và 2 mô hình (ALS, MostPopular). Script thực hiện Wilcoxon test để so sánh ALS vs MostPopular trên từng chiến lược, tính Spearman correlation giữa các chiến lược, và sinh ra file tổng hợp cùng các biểu đồ. Kết quả này được lưu trong artifact của GCP pilot run.
 
 \subsection{Lớp artifact truy vết}
 \label{subsec:artifact_layer}
@@ -128,7 +131,7 @@ Script R đọc file \texttt{metrics.csv} chứa NDCG của từng người dùn
 \item \textbf{run\_manifest.json}: Checksum (sha256) của tất cả các artifact, dùng để kiểm tra tính toàn vẹn dữ liệu.
 \end{enumerate}
 
-Trong GCP pilot run \texttt{bigdata\_gcp\_003}, \texttt{run\_manifest.json} ghi lại 14 artifact với checksum sha256. Khi so sánh checksum của các file thực tế với giá trị trong manifest, cả 14 đều khớp, chứng tỏ dữ liệu không bị thay đổi hoặc hỏng trong quá trình xử lý và lưu trữ.
+Trong GCP pilot run, file manifest ghi lại 14 artifact với checksum sha256. Khi so sánh checksum của các file thực tế với giá trị trong manifest, cả 14 đều khớp, chứng tỏ dữ liệu không bị thay đổi hoặc hỏng trong quá trình xử lý và lưu trữ.
 
 Lớp artifact này không có trong các nghiên cứu liên quan được khảo sát, do đó là một đóng góp riêng của đề tài để tăng tính minh bạch và khả năng kiểm chứng.
 
@@ -137,17 +140,17 @@ Lớp artifact này không có trong các nghiên cứu liên quan được kh�
 \begin{table}[H]
 \caption{Công nghệ sử dụng và vai trò trong đề tài}
 \label{tab:tech_stack}
-\begin{tabularx}{\textwidth}{|l|X|l|}
+\begin{tabularx}{\textwidth}{|p{3.0cm}|X|}
 \hline
-\textbf{Công nghệ} & \textbf{Vai trò} & \textbf{Artifact GCP pilot} \\
+\textbf{Công nghệ} & \textbf{Vai trò trong đề tài} \\
 \hline
-Spark 3.5.3 & Xử lý phân tán, ALS/MostPopular & 86 jobs, 155 stages \\
+Spark 3.5.3 & Xử lý và tổng hợp dữ liệu phân tán; huấn luyện ALS, tạo baseline MostPopular và tính NDCG trên tập đánh giá. \\
 \hline
-HDFS RF=3 & Lưu trữ phân tán, chịu lỗi & 3 DataNode, 0 under-rep \\
+HDFS RF=3 & Lưu trữ dữ liệu trên nhiều nút với 3 bản sao; hỗ trợ kiểm tra khả năng đọc dữ liệu khi một DataNode gặp sự cố. \\
 \hline
-R 4.x & Phân tích thống kê & wilcoxon\_summary.csv \\
+R 4.x & So sánh ALS với MostPopular bằng Wilcoxon, kiểm tra độ nhất quán giữa các cách chia dữ liệu bằng Spearman và tạo biểu đồ. \\
 \hline
-Artifact truy vết & Tái lập, kiểm tra toàn vẹn & 14/14 checksum khớp \\
+Artifact truy vết & Lưu kết quả kiểm tra dữ liệu, trạng thái các bước, sự kiện chịu lỗi và checksum; giúp theo dõi pipeline và kiểm tra tính toàn vẹn đầu ra. \\
 \hline
 \end{tabularx}
 \end{table}
@@ -157,257 +160,146 @@ Artifact truy vết & Tái lập, kiểm tra toàn vẹn & 14/14 checksum khớp
 \section{Các nghiên cứu liên quan}
 \label{sec:nghien_cuu_lien_quan}
 
-Phần này tổng hợp 5 nghiên cứu liên quan về hệ thống gợi ý Big Data, phân tích phương pháp, kết quả, hạn chế, và mối liên hệ với đề tài.
+Các nghiên cứu dưới đây tiếp cận hệ thống gợi ý phân tán theo những hướng khác nhau: tổng quan lĩnh vực, thiết kế kiến trúc, xây dựng mô hình gợi ý, và theo dõi pipeline xử lý. Bảng~\ref{tab:related_work} tóm tắt điểm chính và phạm vi của từng nghiên cứu.
 
-\subsection{Survey về hệ thống gợi ý Big Data}
+\subsection{Tổng quan hệ thống gợi ý Big Data}
 \label{subsec:xia_survey}
 
-Xia và cộng sự (2024) công bố survey trên IEEE Access về các hệ thống gợi ý sử dụng công nghệ Big Data. Survey tổng hợp các nghiên cứu về MapReduce, Hadoop, và Spark áp dụng cho bài toán gợi ý.
+Xia và cộng sự \cite{xia2024bigdatarecsys} tổng hợp cách MapReduce, Hadoop và Spark được dùng trong hệ thống gợi ý. Bài viết nêu các thách thức thường gặp như dữ liệu lớn, dữ liệu thay đổi nhanh, dữ liệu đa dạng và độ tin cậy không đồng đều. Bài cũng đề cập đến ma trận đánh giá thưa, khả năng mở rộng và độ đa dạng của kết quả gợi ý. Đây là tài liệu giúp đặt đề tài vào bối cảnh chung; nghiên cứu không thực hiện thí nghiệm mới hay đề xuất một hệ thống cụ thể.
 
-\textbf{Phương pháp:} Literature review các công trình liên quan đến Big Data recommender systems.
-
-\textbf{Kết quả:} Xác định các thách thức chính theo mô hình 4V (Volume: khối lượng dữ liệu lớn, Velocity: tốc độ sinh dữ liệu nhanh, Variety: nhiều nguồn dữ liệu khác nhau, Veracity: độ chính xác không đồng nhất). Survey cũng phân tích các vấn đề sparsity (ma trận đánh giá thưa), scalability (khả năng mở rộng), và diversity (đa dạng trong gợi ý).
-
-\textbf{Hạn chế:} Survey không có số liệu thực nghiệm mới, chỉ tổng hợp các nghiên cứu trước đó. Không đề xuất kiến trúc hoặc thuật toán cụ thể.
-
-\textbf{Liên hệ với đề tài:} Survey cung cấp bối cảnh tổng quan về lĩnh vực hệ thống gợi ý phân tán. Đề tài tập trung vào triển khai thực tế một kiến trúc cụ thể, không phải khảo sát lý thuyết.
-
-\subsection{Hệ thống gợi ý với stack đầy đủ}
+\subsection{Hệ thống gợi ý dùng Hadoop và Spark}
 \label{subsec:goyal_p10}
 
-Goyal và Agrawal (2026) công bố trên Discover Computing về hệ thống gợi ý phân tán sử dụng Hadoop và Spark. Đây là nghiên cứu có kiến trúc phân tán rõ ràng và được lựa chọn làm baseline kiến trúc (P10) cho đề tài.
+Goyal và Agrawal \cite{goyal2026recsys} trình bày một hệ thống gợi ý phân tán kết hợp Hadoop và Spark. Nghiên cứu dùng dữ liệu đánh giá sản phẩm Amazon, mô hình ALS cùng một số thành phần xử lý khác. Tác giả đánh giá sai số dự đoán và chất lượng danh sách gợi ý, đồng thời khảo sát thời gian khi tăng số nút. Mã nguồn được cung cấp theo yêu cầu, nên việc tái lập độc lập còn hạn chế.
 
-\textbf{Phương pháp:} Triển khai cụm 3 node chạy Hadoop và Spark. Pipeline xử lý gồm: Flask web interface nhận input → Pig xử lý dữ liệu thô → Hive query → Spark MLlib huấn luyện ALS + TF-IDF → Mahout tạo gợi ý. Cấu hình HDFS RF=3. Dataset sử dụng là Amazon reviews (không phải MovieLens).
+Nghiên cứu này hữu ích để tham khảo cách ghép các thành phần thành pipeline phân tán. Tuy vậy, dữ liệu Amazon khác với dữ liệu đánh giá phim; vì thế không thể dùng trực tiếp kết quả của bài để kết luận về MovieLens. Đề tài chọn hướng triển khai gọn hơn với Spark SQL và đánh giá trên MovieLens.
 
-\textbf{Kết quả:} Báo cáo RMSE và Precision@10. Quan sát được sub-linear speedup khi tăng số node. Đề cập đến fault tolerance của HDFS nhưng không có thử nghiệm inject lỗi chi tiết.
-
-\textbf{Hạn chế:} 
-\begin{itemize}
-\item Code chỉ cung cấp theo yêu cầu (on request), không public.
-\item Stack phức tạp với nhiều layer: Pig, Hive, Mahout ngoài Spark.
-\item Không có implementation trên MovieLens dataset.
-\item Amazon reviews có cấu trúc review text khác với MovieLens ratings.
-\end{itemize}
-
-\textbf{Liên hệ với đề tài:} Đề tài lấy P10 làm baseline kiến trúc để so sánh. Đóng góp của đề tài là đơn giản hóa stack (chỉ dùng Spark SQL, bỏ Pig/Hive/Mahout), thêm lớp artifact truy vết, port sang MovieLens 25M với code public, và bổ sung thử nghiệm chịu lỗi có inject lỗi thực tế.
-
-\subsection{Thiết kế kiến trúc phân tán}
+\subsection{Thiết kế kiến trúc gợi ý phân tán}
 \label{subsec:kanavos_design}
 
-Kanavos và cộng sự (2018) công bố trên Big Data and Cognitive Computing về thiết kế kiến trúc hệ thống gợi ý phân tán. Bài báo là open access, 19 trang.
+Kanavos và cộng sự \cite{kanavos2018recsys} mô tả kiến trúc phân tán kết hợp MapReduce và Spark. Phần gợi ý dựa trên nội dung, dùng TF-IDF và độ tương đồng cosine để so sánh các mục. Bài viết cung cấp cách nhìn về luồng dữ liệu và các thành phần kiến trúc, nhưng không báo cáo triển khai thực nghiệm trên MovieLens. Vì vậy, nghiên cứu phù hợp làm tài liệu tham khảo về thiết kế, không phải đối chứng trực tiếp về chất lượng gợi ý.
 
-\textbf{Phương pháp:} Section 5 trình bày thiết kế kiến trúc phân tán chi tiết, sử dụng MapReduce và Spark. Phương pháp gợi ý dựa trên TF-IDF và cosine similarity cho content-based filtering. Có sequence diagram và flowchart kiến trúc.
-
-\textbf{Kết quả:} Mô tả chi tiết các thành phần kiến trúc và luồng xử lý dữ liệu.
-
-\textbf{Hạn chế:}
-\begin{itemize}
-\item Chỉ là thiết kế (design), không có implementation trên dataset thực.
-\item Không có code public.
-\item Không có thử nghiệm trên cụm thật.
-\end{itemize}
-
-\textbf{Liên hệ với đề tài:} Sequence diagram của C1 cung cấp ý tưởng cho việc vẽ sơ đồ kiến trúc trong Chương 3 của đề tài. Đề tài triển khai thực tế trên MovieLens 25M với cụm Dataproc, notebook public, và artifact có thể kiểm chứng.
-
-\subsection{So sánh Hadoop và Spark}
+\subsection{So sánh Hadoop và Spark trên MovieLens}
 \label{subsec:chafiki_comparison}
 
-Chafiki và cộng sự (2024) công bố trên Multimedia Computing về so sánh Hadoop và Spark cho hệ thống gợi ý. Nghiên cứu này sử dụng MovieLens dataset, do đó có liên quan trực tiếp đến đề tài.
+Chafiki và cộng sự \cite{chafiki2024recsys} so sánh Hadoop MapReduce và Spark trong bài toán gợi ý với MovieLens 10M. Nghiên cứu sử dụng ALS-WR và đánh giá bằng các chỉ số dự đoán, chất lượng gợi ý cùng thời gian xử lý. Kết quả của bài tập trung vào khác biệt giữa hai nền tảng trên cấu hình và dữ liệu mà tác giả đã chọn.
 
-\textbf{Phương pháp:} Triển khai 3 máy theo mô hình master/slave. Thuật toán sử dụng là ALS-WR (ALS with Weighted Regularization). Metric đánh giá là RUME (custom metric), RMSE, Precision, Recall. So sánh thời gian xử lý và mức sử dụng RAM giữa Hadoop MapReduce và Spark.
+Đây là nghiên cứu gần với đề tài về miền dữ liệu. Tuy nhiên, quy mô MovieLens 10M nhỏ hơn MovieLens 25M, và mục tiêu chính là so sánh nền tảng xử lý. Đề tài mở rộng phạm vi sang thử nghiệm chịu lỗi và kiểm tra artifact của pipeline; các kết quả giữa hai nghiên cứu cần được đọc trong đúng cấu hình, không so sánh trực tiếp nếu cách chia dữ liệu và chỉ số khác nhau.
 
-\textbf{Dữ liệu:} MovieLens 10M (10 triệu ratings), nhỏ hơn MovieLens 25M mà đề tài sử dụng.
-
-\textbf{Kết quả:} Spark nhanh hơn Hadoop MapReduce đáng kể. Phân tích RAM pressure (áp lực bộ nhớ) cho thấy Spark dùng nhiều RAM hơn nhưng đổi lại tốc độ cao hơn.
-
-\textbf{Hạn chế:}
-\begin{itemize}
-\item Không có thử nghiệm inject lỗi (fault injection test).
-\item Không có kiểm tra replica verification trên HDFS.
-\item Dataset nhỏ hơn (10M thay vì 25M).
-\end{itemize}
-
-\textbf{Liên hệ với đề tài:} P11 chứng minh Spark phù hợp cho domain MovieLens. Đề tài mở rộng quy mô lên 25M, bổ sung thử nghiệm chịu lỗi thực tế (tắt 1 DataNode trong khi đọc 25M dòng, tắt NodeManager trong khi shuffle 25M dòng), và verify replica qua HDFS report.
-
-\subsection{Tích hợp R và monitoring}
+\subsection{Tích hợp phân tích và theo dõi pipeline}
 \label{subsec:dahdouh_r}
 
-Dahdouh và cộng sự (2019) công bố trên Journal of Big Data về tích hợp R vào pipeline Spark/Hadoop và sử dụng các công cụ monitoring. Bài báo là open access CC BY.
-
-\textbf{Phương pháp:} Kết hợp Spark/Hadoop với lớp phân tích R. Sử dụng Spark UI, YARN Resource Manager, và Ganglia để monitor hệ thống. So sánh hiệu năng Spark vs Weka vs R cho bài toán data mining.
-
-\textbf{Dữ liệu:} E-learning dataset với 3,000 transactions, áp dụng thuật toán FP-growth (frequent pattern mining), không phải collaborative filtering.
-
-\textbf{Kết quả:} Chứng minh R có thể tích hợp vào pipeline Spark để phân tích thống kê. Dashboard monitoring giúp theo dõi tài nguyên và hiệu năng.
-
-\textbf{Hạn chế:}
-\begin{itemize}
-\item Dataset nhỏ (3,000 transactions).
-\item FP-growth là frequent pattern mining, không phải collaborative filtering như ALS.
-\item Domain là e-learning, không phải movie recommendation.
-\end{itemize}
-
-\textbf{Liên hệ với đề tài:} C2 chứng minh khả năng tích hợp R cho phân tích thống kê trong Spark pipeline. Đề tài áp dụng R để thực hiện Wilcoxon test và Spearman correlation trên NDCG metric, với dữ liệu lớn hơn (546 nghìn dòng trong \texttt{metrics.csv}) và domain collaborative filtering.
-
-\FloatBarrier
+Dahdouh và cộng sự \cite{dahdouh2019spark} kết hợp Spark/Hadoop với R và các công cụ theo dõi tài nguyên. Bài áp dụng FP-growth, thuật toán tìm các nhóm mục thường xuất hiện cùng nhau, trên dữ liệu học trực tuyến. Đây không phải bài toán gợi ý phim hay lọc cộng tác, nhưng cách kết hợp xử lý phân tán, phân tích thống kê và theo dõi hệ thống có liên quan đến quy trình thực nghiệm của đề tài.
 
 \begin{table}[H]
-\caption{So sánh 5 nghiên cứu liên quan}
+\centering
+\caption{Tóm tắt các nghiên cứu liên quan}
 \label{tab:related_work}
-\begin{tabularx}{\textwidth}{|l|l|l|X|l|l|}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{|p{2.35cm}|p{2.55cm}|X|p{2.35cm}|}
 \hline
-\textbf{Mã} & \textbf{Tác giả} & \textbf{Dataset} & \textbf{Stack} & \textbf{Fault test} & \textbf{Code} \\
+\textbf{Nghiên cứu} & \textbf{Hướng tiếp cận} & \textbf{Dữ liệu và phạm vi} & \textbf{Vai trò} \\
 \hline
-{[}1{]} & Xia 2024 & survey & survey & - & - \\
+Xia và cộng sự \cite{xia2024bigdatarecsys} & Tổng quan Hadoop, Spark và MapReduce & Tổng hợp nghiên cứu; không có thí nghiệm mới & Tổng quan nền tảng \\
 \hline
-{[}2{]} & Goyal 2026 & Amazon & Pig/Hive/Mahout & mentioned & on request \\
+Goyal và Agrawal \cite{goyal2026recsys} & Pipeline gợi ý dùng Hadoop và Spark, có ALS & Đánh giá sản phẩm Amazon; mã nguồn theo yêu cầu & Tham khảo pipeline \\
 \hline
-{[}3{]} & Kanavos 2018 & - & MapReduce/Spark & - & no \\
+Kanavos và cộng sự \cite{kanavos2018recsys} & Kiến trúc phân tán, TF-IDF và cosine & Thiết kế hệ thống; không đánh giá trên MovieLens & Tham khảo thiết kế \\
 \hline
-{[}4{]} & Chafiki 2024 & ML-10M & Spark ALS & no & - \\
+Chafiki và cộng sự \cite{chafiki2024recsys} & So sánh Hadoop MapReduce với Spark, dùng ALS-WR & MovieLens 10M; tập trung vào nền tảng xử lý & Đối chiếu dữ liệu \\
 \hline
-{[}5{]} & Dahdouh 2019 & FP-growth & R integration & - & - \\
+Dahdouh và cộng sự \cite{dahdouh2019spark} & Spark/Hadoop, R và công cụ theo dõi & Dữ liệu học trực tuyến; dùng FP-growth & Tham khảo theo dõi \\
 \hline
-\textbf{Project} & \textbf{2026} & \textbf{ML-25M} & \textbf{Spark SQL} & \textbf{yes} & \textbf{public} \\
+\textbf{Đề tài này} & Spark SQL, ALS và đánh giá hệ thống & MovieLens 25M; có kiểm tra chịu lỗi và artifact truy vết & Đóng góp thực nghiệm \\
 \hline
 \end{tabularx}
 \end{table}
 
 \FloatBarrier
-
-\section{Các vấn đề tồn đọng}
+\section{Hạn chế và đóng góp của đề tài}
 \label{sec:van_de_ton_dong}
 
-\subsection{Hạn chế của các nghiên cứu hiện có}
+\subsection{Hạn chế trong các nghiên cứu liên quan}
 \label{subsec:limitations}
 
-Qua phân tích 5 nghiên cứu liên quan, đề tài nhận diện các hạn chế sau:
+Các nghiên cứu đã trình bày những hướng xử lý hữu ích, nhưng khác nhau về dữ liệu, mục tiêu và mức độ triển khai. Bảng~\ref{tab:gaps_contributions} tóm tắt những điểm còn thiếu so với phạm vi đề tài; các nhận xét này chỉ áp dụng cho 5 bài đã khảo sát, không đại diện cho toàn bộ lĩnh vực.
 
-\textbf{1. Stack phức tạp:} P10 (Goyal 2026) sử dụng pipeline nặng với Pig, Hive, Mahout ngoài Spark. Điều này làm tăng độ phức tạp triển khai và bảo trì. Chưa có nghiên cứu nào chứng minh rằng có thể đơn giản hóa thành Spark SQL đơn lẻ cho cả pipeline mà vẫn đạt được mục tiêu xử lý MovieLens 25M trên cụm phân tán.
-
-\textbf{2. Code không public:} P10 cung cấp code theo yêu cầu (on request), C1 không có code. Điều này tạo ra rào cản reproducibility: người khác khó kiểm chứng lại kết quả hoặc mở rộng nghiên cứu.
-
-\textbf{3. Thiếu thử nghiệm chịu lỗi:} P11 (Chafiki 2024) so sánh Hadoop và Spark về hiệu năng nhưng không có thử nghiệm inject lỗi (fault injection). P10 đề cập fault tolerance của HDFS nhưng không chi tiết cách thử nghiệm. Chưa có nghiên cứu nào thực hiện inject lỗi thực tế trên full dataset lớn (25M dòng) và quan sát hành vi hệ thống.
-
-\textbf{4. Thiếu artifact truy vết:} Không có nghiên cứu nào cung cấp manifest/checksum/journal để kiểm chứng tính toàn vẹn dữ liệu và truy vết các bước xử lý. Điều này làm giảm độ tin cậy khi nhân rộng (replicate) thực nghiệm.
-
-\textbf{5. Thiếu implementation MovieLens phân tán đầy đủ:} C1 chỉ là thiết kế không có implementation, P11 dùng ML-10M (nhỏ hơn ML-25M), P10 dùng Amazon reviews (không phải MovieLens). Chưa có nghiên cứu nào triển khai đầy đủ MovieLens 25M trên cụm phân tán với code public và artifact có thể kiểm chứng.
-
-\subsection{Khoảng trống và đóng góp của đề tài}
-\label{subsec:contributions}
-
-Dựa trên các hạn chế trên, đề tài xác định và hướng đến các đóng góp sau:
-
-\textbf{Đóng góp 1: Stack đơn giản với lớp artifact truy vết}
-
-\textit{Khoảng trống:} P10 stack Pig→Hive→Spark nặng. Liệu Spark SQL đơn lẻ có đủ không?
-
-\textit{Đóng góp:} Đề tài đơn giản hóa thành Spark SQL + ALS/MostPopular, bỏ Pig/Hive/Mahout. Thêm lớp artifact gồm 7 loại file: validation summary, checkpoint, journal, fault injection log, request log, replica manifest, và run manifest với checksum sha256.
-
-\textit{Artifact:} File \texttt{run\_manifest.json} trong run \texttt{bigdata\_gcp\_003} ghi 14 artifact, khi verify tất cả 14 checksum đều khớp. Pipeline có thể trace từ validation → checkpoint → journal → manifest.
-
-\textbf{Đóng góp 2: Thử nghiệm chịu lỗi trên full 25M}
-
-\textit{Khoảng trống:} P11 đề cập fault tolerance nhưng không có injection test.
-
-\textit{Đóng góp:} Đề tài thực hiện 2 scenario chịu lỗi:
-\begin{enumerate}
-\item \textbf{DataNode failure:} Tắt 1 DataNode trong khi đọc 25 triệu dòng. HDFS chuyển sang đọc từ 2 node còn lại. Trạng thái trung gian có 1023 block under-replicated, nhưng job đọc hoàn thành không lỗi. Sau khi bật lại DataNode, số block under-replicated về 0.
-\item \textbf{NodeManager failure:} Tắt NodeManager trên 1 worker trong khi shuffle 25 triệu dòng. Spark log ghi nhận các stage Lost/Retrying/FetchFailed, nhưng job cuối cùng hoàn thành DONE nhờ cơ chế retry và lineage của Spark.
-\end{enumerate}
-
-\textit{Artifact:} File \texttt{fault\_injection\_log.csv}, \texttt{hdfs\_report.txt} trong run \texttt{bigdata\_gcp\_fault\_001}, và driver log của Spark application.
-
-\textbf{Đóng góp 3: MovieLens 25M phân tán với code public}
-
-\textit{Khoảng trống:} P10 dùng Amazon không phải MovieLens, C1 không có implementation, P11 dùng ML-10M nhỏ hơn.
-
-\textit{Đóng góp:} Đề tài triển khai MovieLens 25M trên Dataproc 1 master + 3 worker. Code public bao gồm script Python \texttt{bigdata\_gcp\_pipeline.py} và notebook \texttt{01\_Cluster\_Pipeline.ipynb} với 8 cell chạy OK.
-
-\textit{Artifact:} File \texttt{validation\_summary.json} ghi 25,000,095 dòng được xử lý, 0 dòng bị reject. File \texttt{platform\_info.txt} ghi thông tin cụm: Dataproc 2.2.90-debian12, master e2-standard-4, 3 worker e2-highmem-2.
-
-\textbf{Đóng góp 4: Lớp phân tích R cho collaborative filtering}
-
-\textit{Khoảng trống:} C2 (Dahdouh 2019) chứng minh R integration nhưng trên FP-growth (frequent pattern mining), không phải collaborative filtering.
-
-\textit{Đóng góp:} Đề tài áp dụng R để phân tích NDCG metric:
 \begin{itemize}
-\item Wilcoxon signed-rank test so sánh ALS vs MostPopular trên từng chiến lược chia dữ liệu.
-\item Spearman correlation giữa 3 chiến lược chia dữ liệu.
-\item Input là \texttt{metrics.csv} có 546 nghìn dòng (3 chiến lược × 2 mô hình × nhiều user).
-\item Output là \texttt{wilcoxon\_summary.csv} và các biểu đồ PNG.
+\item \textbf{Khác biệt về dữ liệu và mục tiêu.} Goyal và Agrawal \cite{goyal2026recsys} dùng đánh giá sản phẩm Amazon; Kanavos và cộng sự \cite{kanavos2018recsys} tập trung mô tả kiến trúc; Chafiki và cộng sự \cite{chafiki2024recsys} dùng MovieLens 10M để so sánh nền tảng. Vì vậy, các bài này chưa đồng thời bao quát triển khai MovieLens 25M, đánh giá mô hình và thử nghiệm chịu lỗi.
+\item \textbf{Khả năng kiểm tra lại.} Theo thông tin được tổng hợp trong các bài, mã nguồn của Goyal và Agrawal chỉ cung cấp theo yêu cầu; Kanavos và cộng sự trình bày thiết kế mà không kèm triển khai công khai. Điều này giới hạn khả năng tái lập trực tiếp từ các công bố đó.
+\item \textbf{Thử nghiệm chịu lỗi và truy vết.} Chafiki và cộng sự tập trung so sánh Hadoop với Spark; các tài liệu được khảo sát không mô tả thử nghiệm tắt nút cùng bộ artifact để theo dõi và kiểm tra tính toàn vẹn xuyên suốt pipeline.
+\item \textbf{Phân tích thống kê.} Dahdouh và cộng sự \cite{dahdouh2019spark} dùng R trong bài toán FP-growth trên dữ liệu học trực tuyến. Bài này không đánh giá lọc cộng tác hay NDCG trên dữ liệu phim.
 \end{itemize}
 
-\textit{Artifact:} File \texttt{r\_stdout.txt}, \texttt{wilcoxon\_summary.csv} trong run \texttt{bigdata\_gcp\_003}.
+\subsection{Định hướng và phần đề tài thực hiện}
+\label{subsec:contributions}
 
-\FloatBarrier
+Từ phạm vi của các nghiên cứu trên, đề tài tập trung xây dựng pipeline Spark SQL trên MovieLens 25M, kiểm tra một số tình huống mất nút và lưu dấu vết để hỗ trợ kiểm chứng. Bảng~\ref{tab:gaps_contributions} đối chiếu ngắn gọn hướng làm với các bài liên quan.
 
 \begin{table}[H]
-\caption{Khoảng trống và đóng góp của đề tài}
+\centering
+\caption{Đối chiếu phạm vi nghiên cứu và phần đề tài thực hiện}
 \label{tab:gaps_contributions}
-\begin{tabularx}{\textwidth}{|l|X|X|}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{|p{2.6cm}|X|X|}
 \hline
-\textbf{Gap} & \textbf{Hạn chế hiện có} & \textbf{Đóng góp đề tài} \\
+\textbf{Khía cạnh} & \textbf{Phạm vi các bài được khảo sát} & \textbf{Phần đề tài thực hiện} \\
 \hline
-Stack đơn giản & P10 Pig/Hive/Mahout nặng & Chỉ Spark SQL \\
+Nền tảng và mô hình & Các bài dùng Hadoop/Spark, kiến trúc phân tán hoặc ALS trong những bối cảnh khác nhau \cite{goyal2026recsys,kanavos2018recsys,chafiki2024recsys}. & Dùng Spark SQL; đánh giá ALS và MostPopular trên MovieLens 25M. \\
 \hline
-Artifact truy vết & Không có manifest/checksum & 7 loại artifact, 14/14 khớp \\
+Thử nghiệm chịu lỗi & Các bài tập trung vào thiết kế hoặc hiệu năng; chưa trình bày kiểm tra mất DataNode và NodeManager trong cùng phạm vi đề tài. & Thử nghiệm 2 tình huống mất nút khi đọc dữ liệu và khi xử lý shuffle; ghi nhận trạng thái phục hồi. \\
 \hline
-Fault test 25M & P11 không có injection & DataNode + NodeManager tested \\
+Truy vết kết quả & Các bài không mô tả bộ artifact tương ứng với quy trình kiểm tra của đề tài. & Lưu nhật ký, thông tin kiểm tra dữ liệu và checksum để theo dõi bước chạy và kiểm tra tính toàn vẹn. \\
 \hline
-ML-25M public & P10 on request, C1 no impl & Notebook public \\
-\hline
-R analysis CF & C2 FP-growth không CF & Wilcoxon/Spearman NDCG \\
+Phân tích thống kê & Dahdouh và cộng sự dùng R với FP-growth, không phải đánh giá lọc cộng tác trên dữ liệu phim \cite{dahdouh2019spark}. & Dùng Wilcoxon để so sánh NDCG của 2 mô hình và Spearman để xem mức nhất quán giữa các cách chia dữ liệu. \\
 \hline
 \end{tabularx}
 \end{table}
 
 \FloatBarrier
-
-\subsection{Giới hạn và không tuyên bố}
+\subsection{Phạm vi và giới hạn}
 \label{subsec:disclaimers}
 
-Để tránh hiểu lầm, đề tài làm rõ các điểm sau:
+Kết quả cần được hiểu trong phạm vi cấu hình đã thử nghiệm. Đề tài chưa đánh giá hệ thống ở quy mô lớn hơn hoặc trong môi trường phục vụ người dùng thực tế.
 
-\textbf{Đề tài KHÔNG tuyên bố:}
+\textbf{Đề tài chưa đánh giá:}
 \begin{itemize}
-\item Hệ thống production-ready sẵn sàng triển khai thực tế.
-\item Khả năng mở rộng lên hàng trăm node (chỉ test trên 1 master + 3 worker).
-\item NameNode High Availability: đề tài không test scenario NameNode failure. Chỉ có single NameNode.
-\item Nhanh hơn so với canonical run PPNCKH: không có benchmark speedup giữa cluster và single machine.
-\item Chất lượng gợi ý vượt trội: đề tài chỉ replicate thuật toán ALS/MostPopular đã có, không đề xuất thuật toán mới.
+\item Khả năng vận hành ở quy mô hàng trăm nút; thử nghiệm hiện tại dùng 1 nút điều phối và 3 nút xử lý.
+\item Khả năng dự phòng cho NameNode; thử nghiệm không mô phỏng sự cố NameNode.
+\item Mức tăng tốc so với chạy trên một máy, vì chưa có phép đo đối chứng tương ứng.
+\item Chất lượng vượt trội so với các phương pháp khác; đề tài dùng ALS và MostPopular làm mô hình đánh giá, không đề xuất thuật toán mới.
 \end{itemize}
 
-\textbf{Đề tài TUYÊN BỐ:}
+\textbf{Kết quả được xác nhận trong phạm vi thử nghiệm:}
 \begin{itemize}
-\item GCP pilot chứng minh kiến trúc phân tán hoạt động được trên MovieLens 25M.
-\item Các cơ chế fault tolerance (HDFS RF=3, Spark retry) hoạt động như mong đợi khi inject lỗi DataNode và NodeManager.
-\item Artifact cho phép tái lập thực nghiệm (checksum 14/14 khớp).
-\item Stack đơn giản hơn P10 (không cần Pig/Hive) vẫn đủ để xử lý MovieLens 25M.
+\item Pipeline phân tán đã xử lý MovieLens 25M trên cụm Dataproc.
+\item Thử nghiệm mất DataNode và NodeManager cho thấy các cơ chế HDFS và Spark tiếp tục xử lý theo thiết kế; đây không phải bằng chứng cho mọi dạng sự cố.
+\item Các checksum được kiểm tra đều khớp (14/14), xác nhận tính toàn vẹn của những artifact đã kiểm tra.
+\item Cấu hình HDFS dùng hệ số nhân bản 3; NameNode vẫn là một nút duy nhất.
 \end{itemize}
 
-\textbf{Phạm vi artifact:}
-\begin{itemize}
-\item Platform: 1 master + 3 worker Dataproc, region asia-southeast1.
-\item Dataset: full 25 triệu dòng MovieLens được test.
-\item RF=3 được verify qua \texttt{hdfs\_report.txt}.
-\item 2 fault scenario được test: DataNode failure, NodeManager failure.
-\item NameNode HA scenario: KHÔNG được test.
-\end{itemize}
-
+Các giới hạn này giúp phân biệt điều đã được kiểm tra với những khả năng chưa được đánh giá; không nên suy rộng kết quả ngoài cấu hình thử nghiệm.
 \section{Tiểu kết chương}
 \label{sec:tieu_ket_c2}
 
-Chương này đã trình bày các công nghệ nền tảng, các nghiên cứu liên quan, và khoảng trống nghiên cứu:
+Chương này đã giới thiệu công nghệ dùng trong đề tài, tổng hợp các nghiên cứu liên quan và nêu rõ phạm vi thực hiện:
 
 \begin{itemize}
-\item Giới thiệu Apache Spark SQL, HDFS RF=3, thuật toán ALS/MostPopular, metric NDCG, công cụ phân tích R (Wilcoxon/Spearman), và lớp artifact truy vết 7 loại file.
-\item Tổng hợp 5 nghiên cứu liên quan: Xia 2024 (survey), Goyal 2026 (P10 stack đầy đủ), Kanavos 2018 (thiết kế), Chafiki 2024 (Hadoop vs Spark trên ML-10M), Dahdouh 2019 (R integration).
-\item Phân tích hạn chế của các nghiên cứu hiện có: stack phức tạp, code không public, thiếu fault injection test, thiếu artifact truy vết, thiếu ML-25M implementation phân tán đầy đủ.
-\item Xác định 4 đóng góp dự kiến: stack đơn giản với artifact, fault test 25M, ML-25M public code, R analysis cho collaborative filtering.
-\item Làm rõ giới hạn: không test NameNode HA, không claim scalability hàng trăm node, không benchmark speedup.
+\item Trình bày Spark SQL, HDFS, ALS, MostPopular, NDCG, phân tích thống kê bằng R và cách lưu dấu vết xử lý.
+\item Tổng hợp 5 nghiên cứu liên quan theo dữ liệu, cách tiếp cận và phạm vi triển khai.
+\item Đối chiếu phạm vi các nghiên cứu đã khảo sát với phần đề tài thực hiện.
+\item Nêu pipeline, thử nghiệm chịu lỗi và phân tích thống kê mà đề tài thực hiện.
+\item Làm rõ các khả năng chưa được đánh giá để tránh suy rộng kết quả.
 \end{itemize}
 
-Chương tiếp theo sẽ trình bày chi tiết thiết kế hệ thống, pipeline xử lý dữ liệu, và giao thức thử nghiệm.
+Chương tiếp theo trình bày thiết kế hệ thống, quy trình xử lý dữ liệu và cách tổ chức thử nghiệm.
 
 \end{spacing}
+
+
+
+
+
+

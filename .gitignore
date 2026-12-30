@@ -93,6 +93,10 @@ logs/
 *.log
 *.err
 
+# ---- LaTeX build artifacts ----
+*.aux
+*.synctex.gz
+
 # ---- Hệ thống / services ----
 # ---- Notebook run artifacts ----
 runs/

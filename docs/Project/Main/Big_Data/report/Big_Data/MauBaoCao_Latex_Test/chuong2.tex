@@ -1,4 +1,4 @@
-﻿% !TEX root = main.tex
+% !TEX root = main.tex
 % Chương 2: Cơ sở lý thuyết
 
 \chapter{Cơ sở lý thuyết}
@@ -41,7 +41,7 @@ HDFS chia file thành các khối (block) có kích thước cố định (mặc
 
 Đề tài cấu hình RF=3, có nghĩa là mỗi block dữ liệu được lưu trên 3 DataNode khác nhau. Khi một DataNode gặp sự cố, hệ thống vẫn có thể đọc dữ liệu từ 2 DataNode còn lại mà không bị gián đoạn. Sau khi DataNode lỗi được khôi phục, HDFS tự động sao chép lại các block thiếu để đảm bảo đủ 3 bản sao.
 
-Trong thử nghiệm chịu lỗi của đề tài, khi tắt một DataNode trong lúc đọc 25 triệu dòng dữ liệu, hệ thống chuyển sang đọc từ 2 DataNode còn lại và hoàn thành công việc không có lỗi. Kết quả này được ghi lại trong các artifact của GCP pilot run.
+Trong thử nghiệm chịu lỗi, khi một DataNode dừng trong lúc đọc 25 triệu dòng dữ liệu, hai DataNode còn lại tiếp tục phục vụ dữ liệu và công việc hoàn tất. Đây là kết quả của cấu hình và kịch bản đã thử, không bảo đảm cho mọi loại lỗi.
 
 \subsection{ALS và MostPopular}
 \label{subsec:als_mostpopular}
@@ -114,7 +114,7 @@ Spearman correlation đo mức độ tương quan monotonic (tăng/giảm đồn
 
 \subsubsection{Vai trò trong đề tài}
 
-Script R đọc file chứa NDCG của từng người dùng trên 3 chiến lược chia dữ liệu và 2 mô hình (ALS, MostPopular). Script thực hiện Wilcoxon test để so sánh ALS vs MostPopular trên từng chiến lược, tính Spearman correlation giữa các chiến lược, và sinh ra file tổng hợp cùng các biểu đồ. Kết quả này được lưu trong artifact của GCP pilot run.
+Script R đọc NDCG theo người dùng của ba chiến lược chia dữ liệu và hai mô hình ALS, MostPopular. Script dùng kiểm định Wilcoxon để so sánh hai mô hình trong từng chiến lược, tính tương quan Spearman giữa các chiến lược và tạo bảng tổng hợp cùng biểu đồ.
 
 \subsection{Lớp artifact truy vết}
 \label{subsec:artifact_layer}
@@ -131,7 +131,7 @@ Script R đọc file chứa NDCG của từng người dùng trên 3 chiến lư
 \item \textbf{run\_manifest.json}: Checksum (sha256) của tất cả các artifact, dùng để kiểm tra tính toàn vẹn dữ liệu.
 \end{enumerate}
 
-Trong GCP pilot run, file manifest ghi lại 14 artifact với checksum sha256. Khi so sánh checksum của các file thực tế với giá trị trong manifest, cả 14 đều khớp, chứng tỏ dữ liệu không bị thay đổi hoặc hỏng trong quá trình xử lý và lưu trữ.
+Manifest ghi nhận 14 artifact cùng checksum SHA-256. Các checksum của artifact được kiểm tra đều khớp với manifest; điều này xác nhận tính nhất quán của các tệp được liệt kê tại thời điểm kiểm tra, không chứng minh toàn bộ dữ liệu hoặc pipeline không có lỗi.
 
 Lớp artifact này không có trong các nghiên cứu liên quan được khảo sát, do đó là một đóng góp riêng của đề tài để tăng tính minh bạch và khả năng kiểm chứng.
 
